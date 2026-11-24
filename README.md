@@ -6,6 +6,7 @@ KAL OFP 패키지 PDF를 올리면 노탐마다 **① 유효시간 ② 경로 �
 - **PDF는 기기 밖으로 나가지 않는다.** 분석은 브라우저 안에서 Pyodide(WebAssembly 파이썬) + PyMuPDF로 실행.
 - 인터넷은 프로그램 파일(Pyodide·PyMuPDF·공항 DB·폰트)과 지도 타일(Esri)을 받을 때만 쓴다.
 - 아이패드 Safari에서 열고 "홈 화면에 추가"하면 앱처럼 쓸 수 있다(PWA).
+- 변경 이력: [CHANGELOG.md](CHANGELOG.md)
 - 판정 규칙 문서: https://claude.ai/artifact/RW37ACsjYdtTAUcJUPNPbd
 
 ## 구조
