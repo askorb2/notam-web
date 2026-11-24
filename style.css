@@ -52,3 +52,36 @@ button, .btn {
 .about ul { padding-left: 18px; color: var(--mute); }
 .about a { color: var(--blue); }
 .warn-note { color: var(--amber); font-size: .9rem; }
+
+/* 버전 · 업데이트 · 변경 이력 */
+.titlerow { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ver { font: inherit; font-size: .85rem; font-weight: 600; color: var(--mute); background: var(--card);
+       border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; min-height: 32px; cursor: pointer;
+       font-variant-numeric: tabular-nums; flex: none; }
+.ver:hover, .ver:focus-visible { color: var(--blue); border-color: var(--blue); outline: none; }
+.update { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px;
+          max-width: 680px; margin: 10px auto 0; padding: 10px 14px; border-radius: 12px;
+          background: var(--blue); color: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
+.update[hidden] { display: none; }
+.update span { flex: 1 1 200px; font-weight: 600; }
+.update .primary { background: #fff; color: var(--blue); border-color: #fff; min-height: 38px; padding: 7px 14px; }
+.update .link { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.6); min-height: 38px; padding: 7px 12px; }
+.history { width: min(680px, calc(100vw - 24px)); max-height: min(80vh, 900px); padding: 0; border: 1px solid var(--line);
+           border-radius: 16px; background: var(--card); color: var(--ink); }
+.history::backdrop { background: rgba(10, 15, 25, .45); }
+.histhead { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between;
+            padding: 14px 18px; background: var(--card); border-bottom: 1px solid var(--line); }
+.histhead h2 { margin: 0; font-size: 1.1rem; }
+.close { min-height: 36px; padding: 4px 12px; }
+.histbody { padding: 4px 18px 18px; font-size: .92rem; }
+.histbody h3 { font-size: 1rem; margin: 18px 0 6px; color: var(--navy); }
+.histbody h3.cur { color: var(--blue); }
+.histbody h4 { font-size: .95rem; margin: 16px 0 4px; }
+.histbody ul { padding-left: 18px; margin: 4px 0; }
+.histbody li { margin: 3px 0; }
+.histbody p { color: var(--mute); margin: 6px 0; }
+.histbody code { font-size: .85em; background: var(--bg); padding: 1px 4px; border-radius: 4px; }
+.histbody a { color: var(--blue); word-break: break-all; }
+.histbody hr { border: 0; border-top: 1px solid var(--line); margin: 14px 0; }
+.tag { font-size: .72rem; font-weight: 700; color: #fff; background: var(--blue); border-radius: 999px;
+       padding: 1px 8px; vertical-align: 2px; }

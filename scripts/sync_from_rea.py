@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
-"""REA 폴더(분석 로직 원본)의 파이썬 파일을 웹앱 py/ 폴더로 복사.
-규칙을 바꾼 뒤 웹에도 반영하려면:  python scripts/sync_from_rea.py  →  git commit/push"""
-import os, shutil, re
+"""REA 폴더(분석 로직 원본)의 파이썬 파일과 변경 이력을 웹앱으로 복사하고 버전을 갱신.
+규칙을 바꾼 뒤 웹에도 반영하려면:
+  1) REA/변경이력.md 맨 위에 새 버전 항목 추가  (## vX.Y — YYYY-MM-DD · 제목)
+  2) python scripts/sync_from_rea.py  →  git commit/push"""
+import os, shutil, re, json, time
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REA = os.path.join(os.path.dirname(HERE), 'REA')
@@ -11,12 +13,20 @@ for f in FILES:
     shutil.copy2(os.path.join(REA, f), os.path.join(HERE, 'py', f))
     print('복사:', f)
 
-# 캐시 무효화용 버전 갱신 (worker.js의 APP_VERSION)
-import time
-v = time.strftime('%Y%m%d%H%M')
-for name in ('worker.js', 'sw.js'):
+# 변경 이력 → CHANGELOG.md, 맨 위 버전을 앱 버전으로
+log = open(os.path.join(REA, '변경이력.md'), encoding='utf-8').read()
+open(os.path.join(HERE, 'CHANGELOG.md'), 'w', encoding='utf-8').write(log)
+m = re.search(r'^## v(\d+(?:\.\d+)*) — (\d{4}-\d{2}-\d{2})(?: · (.*))?$', log, re.M)
+version, date, title = (m.group(1), m.group(2), (m.group(3) or '').strip()) if m else ('0', '', '')
+
+# 빌드 번호(캐시 무효화) — worker.js·sw.js·app.js의 APP_VERSION, version.json
+build = time.strftime('%Y%m%d%H%M')
+for name in ('worker.js', 'sw.js', 'app.js'):
     p = os.path.join(HERE, name)
     s = open(p, encoding='utf-8').read()
-    s = re.sub(r"APP_VERSION = '[^']*'", f"APP_VERSION = '{v}'", s)
+    s = re.sub(r"APP_VERSION = '[^']*'", f"APP_VERSION = '{build}'", s)
+    s = re.sub(r"APP_SEMVER = '[^']*'", f"APP_SEMVER = '{version}'", s)
     open(p, 'w', encoding='utf-8').write(s)
-print('버전:', v)
+json.dump(dict(version=version, date=date, title=title, build=build),
+          open(os.path.join(HERE, 'version.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print(f'버전: v{version} ({date}) 빌드 {build}')

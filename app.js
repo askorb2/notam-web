@@ -1,4 +1,6 @@
 // 화면 쪽: 파일 받기 → 작업자(worker.js)에 넘기기 → 결과 PDF 내려주기
+const APP_VERSION = '202611241448';      // 빌드 번호 (scripts/sync_from_rea.py가 갱신)
+const APP_SEMVER = '2.2';       // 표시 버전 (변경이력.md 맨 위 항목)
 const $ = (id) => document.getElementById(id);
 const worker = new Worker('worker.js');
 let readyFlag = false, busy = false, pending = null, lastUrl = null, mapUrl = null, logLines = [];
@@ -72,4 +74,65 @@ const drop = $('drop');
 drop.addEventListener('drop', (e) => { const f = e.dataTransfer.files[0]; if (f) start(f); });
 drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); } });
 
-if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js');
+// ───────────── 버전 표시 · 변경 이력 · 업데이트 알림
+$('ver').textContent = 'v' + APP_SEMVER;
+
+function esc(s) { return s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function inline(s) {
+  return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+    .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+}
+function renderMd(md) {               // 변경 이력용 간단한 마크다운 → HTML
+  let html = '', inList = false;
+  for (const line of md.split(/\r?\n/)) {
+    const li = line.match(/^\s*- (.*)/);
+    if (li) { if (!inList) { html += '<ul>'; inList = true; } html += '<li>' + inline(li[1]) + '</li>'; continue; }
+    if (inList) { html += '</ul>'; inList = false; }
+    const h = line.match(/^(#{1,3}) (.*)/);
+    if (h && h[1].length === 1) continue;            // 문서 제목은 창 제목과 겹치므로 생략
+    if (h) {
+      const lvl = h[1].length, cur = lvl === 2 && h[2].startsWith('v' + APP_SEMVER + ' ');
+      html += `<h${lvl + 1}${cur ? ' class="cur"' : ''}>${inline(h[2])}${cur ? ' <span class="tag">현재</span>' : ''}</h${lvl + 1}>`;
+    } else if (/^---\s*$/.test(line)) html += '<hr>';
+    else if (line.trim()) html += '<p>' + inline(line) + '</p>';
+  }
+  return html + (inList ? '</ul>' : '');
+}
+$('ver').addEventListener('click', async () => {
+  const dlg = $('history');
+  $('histbody').innerHTML = '<p>불러오는 중…</p>';
+  dlg.showModal();
+  try {
+    const r = await fetch('CHANGELOG.md', { cache: 'no-cache' });
+    $('histbody').innerHTML = renderMd((await r.text()).replace(/^# .*\n/, ''));
+  } catch { $('histbody').innerHTML = '<p>변경 이력을 불러오지 못했습니다 (인터넷 연결 확인).</p>'; }
+});
+$('histclose').addEventListener('click', () => $('history').close());
+$('history').addEventListener('click', (e) => { if (e.target === $('history')) $('history').close(); });
+
+let swReg = null;
+async function checkUpdate() {
+  try {
+    const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
+    const v = await r.json();
+    if (v.build && v.build !== APP_VERSION) {
+      $('updtext').textContent = `새 버전(v${v.version})이 나왔습니다` + (v.title ? ` — ${v.title}` : '');
+      $('update').hidden = false;
+    }
+  } catch { /* 오프라인이면 조용히 넘어감 */ }
+}
+$('updbtn').addEventListener('click', async () => {
+  if (busy) { $('updtext').textContent = '분석이 끝난 뒤 업데이트하세요'; return; }
+  $('updbtn').disabled = true; $('updbtn').textContent = '업데이트 중…';
+  try { if (swReg) await swReg.update(); } catch {}
+  location.reload();
+});
+$('updlog').addEventListener('click', () => $('ver').click());
+
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  navigator.serviceWorker.register('sw.js').then((r) => { swReg = r; });
+}
+checkUpdate();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(); });   // 앱으로 돌아올 때마다 확인
+setInterval(checkUpdate, 30 * 60 * 1000);

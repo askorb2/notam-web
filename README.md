@@ -24,13 +24,15 @@ KAL OFP 패키지 PDF를 올리면 노탐마다 **① 유효시간 ② 경로 �
 
 ```bash
 # 1) REA 폴더에서 규칙(파이썬) 수정·확인:  python notam_annotate.py 패키지.pdf
-# 2) 웹으로 복사 + 캐시 버전 갱신
+#    REA/변경이력.md 맨 위에 새 버전 항목 추가:  ## v2.3 — 2026-12-01 · 제목
+# 2) 웹으로 복사 + 버전 갱신 (CHANGELOG.md, version.json, APP_VERSION/APP_SEMVER)
 python scripts/sync_from_rea.py
 # 3) 시험
 node scripts/test_node.mjs 패키지.pdf          # Pyodide로 분석만 (지도 제외)
 python -m http.server 8765                     # 다른 창에서
 node scripts/test_browser.cjs 패키지.pdf       # 실제 브라우저(아이패드 크기)로 끝까지
-# 4) git commit, git push  → GitHub Pages 자동 반영
+node scripts/test_version.cjs 출력폴더             # 버전 배지·변경 이력 창·업데이트 알림
+# 4) git commit, git push  → GitHub Pages 자동 반영. 이미 열려 있는 앱에는 '새 버전' 알림이 뜬다
 ```
 
 패키지 PDF는 `.gitignore`로 저장소에 올라가지 않는다. GitHub Pages 주소는 아는 사람이면 누구나 열 수 있지만,

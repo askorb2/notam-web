@@ -13,8 +13,16 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="update" class="update" role="status" hidden>
+  <span id="updtext">새 버전이 나왔습니다</span>
+  <button id="updlog" class="link">변경 내용</button>
+  <button id="updbtn" class="primary">업데이트</button>
+</div>
 <header>
-  <h1>NOTAM 패키지 분석기</h1>
+  <div class="titlerow">
+    <h1>NOTAM 패키지 분석기</h1>
+    <button id="ver" class="ver" title="버전 · 변경 이력 보기">v</button>
+  </div>
   <p class="sub">OFP 패키지 PDF를 넣으면 노탐마다 시간·경로·기종(B787)을 판정해 주석을 단 PDF를 만듭니다.</p>
 </header>
 
@@ -59,6 +67,13 @@
     <p class="warn-note">규칙 기반 자동 판정입니다. '주의'가 아닌 노탐도 원문 확인이 필요합니다.</p>
   </section>
 </main>
+<dialog id="history" class="history" aria-labelledby="histtitle">
+  <div class="histhead">
+    <h2 id="histtitle">변경 이력</h2>
+    <button id="histclose" class="close" aria-label="닫기">✕</button>
+  </div>
+  <div id="histbody" class="histbody"></div>
+</dialog>
 <script src="app.js"></script>
 </body>
 </html>
