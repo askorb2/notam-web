@@ -20,6 +20,7 @@ except Exception:                      # 웹(Pyodide)에서 미설치 시 지도
 from PIL import ImageDraw, ImageFont
 import era_analysis as ERA
 import notam_eval as EV
+import notam_summary as SM
 
 # 타일 수신용 일반 User-Agent (개인정보 미포함)
 _op = urllib.request.build_opener()
@@ -265,6 +266,19 @@ def flight_window(doc):
     if arr < dep: arr += timedelta(days=1)   # 익일 도착
     return dep, arr
 
+def is_active_sched(text, win):
+    """운항창 ±BUFFER_HOURS 안에 실제 활성 시간이 있는가 (유효기간 + D)행 일일 스케줄)"""
+    m = VALID_RE.search(text)
+    if not m: return True
+    s = parse_dt(m.group(1))
+    e = None if m.group(2) == 'UFN' else parse_dt(m.group(2))
+    if s is None: return True
+    w0 = win[0] - timedelta(hours=BUFFER_HOURS); w1 = win[1] + timedelta(hours=BUFFER_HOURS)
+    day0 = (w0 - timedelta(days=1)).replace(hour=0, minute=0)
+    day1 = (w1 + timedelta(days=1)).replace(hour=0, minute=0)
+    sched, _ = ERA.parse_schedule(text, s, e, day0, day1)
+    return any(a < w1 and b > w0 for a, b in sched)
+
 def is_active(valid_text, win):
     m = VALID_RE.search(valid_text)
     if not m: return True, None, None          # 유효기간 불명 → 보수적으로 활성
@@ -287,37 +301,61 @@ except Exception:
     BRIEF = {}
 
 # ───────────────────────────────── 노탐 블록 위치 찾기
+ID_RE = re.compile(r'(?<![A-Z])[A-Z]{4}\s+(?:[A-Z]+\d+|[A-Z]\d{4})/\d{2}')          # RKSI A1234/26, VTBS COAD01/26
+# 유효기간 줄 바로 다음 줄 = 번호 줄. 'VHHH AIP SUP 27/25', 'VHHH AIC 30/24', 'RCAA AIP ENR 3.2' 같은 형식도 잡는다
+HDR_RE = re.compile(r'(?:^|\n)(?:\d+\.\s+)?\d{2}[A-Z]{3}\d{2}\s+\d{2}:\d{2}\s*-\s*(?:UFN|\d{2}[A-Z]{3}\d{2}\s+\d{2}:\d{2})[^\n]*\n'
+                    r'\s*([A-Z]{4} [A-Z0-9][A-Z0-9 ./-]{1,28}?)\s*(?=\n|$)')
+
 def notam_blocks(doc):
     """노탐번호 → 가장 '본문다운' 블록 (page_index, rect, text).
-    같은 번호가 목차·색인에도 나오므로, 유효기간/좌표/E)항/길이로 점수 매겨 선택."""
+    같은 번호가 목차·색인에도 나오므로, 유효기간 바로 아래 번호 줄(헤더)을 최우선, 그다음 E)항/좌표/길이로 점수."""
     cand = {}
-    idre = re.compile(r'[A-Z]{4}\s+(?:[A-Z]+\d+|[A-Z]\d{4})/\d{2}')
-    for pno in range(doc.page_count):
+    first, last = notam_page_range(doc)               # 노탐 패키지 페이지만 (OFP의 'FLIGHT KAL0653/23' 등 제외)
+    if first is None: first, last = 0, doc.page_count - 1
+    for pno in range(first, (last if last is not None else doc.page_count - 1) + 1):
         for b in doc[pno].get_text('blocks'):
             text = b[4]
-            for nid in idre.findall(text):
-                nid = re.sub(r'\s+', ' ', nid).strip()
+            hdr = {re.sub(r'\s+', ' ', m.group(1)).strip() for m in HDR_RE.finditer(text)}
+            # 헤더(유효기간 바로 아래 번호)가 있으면 그것만. 본문 속 'SEE NOTAM VVVV A4273/26' 같은 참조는 노탐이 아님
+            ids = hdr or ({re.sub(r'\s+', ' ', n).strip() for n in ID_RE.findall(text)} if VALID_RE.search(text) else set())
+            for nid in ids:
                 score = (len(text)
+                         + (5000 if nid in hdr else 0)
                          + (2000 if 'E)' in text else 0)
                          + (1500 if COORD_RE.search(text) else 0)
                          + (1500 if VALID_RE.search(text) else 0))
                 cand.setdefault(nid, []).append((score, pno, pymupdf.Rect(b[:4]), text))
-    return {nid: max(lst)[1:] for nid, lst in cand.items()}
+    return {nid: max(lst, key=lambda c: c[0])[1:] for nid, lst in cand.items()}
 
-def follow_blocks(page, rect):
-    """노탐 블록 바로 아래에 이어지는 블록들(다음 노탐 헤더 전까지)"""
-    out = []
-    for b in sorted(page.get_text('blocks'), key=lambda b: b[1]):
-        if b[1] <= rect.y1 - 1 or b[0] > rect.x1: continue
-        s = b[4].lstrip()
-        if VALID_RE.search(b[4]) or s.startswith(('◼', '■', '[')) or re.match(r'Page \d', s) \
-           or re.match(r'\d+\.\s+\d{2}[A-Z]{3}\d{2}', s): break
-        out.append(b)
-    return out
+def _stop_block(s):
+    """다음 노탐/구역 시작이면 True (이어지는 본문이 아님)"""
+    t = s.lstrip()
+    return bool(VALID_RE.search(s) or t.startswith(('◼', '■', '[', '-- BY', '****'))
+                or re.match(r'\d+\.\s+\d{2}[A-Z]{3}\d{2}', t) or re.match(r'END OF', t))
 
-def follow_text(page, rect):
-    out = [b[4] for b in follow_blocks(page, rect)]
+def follow_blocks(doc, pno, rect):
+    """노탐 헤더 블록 아래로 이어지는 블록들 [(page_index, block)].
+    페이지 끝까지 이어지면 다음 페이지 첫머리에서 계속 (2페이지 이상에 걸친 노탐)."""
+    out, p, y0 = [], pno, rect.y1 - 1
+    while True:
+        for b in sorted(doc[p].get_text('blocks'), key=lambda b: b[1]):
+            if b[1] <= y0 or b[0] > rect.x1: continue
+            if re.match(r'\s*Page \d', b[4]): break             # 쪽 번호 = 페이지 끝 → 다음 페이지로
+            if _stop_block(b[4]): return out
+            out.append((p, b))
+        if p + 1 >= doc.page_count: return out
+        p, y0 = p + 1, -1
+
+def follow_text(doc, pno, rect):
+    out = [b[4] for _, b in follow_blocks(doc, pno, rect)]
     return '\n' + '\n'.join(out) if out else ''
+
+def notam_parts(doc, pno, rect):
+    """노탐이 차지하는 영역 [(page_index, Rect)] — 페이지마다 하나"""
+    parts = {pno: pymupdf.Rect(rect)}
+    for p, b in follow_blocks(doc, pno, rect):
+        parts[p] = parts[p] | pymupdf.Rect(b[:4]) if p in parts else pymupdf.Rect(b[:4])
+    return sorted(parts.items())
 
 def token_rects(page, clip, tokens):
     """clip 영역 안에서 토큰(예: B576, SALMI)이 독립 단어로 나온 위치의 글자 영역들.
@@ -336,11 +374,6 @@ def token_rects(page, clip, tokens):
                 out.append(r)
     return out
 
-def full_rect(page, rect):
-    """노탐 전체(헤더 블록 + 이어지는 블록) 영역"""
-    r = pymupdf.Rect(rect)
-    for b in follow_blocks(page, rect): r |= pymupdf.Rect(b[:4])
-    return r
 
 def line_quads(page, rect):
     """블록 영역 내 각 텍스트 줄의 rect 목록 (줄 단위 삭선용)"""
@@ -491,18 +524,20 @@ def annotate(src, dst=None):
     items = {}        # nid -> dict
     geoms = []        # 통합지도에 올릴 (nid, kind, color, [(lat,lon)...])
     for nid, (pno, rect, text) in blocks.items():
-        page = doc[pno]
-        active, s, e = is_active(text, win)
-        abbr = expand_abbrevs(text)
+        parts = notam_parts(doc, pno, rect)             # 페이지를 넘어 이어지는 부분까지
+        full = text + follow_text(doc, pno, rect)
+        active = is_active_sched(full, win)
+        abbr = expand_abbrevs(full)
         coords, coord_rects = [], []
-        for cm in COORD_RE.finditer(text):
+        for cm in COORD_RE.finditer(full):
             lat, lon = coord_to_decimal(cm)
             coords.append((cm.group(0), lat, lon))
-            coord_rects += page.search_for(cm.group(0))
+            for p_, r_ in parts:
+                coord_rects += [(p_, q) for q in doc[p_].search_for(cm.group(0), clip=r_)]
         color = ORANGE_HEX if active else GRAY_HEX
         if coords:                                 # 좌표 있는(구역) 노탐만 지도 오버레이
             geoms.append((nid, '구역', color, [(la, lo) for _, la, lo in coords]))
-        items[nid] = dict(pno=pno, rect=rect, active=active, abbr=abbr,
+        items[nid] = dict(pno=pno, rect=rect, active=active, abbr=abbr, parts=parts, full=full,
                           coords=coords, coord_rects=coord_rects, text=text)
 
     # ── Phase B: SmartBrief식 통합 항로지도 1장
@@ -521,7 +556,7 @@ def annotate(src, dst=None):
         if 'where' not in BRIEF.get(nid, {}): continue
         vm = VALID_RE.search(text)
         if not vm: continue
-        text = text + follow_text(doc[pno], rect)       # 아래로 이어지는 F)/G)/RMK 줄 포함
+        text = items[nid]['full']                       # 아래(다음 페이지 포함)로 이어지는 D)/E)/F)/G) 줄 포함
         a = ERA.analyze(nid, text, re.sub(r'\s+', ' ', vm.group(0)), win, route_t)
         if a: era[nid] = a
     era_pages = {}
@@ -552,7 +587,7 @@ def annotate(src, dst=None):
                 route_firs=route_firs, dest=dest, roles=roles)
     n_eval = {'warn': 0, 'info': 0, 'none': 0}
     print('항로 airway 구간: ' + ' '.join(f'{a}({x}-{y})' for a, x, y, _ in segs) + f'  순항 FL{cruise}')
-    written = matched = 0
+    written = matched = n_auto = 0
     for nid, (pno, rect, text) in blocks.items():
         it = items[nid]; brief = BRIEF.get(nid)
         page = doc.load_page(pno)                  # new_page 후 참조 갱신
@@ -560,16 +595,18 @@ def annotate(src, dst=None):
         abbr_txt = "\n".join(f"  · {a} = {f}" for a, f in it['abbr']) or "  (해당 없음)"
 
         # ③ 본문 좌표 클릭 → 통합 항로지도로 점프
-        for r in it['coord_rects']:
-            page.insert_link({'kind': pymupdf.LINK_GOTO, 'from': r,
-                              'page': map_pageno, 'to': pymupdf.Point(0, 0)})
-            ul = page.add_underline_annot(r); ul.set_colors(stroke=BLUE); ul.update()
+        pages = {p_: (page if p_ == pno else doc.load_page(p_)) for p_, _ in it['parts']}
+        for p_, r in it['coord_rects']:
+            pages[p_].insert_link({'kind': pymupdf.LINK_GOTO, 'from': r,
+                                   'page': map_pageno, 'to': pymupdf.Point(0, 0)})
+            ul = pages[p_].add_underline_annot(r); ul.set_colors(stroke=BLUE); ul.update()
 
         # ① 운항시간 밖 → 빨간 삭선
         if not active:
-            quads = line_quads(page, rect)
-            if quads:
-                so = page.add_strikeout_annot(quads); so.set_colors(stroke=RED); so.update()
+            for p_, r_ in it['parts']:
+                quads = line_quads(pages[p_], r_)
+                if quads:
+                    so = pages[p_].add_strikeout_annot(quads); so.set_colors(stroke=RED); so.update()
 
         # ④ 한국어 브리핑 노트 (요약→상세 2단계 팝업). 라이브러리 없으면 폴백.
         if nid in era:
@@ -586,19 +623,20 @@ def annotate(src, dst=None):
             written += 1
             summary, detail = brief['summary'], brief['detail']
         else:
-            summary = "(요약 미작성 — 라이브러리에 추가 예정)"
-            detail = re.sub(r'\s+', ' ', it['text'])[:200]
+            summary, detail = SM.auto_summary(nid, it['full'])   # 라이브러리에 없으면 규칙 기반 자동 요약
+            n_auto += 1
         # ⑤ 우리 항로(airway 구간·waypoint)와 일치 → 빨간 네모 (시간대 무관)
         rm_txt = []
         if nid.split()[0] in route_firs:            # 우리 항로가 지나는 FIR 발행 노탐만
-            awys, fx = ERA.route_match(nid, text + follow_text(page, rect), segs, rfixes, exclude=AIRPORTS)
+            awys, fx = ERA.route_match(nid, it['full'], segs, rfixes, exclude=AIRPORTS)
             if awys or fx:
                 toks = [a.split('(')[0] for a in awys] + fx
                 info = '우리 항로 일치: ' + ', '.join(awys + fx)
-                for r in token_rects(page, full_rect(page, rect), toks):
-                    sq = page.add_rect_annot(r + (-1.5, -1, 1.5, 1))
-                    sq.set_colors(stroke=RED); sq.set_border(width=1.5)
-                    sq.set_info(title='항로 일치', content=info); sq.update()
+                for p_, r_ in it['parts']:
+                    for r in token_rects(pages[p_], r_, toks):
+                        sq = pages[p_].add_rect_annot(r + (-1.5, -1, 1.5, 1))
+                        sq.set_colors(stroke=RED); sq.set_border(width=1.5)
+                        sq.set_info(title='항로 일치', content=info); sq.update()
                 matched += 1
                 rm_txt = ["[항로 일치 ■빨간 박스]",
                           "  airway: " + (', '.join(awys) or '-'),
@@ -607,16 +645,17 @@ def annotate(src, dst=None):
         # ⑥ 3단계 평가 (시간·경로·기종) → '주의'는 노탐 전체 빨간 박스
         ev_txt = []
         if EVAL_SAMPLES == 'ALL' or nid in EVAL_SAMPLES:
-            ftxt = text + follow_text(page, rect)
+            ftxt = it['full']
             vm2 = VALID_RE.search(ftxt)
             if vm2:
                 ev = EV.evaluate(nid, ftxt, re.sub(r'\s+', ' ', vm2.group(0)), ectx)
                 n_eval[ev['level']] += 1
                 ev_txt = ["[평가 · B787 기준]"] + ev['lines'] + [""]
                 if ev['level'] == 'warn':
-                    wb = page.add_rect_annot(full_rect(page, rect) + (-5, -4, 5, 4))
-                    wb.set_colors(stroke=RED); wb.set_border(width=2.5)
-                    wb.set_info(title='주의 노탐', content=ev['conclusion']); wb.update()
+                    for p_, r_ in it['parts']:              # 페이지를 넘으면 페이지마다 박스
+                        wb = pages[p_].add_rect_annot(r_ + (-5, -4, 5, 4))
+                        wb.set_colors(stroke=RED); wb.set_border(width=2.5)
+                        wb.set_info(title='주의 노탐', content=ev['conclusion']); wb.update()
                 print(f"  평가 {nid}: {ev['conclusion']}")
         note = [f"【{nid}】 {'■ 운항시간 외(삭선)' if not active else '● 유효'}", ""] + ev_txt + rm_txt + [
                 "[요약]", summary, "",
@@ -631,7 +670,7 @@ def annotate(src, dst=None):
     strike = sum(1 for nid in blocks if not items[nid]['active'])
     print(f'항로 일치(빨간 박스): {matched}건')
     print(f"3단계 평가: 주의 {n_eval['warn']} · 참고 {n_eval['info']} · 비해당 {n_eval['none']}")
-    print(f'주석 완료: 노탐 {len(blocks)}건  요약작성 {written}  미작성 {len(blocks)-written}  삭선 {strike}')
+    print(f'주석 완료: 노탐 {len(blocks)}건  요약(라이브러리) {written}  자동요약 {n_auto}  삭선 {strike}')
     # 노탐 패키지 페이지 + 부록(지도·분석)만 남기고 OFP 등은 삭제
     first, last = notam_page_range(doc)
     if first is not None and last is not None:

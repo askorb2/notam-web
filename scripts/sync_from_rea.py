@@ -5,7 +5,7 @@ import os, shutil, re
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REA = os.path.join(os.path.dirname(HERE), 'REA')
-FILES = ['notam_annotate.py', 'era_analysis.py', 'notam_eval.py', 'notam_briefs.json']
+FILES = ['notam_annotate.py', 'era_analysis.py', 'notam_eval.py', 'notam_summary.py', 'notam_briefs.json']
 
 for f in FILES:
     shutil.copy2(os.path.join(REA, f), os.path.join(HERE, 'py', f))

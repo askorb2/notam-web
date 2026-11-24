@@ -141,18 +141,536 @@
   "detail": "사격(FRNG)으로 사용금지: SID RWY 17L/R BUNTA 2A·ITBAM 1A; VOR Y/ILS Y RWY 35L/R 일부 IAF(DAN R336.1/R307.2/R254.9 D14.5). 일정 16~24일 시간대별(23일 2300-2359, 24일 0000-0330·1130-1330Z 등)."
  },
  "RKRR E5424/26": {
-  "where": "남해안 임시 제한구역 — 고흥·여수 남쪽 해상(34°08′~35°00′N, 127°18′~128°22′E), 7,000ft~FL430. 정기 민항기(RKJY·RKPS 출도착)는 제외."
+  "where": "남해안 임시 제한구역 — 고흥·여수 남쪽 해상(34°08′~35°00′N, 127°18′~128°22′E), 7,000ft~FL430. 정기 민항기(RKJY·RKPS 출도착)는 제외.",
+  "summary": "남해안 임시 제한구역(7,000ft~FL430) 활성 — 지정 시간, RKJY·RKPS 정기편 예외.",
+  "detail": "임시 제한구역 활성: 350000N1271814E-350000N1282230E-344930N1282130E-340847N1271813E 다각형, 7,000ft AMSL~FL430. D) 23일 0134-0230·2250-2330, 24일 1000-1130, 25일 2250-2330, 26일 1000-1130, 27일 2250-2330, 29일 0100-0230Z. RKJY·RKPS 출도착 정기 민항기 제외."
  },
  "RKRR E5147/26": {
-  "where": "원주(WJU) 공항 인근 임시 제한구역 — 반경 3NM 원, 7,000~10,000ft AMSL."
+  "where": "원주(WJU) 공항 인근 임시 제한구역 — 반경 3NM 원, 7,000~10,000ft AMSL.",
+  "summary": "원주 부근 임시 제한구역(반경 3NM, 7,000~10,000ft) 매일 0200~0400Z.",
+  "detail": "372631N1275757E 중심 반경 3NM 임시 제한구역, 7,000ft~10,000ft AMSL. D) 매일 0200-0400Z, 02NOV26~30NOV26. 원주공항 포함."
  },
  "RJJJ R2029/26": {
-  "where": "사쿠라지마 화산 분화 — 가고시마 화산재 구름 관측(04:40Z), 31°35′~31°45′N 부근."
+  "where": "사쿠라지마 화산 분화 — 가고시마 화산재 구름 관측(04:40Z), 31°35′~31°45′N 부근.",
+  "summary": "사쿠라지마 화산재 구름 관측(0440Z), SFC~FL060.",
+  "detail": "사쿠라지마(아이라 칼데라, 가고시마) 화산 활동. 0440Z 화산재 구름 관측, N3135 E13037~N3145 E13042 구역, SFC~FL060."
  },
  "VVHM A4111/26": {
-  "where": "베트남 남부 사격구역 — 메콩 델타 쪽(10°31′N 105°00′E) 소구역, GND~4,400ft, 구역 내 비행 금지."
+  "where": "베트남 남부 사격구역 — 메콩 델타 쪽(10°31′N 105°00′E) 소구역, GND~4,400ft, 구역 내 비행 금지.",
+  "summary": "캄보디아 국경 부근 사격구역(GND~4,400ft) — 비행 금지, 지정 일·시간.",
+  "detail": "사격(FRNG) 구역 103132N1045945E~103052N1045940E 사각형, GND~4,400ft AMSL, 모든 비행 금지. D) 9·12·30일 0030-0330·0630-0930, 10일 1200-1400, 11·26·28일 0030-0330·0630-0930·1200-1400Z."
  },
  "VTBB J6804/25": {
-  "where": "태국 해군 고층기상 풍선 관측 — 사따힙(우타파오 공항 포함) 중심 반경 32NM, GND~FL520."
+  "where": "태국 해군 고층기상 풍선 관측 — 사따힙(우타파오 공항 포함) 중심 반경 32NM, GND~FL520.",
+  "summary": "사타힙(우타파오) 고층 기상 풍선 관측 — 반경 32NM, GND~FL520, 매일 2300~0100·1000~1200Z.",
+  "detail": "AIP SUP A57/25: 태국 해군 사타힙(WMO 48477) 고층 기상 관측 풍선, 124135N1005854E 중심 반경 32NM, GND~FL520. D) 매일 2300-0100Z, 1000-1200Z. 우타파오 공항 포함. 무인 자유풍선 주의, ATC가 교통정보 제공."
+ },
+ "RKSI Z1294/25": {
+  "summary": "RKSI 주기장 505번 운영상 폐쇄 (AIP SUP 102/25, ~27.1.12).",
+  "detail": "AIRAC AIP SUP 102/25 트리거: 24DEC25 1600Z~12JAN27 1500Z, 항공기 주기장 505번 운영 목적 사용으로 폐쇄. 변경 사항은 최신 NOTAM 참조."
+ },
+ "VTBS AIP SUP 13/25": {
+  "summary": "VTBS 주기장 101~114 VDGS(도킹 유도장치) 고장.",
+  "detail": "주기장 101~114의 시각 도킹 유도장치(VDGS) 사용 불가. 마샬러 유도 필요 가능. 07MAR25부터 별도 해제 시까지."
+ },
+ "SECY COAD07/26": {
+  "summary": "항공보안 경보 단계: 전 지점 ALERT 4(보통) — 정상 보안절차 유지 (11월).",
+  "detail": "회사 보안 공지. 기간 01NOV26~30NOV26(KST). 전 국내·해외 지점 ALERT 4, 나머지 단계 해당 없음. ALERT 4·5: ASR 및 각국 규정에 따른 정상 보안 업무 유지. ALERT 3 이상이면 승무원 보안 브리핑 등 추가 조치."
+ },
+ "RKPC COAD01/26": {
+  "summary": "RKPC CODE F 항공기 운영시간 1400~2130Z (B787=CODE E, 비해당).",
+  "detail": "제주공항 운영시간(AIP AD 2.3): CODE F 항공기(A380·B747-8급) 운항은 1400~2130 UTC에만 가능. B787(CODE E)은 해당 없음."
+ },
+ "RKPC COAD02/26": {
+  "summary": "RKPC 유사 호출부호 주의: KE1722 / TW722(SONOROUS).",
+  "detail": "같은 주파수에서 KE1722(출발)와 티웨이 TW722(호출부호 SONOROUS) 운항 예정 — 교신 시 호출부호 확인. 27OCT26~31DEC27."
+ },
+ "RKPC COAD03/26": {
+  "summary": "RKPC 26/27 시즌 제·방빙액 (KAS: KILFROST DF PLUS=Type1, ABC-S PLUS=Type4).",
+  "detail": "제주 제·방빙 업체 KAS 사용 유종: KILFROST DF PLUS(Type 1), KILFROST ABC-S PLUS(Type 4). 31OCT26~30APR27."
+ },
+ "RKPC COAD01/25": {
+  "summary": "RKPC RNP(AR) 접근 인가 기종에 B787-8/9/10 포함 — RNP Z RWY 07/25 (AR).",
+  "detail": "인가 기종: B737-8/800/900ER, B748, B777, B787-8/9/10, A350-900, A330(지정 등록기호만), A321-200. 인가 접근: RNP Z RWY 07 (AR), RNP Z RWY 25 (AR). B737-8 최저 RNP 0.3NM(일부 HL기 0.1NM)."
+ },
+ "RKPC COAD05/21": {
+  "summary": "RKPC RWY 31 이륙은 A220·B737·A321만 허용 (B787 불가).",
+  "detail": "활주로 제한 주의: RWY 31에서의 이륙은 A220, B737, A321에만 허용. B787은 RWY 31 이륙 불가."
+ },
+ "RKPC A1650/26": {
+  "summary": "RKPC RWY 13/31 매일 1400~2100Z 공사 폐쇄 (~12.28).",
+  "detail": "RWY 13/31 공사(WIP)로 폐쇄, D) 매일 1400-2100Z, 05NOV26~28DEC26. 정상 운영 복귀는 10분 전 통보. 정기편 종료 후 시작 시각 조정될 수 있음."
+ },
+ "RKPC A1628/26": {
+  "summary": "RKPC 주활주로 RWY 07/25 매일 1400~2100Z 공사 폐쇄 (~12.28).",
+  "detail": "RWY 07/25 공사(WIP)로 폐쇄, D) 매일 1400-2100Z, 04NOV26~28DEC26. 정상 운영 복귀는 60분 전 통보. 정기편 종료 후 시작 시각 조정 가능. 회항 시 야간 활주로 폐쇄 여부 확인."
+ },
+ "RKPC A1544/26": {
+  "summary": "제주 TMA 10,000ft 이하 250KT 이하 속도제한 변경.",
+  "detail": "RKPC AIP AD 2.22 비행절차 1.4 변경: 제주 TMA 내 10,000ft 미만 전 항공기 IAS 250KT 이하. 성능·형상상 준수 불가 시 필요한 최소 안전속도를 ATC에 통보. 31OCT26~23DEC26."
+ },
+ "RKPC Z0446/26": {
+  "summary": "RKPC RWY 07 ILS/DME 교체 공사로 사용 불가 (~27.4.14) — RWY 07 저시정 이륙 제한.",
+  "detail": "AIP SUP 56/26 트리거: 05AUG26~14APR27 RWY 07 ILS/DME 교체로 사용 불가. ILS Z/LOC Z, ILS Y/LOC Y RWY 07 CAT I·II 절차 사용 불가. RWY 07 인증 TGS 이륙 불가, RVR 150m 미만 시정에서 RWY 07 이륙 금지."
+ },
+ "ROAH COAD01/25": {
+  "summary": "ROAH RWY 18R/36R CAT I 오토랜드 금지 (LOC 코스 오프셋).",
+  "detail": "ILS 로컬라이저 코스가 활주로 중심선과 오프셋되어 RWY 18R/36R에서 CAT I 오토랜드 금지."
+ },
+ "ROAH COAD01/20": {
+  "summary": "ROAH 출발 시 K-FILE 고도제한 1200ft 준수 (GPWS DON'T SINK 경고 방지).",
+  "detail": "K-FILE 출발 정보의 1200ft 고도제한을 엄격히 지킬 것 — GPWS 'DON'T SINK' 경고 방지."
+ },
+ "ROAH H4309/26": {
+  "summary": "ROAH 주활주로 18L/36R 공사 폐쇄 — 11/17-19·24-27·30일 1400~2130Z.",
+  "detail": "RWY 18L/36R 공사(CONST)로 폐쇄. D) 17-19, 24-27, 30일 1400-2130Z. 폐쇄되지 않은 TWY로 활주로 횡단 가능."
+ },
+ "ROAH H4308/26": {
+  "summary": "ROAH 주활주로 18L/36R 정비 폐쇄 — 11/16·20·23일 1400~2130Z.",
+  "detail": "RWY 18L/36R 정비(MAINT)로 폐쇄. D) 16, 20, 23일 1400-2130Z. 폐쇄되지 않은 TWY로 횡단 가능. 최소 1시간 전 사전허가 받은 항공기는 예외."
+ },
+ "ROAH H4009/26": {
+  "summary": "ROAH RWY 18R/36L 정비 폐쇄 — 11월 지정일 1400~2130Z.",
+  "detail": "RWY 18R/36L 정비로 폐쇄. D) 1, 7-8, 14-15, 21-22, 28-29일 1400-2130Z. 최소 1시간 전 사전허가 항공기 예외."
+ },
+ "ROAH H3682/26": {
+  "summary": "ROAH RWY 36R 오버런 끝 제트 배리어 고장.",
+  "detail": "RWY 36R 오버런 끝의 제트 배리어 고장으로 사용 불가. 최소 30분 전 사전허가 받은 항공기는 예외. 30SEP26~29DEC26."
+ },
+ "ROAH 4126/26": {
+  "summary": "ROAH RWY 18L/36R 활주로 진입등·이륙대기등 정비로 꺼짐 (11/23 1430~1730Z).",
+  "detail": "정비로 RWY 18L/36R의 활주로 진입등(RWY-ENTRANCE-LGT)과 이륙대기등(TKOF-HOLD-LGT) 전부 사용 불가. 23NOV26 1430~1730Z. (H4137/26과 같은 내용)"
+ },
+ "ROAH H4137/26": {
+  "summary": "ROAH RWY 18L/36R 활주로 진입등·이륙대기등 정비로 꺼짐 (11/23 1430~1730Z).",
+  "detail": "정비로 RWY 18L/36R의 활주로 진입등과 이륙대기등 전부 사용 불가. 23NOV26 1430~1730Z."
+ },
+ "ROAH H3993/26": {
+  "summary": "ROAH RWY 36R ILS(LOC·GP·DME) 공사로 사용 불가 — 11월 지정일 1400~2100Z.",
+  "detail": "RWY 36R ILS 로컬라이저·글라이드패스·DME 공사로 사용 불가. D) 2-3, 9-10, 12-13, 16-18, 23-24, 27, 30일 1400-2100Z."
+ },
+ "ROAH H3992/26": {
+  "summary": "ROAH RWY 18R ILS(LOC·GP·DME) 공사로 사용 불가 — 11월 지정일 1400~2100Z.",
+  "detail": "RWY 18R ILS 로컬라이저·글라이드패스·DME 사용 불가. D) 1, 7-8, 14-15, 21-22, 28-29일 1400-2100Z."
+ },
+ "ROAH H3991/26": {
+  "summary": "ROAH RWY 36L ILS(LOC·GP·DME) 공사로 사용 불가 — 11월 지정일 1400~2100Z.",
+  "detail": "RWY 36L ILS 로컬라이저·글라이드패스·DME 사용 불가. D) 1, 7-8, 14-15, 21-22, 28-29일 1400-2100Z."
+ },
+ "RJFF COAD01/26": {
+  "summary": "RJFF 26/27 시즌 제·방빙액 (JAL: SAFEWING MP I LFD 80=Type1, MP IV LAUNCH=Type4).",
+  "detail": "후쿠오카 제·방빙 업체 JAL 사용 유종: CLARIANT SAFEWING MP I LFD 80(Type 1), SAFEWING MP IV LAUNCH(Type 4). 31OCT26~30APR27."
+ },
+ "RJFF COAD01/07": {
+  "summary": "RJFF 공항 24시간이나 1300~2200Z는 사전허가 필요, CIQ 조율 필요.",
+  "detail": "공항 운영 H24, 단 1300Z~2200Z는 허가 필요. 세관·출입국·검역(CIQ)은 조율 필요. 지연·추가편 시 CIQ 가능 시간: 출발 1030Z~0100Z, 도착 1100Z~2300Z. 야간 회항 시 확인."
+ },
+ "RJFF F1160/26": {
+  "summary": "RJFF RWY 16R/34L 공사 폐쇄 — 11월 지정일 1330~2130Z.",
+  "detail": "RWY 16R/34L 공사로 폐쇄. D) 17-20, 23-27, 30일 1330-2130Z."
+ },
+ "RJFF F1152/26": {
+  "summary": "RJFF RWY 16R/34L 정비 폐쇄 — 11월 지정일 1330~2130Z.",
+  "detail": "RWY 16R/34L 정비로 폐쇄. D) 1-16, 21-22, 28-29일 1330-2130Z. 최소 1시간 전 사전허가 항공기 예외."
+ },
+ "RJFF F1146/26": {
+  "summary": "RJFF RWY 16L/34R 정비 폐쇄 — 11월 대부분 날짜 1330~2130Z.",
+  "detail": "RWY 16L/34R 정비로 폐쇄. D) 1-3, 5, 7-8, 11-12, 14-15, 18-30일 1330-2130Z. 최소 1시간 전 사전허가 항공기 예외. 16R/34L 폐쇄 NOTAM과 겹치는 날은 야간 공항 사용에 주의."
+ },
+ "RJFF F1258/26": {
+  "summary": "RJFF TWY E2 활주로 진입등 고장 (~11.25).",
+  "detail": "E2의 활주로 진입등(RWY-ENTRANCE-LGT) 사용 불가. AIP SUP 245/26 TWY:7 참조. 다음 기간은 후속 NOTAM으로 통보. 18NOV26 2100Z~25NOV26 1500Z."
+ },
+ "RJFF F1167/26": {
+  "summary": "RJFF 주기장 56·57·58 식별표지 고장 (~11.25).",
+  "detail": "주기장(SPOT) 56, 57, 58의 항공기 주기장 식별 표지판 사용 불가. AIP SUP 245/26 APRON:1 참조."
+ },
+ "RJFF F1107/26": {
+  "summary": "RJFF RWY 34L LOC·LOC-DME 공사로 사용 불가 — 10/19~12/4 지정일 1330~2100Z.",
+  "detail": "RWY 34L 로컬라이저 및 LOC-DME 공사로 사용 불가. D) 10월 19-23·26-30, 11월 2-6·9-13·16-20·23-27, 11/30~12/4 1330-2100Z."
+ },
+ "RJFF F1106/26": {
+  "summary": "RJFF RWY 16R LOC·LOC-DME 공사로 사용 불가 — 10/19~12/4 지정일 1330~2100Z.",
+  "detail": "RWY 16R 로컬라이저 및 LOC-DME 공사로 사용 불가. D) 10월 19-23·26-30, 11월 2-6·9-13·16-20·23-27, 11/30~12/4 1330-2100Z."
+ },
+ "RJFF AIP SUP 223/25": {
+  "summary": "RJFF 장애물로 RNP RWY 16L/16R 접근 최저치 상향 (CAT D LPV DA 486ft/RVR 1600m).",
+  "detail": "장애물로 접근절차 변경. RNP RWY 16L LPV: CAT C DA(H) 349'(334')/RVR 1000m → 477'(462')/1200m, CAT D 359'(344')/1400m → 486'(471')/1600m. RNP RWY 16L·16R LNAV: CAT C/D MDA(H) 510'(495') → 590'(575'). 04JAN26~30MAR27."
+ },
+ "RJFF F1170/26": {
+  "summary": "RJFF RWY 16L 연쇄섬광등(SFL) 고장 (~11.25).",
+  "detail": "RWY 16L 진입등의 연쇄섬광등(SEQUENCED FLASHING LIGHTS) 사용 불가. AIP SUP 245/26 RWY:1 참조. 28OCT26~25NOV26."
+ },
+ "RORS M1540/26": {
+  "summary": "RORS RWY 17/35 활주로 중심선등(RCLL) 공사로 사용 불가.",
+  "detail": "RWY 17/35 활주로 중심선등 공사로 사용 불가. 18NOV26~17FEB27."
+ },
+ "RORS M1310/26": {
+  "summary": "RORS RWY 17 진입등(PALS) 일부 고장 — 사용 가능 길이 900m.",
+  "detail": "RWY 17 PALS 일부 고장, 등화가 번갈아 점등. 사용 가능한 진입등 길이 900m. 16SEP26~15DEC26."
+ },
+ "RCTP AIP AMDT 04/26": {
+  "summary": "RCTP 활주로 매일 정기 폐쇄: 05L/23R 0300~0330Z, 05R/23L 0400~0430Z.",
+  "detail": "AIP 개정 04/26: 매일 활주로 폐쇄 일정 — RWY 05L/23R 0300-0330Z, RWY 05R/23L 0400-0430Z. 01OCT26부터."
+ },
+ "RCTP A4267/26": {
+  "summary": "RCTP RWY 05L/23R→TWY N7 고속탈출 유도로 지시등(RETILS) 공사로 고장.",
+  "detail": "RWY 05L/23R에서 TWY N7으로 나가는 고속탈출 유도로 지시등(RETILS) 공사로 사용 불가. 22NOV26~26NOV26 2220Z."
+ },
+ "RCTP A4045/26": {
+  "summary": "RCTP 공항 주변·접근경로 조류(왜가리·백로 등) 다수 — 2100~1100Z, 0~1500ft.",
+  "detail": "11월 내내 2100-1100Z 조류 집중: 공항 주변 및 RWY 05R/23L, 05L 접근 경로에 왜가리(0-1500ft, 1-2kg), 대백로(0-1500ft), 물수리(0-1000ft), 흰뺨검둥오리(0-300ft) 등."
+ },
+ "VHHH COAD01/25": {
+  "summary": "VHHH RNP(AR) 접근 인가 기종에 B787-8/9/10 포함 — 07R/25L/25R/25C RNP(AR).",
+  "detail": "인가 기종: B737-8/800/900ER, B748, B777, B787-8/9/10, A350-900, A330(지정 등록기호), A321-200. 인가 접근: RNP Z·Y RWY 07R (AR), RNP Z·Y RWY 25L (AR), RNP Y RWY 25R (AR), RNP Y RWY 25C (AR)."
+ },
+ "VHHH COAD03/23": {
+  "summary": "VHHH B747-400 소음할당(QC) 제한 — 1400~2259Z 출발 제한 (B787 비해당).",
+  "detail": "소음할당제(QC SCHEME) 시행, B747-400 대상. QC4 제한 활주로 시간 1400-2259Z, 비행계획 EOBT 제한 1335-2245Z, 푸시백 제한 1330-2240Z."
+ },
+ "VHHH COAD02/22": {
+  "summary": "VHHH 유사 호출부호 주의: KE314/KE214, KE2022/KE2002/KE2042.",
+  "detail": "홍콩에서 KE314와 KE214, 또는 KE2022·KE2002·KE2042의 호출부호 혼동 주의."
+ },
+ "VHHH A2714/26": {
+  "summary": "VHHH 공항 인증일 24NOV26로 변경 (AIP AD 1.5 참고사항).",
+  "detail": "AIP AD 1.5 관련: VHHH 비행장 인증 일자를 2026년 11월 24일로 개정. 운항 영향 없음."
+ },
+ "VHHH AIP SUP 27/25": {
+  "summary": "VHHH 활주로 정기 폐쇄 일정(요일별 1800~2359Z) — 07L/25R·07C/25C·07R/25L.",
+  "detail": "홍콩 활주로 폐쇄 프로그램(UTC): 07L/25R(북) 월·수·토 1800-2259 대기(STANDBY), 화·목 1800-2359 정비. 07C/25C(중앙) 일·금 1800-2359 정비. 07R/25L(남) 일·화·목·금 1800-2259 대기, 월·수·토 1800-2359 정비. 대기 중인 폐쇄 활주로는 운영 활주로가 쓸 수 없게 되면 사용 가능. 변경은 NOTAM으로."
+ },
+ "VHHH A2698/26": {
+  "summary": "VHHH RWY 07R/25L ILS(IZSR·ITFL) 비행점검으로 사용 불가 — 11/21-23·12/1 2100~2359Z.",
+  "detail": "RWY 07R ILS 'IZSR'와 RWY 25L ILS 'ITFL'(110.9MHz/CH46X) 비행점검(FLTCK)으로 사용 불가. 신호가 나오더라도 항법용으로 쓰지 말 것. D) NOV 21·22·23, DEC 01 2100-2359Z."
+ },
+ "VHHH A2581/26": {
+  "summary": "VHHH ILS RWY 25R RNAV 트랜지션은 RNP1·RNAV1(DME/DME/IRU) 모두 사용 가능.",
+  "detail": "AIP AD 2.24 접근 트랜지션 차트(AD 2-VHHH-IAC-06B) 관련: ILS RWY 25R로의 RNAV 트랜지션을 RNP1 및 RNAV1(DME/DME/IRU) 항공기 모두 사용 가능. AIC 30/24 3.1항 보충. ~09DEC26."
+ },
+ "VHHH A2301/26": {
+  "summary": "VHHH RNP Z/Y RWY 07R (AR) 최저치 변경 — 전 CAT OCA(H) 490(463)ft, RVR 1500m.",
+  "detail": "RNP Z RWY 07R (AR)(AD-2-VHHH-IAC-01E)와 RNP Y RWY 07R (AR)(IAC-01G)의 OCA(OCH)·RVR 개정: CAT A/B/C/D 모두 OCA(OCH) 490(463)ft, RVR 1500m. 02OCT26부터."
+ },
+ "VHHH AIC 30/24": {
+  "summary": "VHHH ILS RWY 25R: 'TOPUN' 통과 후에만 ILS 모드 arming. 익숙하지 않으면 RNP Z/LOC 요청 가능.",
+  "detail": "RWY 25R ILS 접근 운영 요건: 조종사는 'TOPUN' 통과 후에만 ILS 모드(LOC/GS)를 연결할 것. 이 요건에 익숙하지 않으면 RNP Z RWY 25R 또는 LOC RWY 25R 접근을 요청할 수 있음."
+ },
+ "ZJSY G4706/26": {
+  "summary": "ZJSY 단일 활주로 08/26 정비 폐쇄 — 매주 월·화·금 1830~2130Z.",
+  "detail": "RWY 08/26(단일 활주로) 정비로 폐쇄. D) 매주 월·화·금 1830-2130Z, 26OCT26~29DEC26. 해당 시간 산야 공항 사용 불가."
+ },
+ "ZJSY G4500/26": {
+  "summary": "ZJSY 공항 반경 3km 조류 활동 — 2100~1500Z, 0~1000m.",
+  "detail": "공항 기준점(ARP) 중심 반경 3km 조류 떼 활동. 활동 집중 시간 2100-1500Z(익일), 고도 0~1000m. 퇴치 작업 중. 이착륙 시 주의. ~31DEC26."
+ },
+ "ZJSY G5109/26": {
+  "summary": "ZJSY RWY 08/26 HUD 특별 CAT I 사용 불가.",
+  "detail": "RWY 08/26 HUD 이용 특별 CAT I 접근 사용 불가. 17NOV26~17FEB27."
+ },
+ "VVTS COAD02/23": {
+  "summary": "VVTS 유사 호출부호 주의: KE475 / VN405·VN415.",
+  "detail": "비행 중 같은 주파수에서 KE475와 베트남항공 VN405, VN415 운항 가능 — ATC 교신 시 주의."
+ },
+ "VVTS COAD02/20": {
+  "summary": "VVTS VDGS 사용 시 지상속도 제한: 정지선 20m 전까지 8kt, 20~3m 4kt.",
+  "detail": "VDGS 시작점부터 정지선 20m 전까지 8kt 이하, 20m~3m 구간 4kt 이하, 지정 정지선에 정지하도록 감속."
+ },
+ "VVTS A4307/26": {
+  "summary": "VVTS RWY 25R/07L 매일 1800~2300Z 임시 폐쇄 (비상기·B747-8 요청 시 사용).",
+  "detail": "RWY 25R/07L 임시 폐쇄. D) 매일 1800-2300Z, 10NOV26~09DEC26. 비상 항공기 또는 B747-8 운항 요청 시 사용 가능."
+ },
+ "VVTS A4310/26": {
+  "summary": "VVTS RWY 25R/07L 등화 매일 1800~2300Z 사용 불가.",
+  "detail": "RWY 25R/07L 등화 시스템 사용 불가. D) 매일 1800-2300Z, 10NOV26~09DEC26."
+ },
+ "VVTS A4309/26": {
+  "summary": "VVTS RWY 25R ILS(LOC·GP·DME) 매일 1800~2300Z 사용 불가.",
+  "detail": "RWY 25R ILS 로컬라이저·글라이드패스·DME 사용 불가. D) 매일 1800-2300Z, 10NOV26~09DEC26."
+ },
+ "VVNB COAD01/26": {
+  "summary": "VVNB 유사 호출부호 주의: KE441/VJ442, KE442/VJ441.",
+  "detail": "같은 주파수에서 KE441과 비엣젯 VJ442, KE442와 VJ441 운항 가능 — 교신 시 주의."
+ },
+ "VVNB COAD01/25": {
+  "summary": "VVNB 도어 클로즈 후 하노이 지점 연락: SATCOM/ACARS로 OCC 경유.",
+  "detail": "도어 클로즈 후 하노이 지점과 연락할 때는 SATCOM 또는 ACARS로 OCC에 보내면 OCC가 지점에 전달. 승객 처리 관련은 'GLOBAL ACS' 구글 챗 사용 가능."
+ },
+ "VVNB COAD02/24": {
+  "summary": "VVNB 일부 접근절차는 실링(운고) 최저치 필요 — 차트의 RVR/VIS 앞 작은 숫자.",
+  "detail": "VVNB 일부 접근절차는 운고(CEILING) 최저치가 요구됨. 요구 시 차트에서 RVR 또는 VIS 앞에 작은 글씨로 표시."
+ },
+ "VVNB COAD04/21": {
+  "summary": "VVNB VDGS 사용 시 지상속도 제한: 정지선 20m 전까지 8kt, 20~3m 4kt.",
+  "detail": "VDGS 시작점부터 정지선 20m 전까지 8kt 이하, 20m~3m 4kt 이하, 지정 정지선에 정지하도록 감속."
+ },
+ "VVNB COAD05/20": {
+  "summary": "VVNB 화물기 예정시각 20분 이상 조기 착륙 금지 (여객기 비해당).",
+  "detail": "베트남 항공당국(CAAV)이 화물기 조기 도착을 감시. 화물기는 예정시각보다 20분 넘게 일찍 착륙 불가(여객기 화물 전용편 제외). FPL의 ETD 이후 출발. 문의는 회사 무선으로 KE 디스패치."
+ },
+ "VVNB A4390/26": {
+  "summary": "VVNB RWY 11R/29L 매일 1800~2300Z 정비로 이착륙 불가 (~11.23).",
+  "detail": "RWY 11R/29L 정비로 이착륙 불가. D) 매일 1800-2300Z, 17NOV26~23NOV26. VIP편, 시정 2000m 미만, 위험기상 시 작업 중단. 회사 주석: CODE F(B748) 사용 활주로."
+ },
+ "VVNB A3116/26": {
+  "summary": "VVNB 공항 및 주변 조류 활동 증가 — 조류 충돌 주의.",
+  "detail": "공항 및 주변 조류 활동 증가로 모든 출·도착 항공기 조류 충돌 가능성 높음. 11SEP26~30NOV26."
+ },
+ "RKRR COAD01/26": {
+  "summary": "인천 FIR CPDLC 시험운영 — FL160 이상, 매일 1500~1859Z (로그온 RKDA/RKRR).",
+  "detail": "인천 FIR(대구 ACC·인천 ACC) CPDLC 시험운영: FL160~FL599, 매일 1500-1859Z. 로그온 주소 대구 ACC [RKDA], 인천 ACC [RKRR]. FIR 진입편은 경계 15분 전 이상, FIR 내 출발편은 이륙 전 또는 CPDLC 공역 진입 전 로그온(진입 3~5분 전 연결). 30SEP26~30SEP27."
+ },
+ "RKRR Z0868/26": {
+  "summary": "한라산 항로 레이더(PSR) 정비로 사용 불가 — 11~12월 지정일 0000~0759Z.",
+  "detail": "RSR HALLA(한라산 항로 1차 레이더) 정비로 사용 불가. D) NOV 17-19·23-25·27·30, DEC 01-03 0000-0759Z, DEC 04 0000-1059Z."
+ },
+ "RKRR Z0867/26": {
+  "summary": "한라산 항로 레이더 PSR 일부 사용 불가 (~12.4).",
+  "detail": "RSR HALLA 1차 감시 레이더(PSR) 일부 정비로 사용 불가. 17NOV26~04DEC26 1059Z."
+ },
+ "RKRR Z0764/26": {
+  "summary": "서산(SOT) VORTAC 교체로 사용 불가 — 3705N12701E 사용, SOT 기반 DME/DME 불가.",
+  "detail": "VORTAC SOT 116.9MHz/CH116X 교체로 사용 불가(15OCT26~30DEC26). 1) SOT 대신 3705N12701E 사용 2) SOT를 필수 DME로 쓰는 항로에서 DME/DME 항법 불가 3) 비RNAV 항공기는 SOT 커버리지 내 항로 비행 전 대구/인천 ACC에 레이더 유도 요청."
+ },
+ "RKRR Z0892/26": {
+  "summary": "제주 남부 저고도 섹터 12,000ft 미만 ATS 주파수 사용 불가 (전원 고장).",
+  "detail": "제주 남부 저고도 섹터 12,000ft 미만 공역에서 전원 공급 고장으로 ATS 통신 주파수 121.5, 125.725, 132.825, 243.0MHz 사용 불가. 21NOV26~30NOV26."
+ },
+ "RKRR CHINA SUP 16/21": {
+  "summary": "AKARA-FUKUE 회랑 관제 이양: 서행 SADLI에서 상하이 ACC로, 동행 125E에서 인천 ACC로.",
+  "detail": "AKARA-FUKUE 회랑 새 ATS 협정. 서행(WB): SADLI에서 인천→상하이 ACC 120.95(주)/134.00MHz. 동행(EB) 제주 방면: 125E에서 상하이→인천 ACC 124.525(주)/132.2MHz, 그 외 방면: SADLI 또는 125E에서 123.725MHz. 125E 서쪽은 상하이 ACC, 동쪽은 인천 ACC 주파수 청취(후쿠오카 ACC와 혼동 주의)."
+ },
+ "RKRR Z0817/26": {
+  "summary": "인천 FIR GPS 신호 불안정·간헐적 상실 보고 — GPS 사용 시 각별히 주의.",
+  "detail": "인천 FIR에서 GPS 신호 불안정 또는 간헐적 상실이 보고됨. GPS 사용 시 각별히 주의. 30OCT26~30NOV26. (GPWS 관련 회사 지침 RKSI COAD02/25 참조)"
+ },
+ "RKRR Z0893/26": {
+  "summary": "조건부 항로(CDR2) 개방 11/23 1300~2100Z — BOPTA-PONIK 직항 요청 가능.",
+  "detail": "CDR2 사용 가능(23NOV26): 1) MASTA-UPGOS 1300-2100Z 6,000ft~FL600 2) RUGMA-ANROD 1300-2100Z 11,000ft~FL600 3) BOPTA-PONIK 1300-2100Z FL150~FL600 4) KARBU-LANAT 1300-1930Z FL150~FL600. 회사 주석: FPL에 반영 안 됨, ATC에 BOPTA 직항 PONIK(또는 KARBU 직항 LANAT) 요청. ACC와 조율됨."
+ },
+ "RKRR D3631/26": {
+  "summary": "위험구역 RK D115 활성 SFC~FL380 — 11/23-24·27 0400~0600Z (회사 항로 없음).",
+  "detail": "위험구역 RK D115 활성. 고도 SFC~FL380. D) 23-24, 27일 0400-0600Z. 회사 주석: 회사 항로 포함 안 됨."
+ },
+ "RKRR E5426/26": {
+  "summary": "남해안 임시 제한구역(7,000ft~FL430) 활성 — 지정 시간, 정기 민항기 예외.",
+  "detail": "임시 제한구역 활성: 353810N1272850E-353940N1282410E-353745N1282550E-351515N1282350E-351400N1272400E 다각형, 7,000ft AMSL~FL430. D) 23일 0135-0230·2250-2330, 24일 1000-1130, 25일 2250-2330, 26일 1000-1130, 27일 2250-2330, 29일 0100-0230Z. RKJY·RKPS 출도착 정기 민항기와 V547/Y657 겹치는 구역은 제외."
+ },
+ "RKRR E5146/26": {
+  "summary": "원주 부근 임시 제한구역(반경 7NM, SFC~7,000ft) 매일 0200~0400Z.",
+  "detail": "372631N1275757E 중심 반경 7NM 임시 제한구역, SFC~7,000ft AMSL. D) 매일 0200-0400Z, 02NOV26~30NOV26. 원주공항 포함."
+ },
+ "RKRR Z0671/26": {
+  "summary": "인천 FIR 흐름관리: A593 SADLI 경유 인천 FIR 착륙기 FL330 이하, 1930~2200Z.",
+  "detail": "흐름 통제: A593 경유 SADLI, 인천 FIR 내 착륙 항공기 대상. FL330 이하만 사용 가능, 같은 고도 5분 간격. D) 매일 1930-2200Z, ~09DEC26."
+ },
+ "RKRR Z0670/26": {
+  "summary": "인천 FIR 흐름관리: Y722/B576 ATOTI 경유 진입기 FL390 사용 불가, 1930~2200Z.",
+  "detail": "흐름 통제: Y722/B576 경유 ATOTI로 인천 FIR 진입 항공기 FL390 사용 불가. D) 매일 1930-2200Z, ~09DEC26."
+ },
+ "RKRR Z0622/26": {
+  "summary": "티웨이(TWB) 호출부호 'TEEWAY' → 'SONOROUS'로 변경 (04SEP26부터).",
+  "detail": "TWB(트리니티항공, 구 티웨이항공) 무선 호출부호 변경: 03SEP26 2359Z까지 EOBT편 TEEWAY, 04SEP26 0000Z부터 SONOROUS. 관계자 숙지."
+ },
+ "RJJJ Q2804/26": {
+  "summary": "후쿠오카 FIR 국내 데이터링크 공역 CPDLC 서비스 중단 (11/23 ~1500Z).",
+  "detail": "장애로 국내 데이터링크 공역 내 CPDLC 서비스 제공 안 됨. 23NOV26 0038Z~1500Z. 음성 교신 사용."
+ },
+ "RJJJ Q2800/26": {
+  "summary": "PACOTS 동행 트랙 14 (동남아-북미) — 우리 항로 무관.",
+  "detail": "동남아-북미 동행 PACOTS 트랙 14: DOVAG~ALLBE 플렉스 루트, RCTP/VHHH 연결 BORDO Y74 AZAMA Y57 TAMAK V73 DOVAG. 트랙 15 사용 불가. 23NOV26 0700-2100Z."
+ },
+ "RJJJ Q2799/26": {
+  "summary": "PACOTS 동행 트랙 11·12 (일본-하와이) — 우리 항로 무관.",
+  "detail": "일본-하와이 동행 PACOTS 트랙 11(MORAY~THOMA, 1630Z 이후 THOMA 통과 시 사용 불가), 트랙 12(MORAY~SYVAD). 23NOV26 1000-2100Z."
+ },
+ "RJJJ Q2798/26": {
+  "summary": "PACOTS 동행 트랙 1·2·3 (일본-북미) — 우리 항로 무관.",
+  "detail": "일본-북미 동행 PACOTS 트랙 1(EMRON~ROUKE), 2(LEPKI~SHENU), 3(SEALS~DACEM)과 북미 연결 항로. 23NOV26 0500-2100Z."
+ },
+ "RJJJ Q2797/26": {
+  "summary": "후쿠오카 FIR 조건부 항로(CDR) 개설: L512, Z13·14·25·26·27·40·41·262 (11/22~23).",
+  "detail": "CDR 설정(최저고도 MEA): L512·Z13·Z14 23일 1200-2200Z, Z25·Z26·Z27·Z262 23일 1330-2200Z, Z40·Z41 22일 2200Z~23일 2200Z. AIP ENR 3.3 참조."
+ },
+ "RJJJ Q2796/26": {
+  "summary": "후쿠오카 FIR 조건부 항로(CDR) 개설: Z16·17·18·21·101·102·162·171·182 (11/22~23).",
+  "detail": "CDR 설정(MEA): Z16·Z101·Z102 23일 1300-2100Z, Z17·Z18·Z21·Z162·Z171·Z182 22일 2100-2200Z 및 23일 1200-2100Z. AIP ENR 3.3 참조."
+ },
+ "RJJJ Q2794/26": {
+  "summary": "후쿠오카 FIR 조건부 항로(CDR) 개설: Z29·31·32·34 (11/23 1500~2100Z).",
+  "detail": "CDR 설정(MEA): Z29, Z31, Z32, Z34 23NOV26 1500-2100Z. AIP ENR 3.3 참조."
+ },
+ "RJJJ P5828/26": {
+  "summary": "이와쿠니 임시 예약공역(ITRA) 다수 활성 — 11/22 2200Z~23 1330Z, 최대 FL600.",
+  "detail": "이와쿠니 ITRA 활성(22NOV 2200Z~23NOV 1330Z): ITRA-E SFC/FL250, N1 SFC/FL180, N2 SFC/FL600, N3 SFC/FL240, S13~S16 SFC/FL600, S23~S25 SFC/FL450, S33 SFC/FL250. AIP SUP 023/26. 회사 주석: Y38 SAPRA에서 저고도 배정 주의(ITRA-E)."
+ },
+ "RJJJ P5797/26": {
+  "summary": "후쿠오카 FIR 미군 훈련구역(EAGLE-EAST) SFC~FL600 — 매일 2300~1500Z, 비참가 IFR 통과 불가.",
+  "detail": "미군 다수 활동, 오키나와 남동쪽 다각형(254423N1303001E 등), SFC~FL600. D) 2300/1500 (22NOV~28NOV26). ATC는 비참가 IFR 비행의 통과 허가 안 함. 영향 회사 항로: DCT(AVLAS-ONC) GUM/ICN, Y78(GORIN-TEKOS) ICN/GUM·SYD 등."
+ },
+ "RJJJ P5796/26": {
+  "summary": "후쿠오카 FIR 미군 훈련구역(EAGLE-CENTER) SFC~FL600 — 매일 2300~1500Z, 비참가 IFR 통과 불가.",
+  "detail": "미군 다수 활동, 오키나와 남쪽 다각형(255335N1283000E 등, 일부 경계는 261230N1273834E 중심 반경 50NM 호), SFC~FL600. D) 2300/1500 (22NOV~28NOV26). 비참가 IFR 통과 불가. 영향 회사 항로: DCT(AVLAS-ONC), Y78(AZAMA-GORIN) 등."
+ },
+ "RJJJ P5748/26": {
+  "summary": "후쿠오카 FIR: 북한 로켓 대비 요격미사일 발사 가능 (나하·미야코·이시가키·요나구니).",
+  "detail": "일본 자위대법 82-3조에 따라 북한 로켓 파괴용 요격미사일이 발사될 수 있음. 배치 위치: 나하 261219N1273929E, 미야코지마 244602N1251930E, 이시가키지마 242404N1241121E, 요나구니지마 242638N1225716E. SFC~UNL. 16NOV26~15FEB27."
+ },
+ "RJJJ P5438/26": {
+  "summary": "경고구역 W-173(HOTEL HOTEL) 운영시간 임시 변경 2100~1500Z, SFC~UNL.",
+  "detail": "AIP ENR 5.1-9 경고구역 W-173 운영시간을 2100/1100Z 대신 2100/1500Z로 임시 변경(31OCT26~30NOV26). SFC~UNL. 회사 주석: DCT(AVLAS-ONC) GUM/ICN 영향."
+ },
+ "RJJJ Q2060/26": {
+  "summary": "히로시마 ILS-LOC 10(IHG) 사용 불가, 대체 LOC 임시 운영 (AIP SUP 197/26).",
+  "detail": "AIRAC AIP SUP 197/26 트리거: 01OCT26~17MAR27 히로시마 ILS-LOC RWY 10(IHG) 사용 불가 및 대체 절차, 대체 로컬라이저 임시 운영."
+ },
+ "RJJJ Y1323/26": {
+  "summary": "A1/G581/Y26/Y52 경유 KABAM으로 마닐라 FIR 진입기 출발허가 예정시각(EDCT) 부여 (VVDN행 제외).",
+  "detail": "흐름 통제: ATS 항로 A1/G581/Y26/Y52, KABAM 경유 마닐라 FIR 진입 항공기에 예상 출발허가 시각 부여. VVDN행 제외. 23NOV26 0527~1600Z. AIP ENR 1.9-1."
+ },
+ "RJJJ Y1319/26": {
+  "summary": "B576/Y742/A1 등 경유 RCTP행 항공기에 출발허가 예정시각 부여 (우리 목적지 VTBS 아님).",
+  "detail": "흐름 통제: B576/Y742/A1/Y74/R595/Y573/G581/Y26/Y52/A593/Y592/G585/Y206 경유 RCTP(타이베이)행 항공기에 예상 출발허가 시각 부여. 23NOV26 0254~1600Z. AIP ENR 1.9-1."
+ },
+ "RJJJ Z2004/26": {
+  "summary": "M750 MOLKA에서 일본 착륙 동행기(RCTP·VHHH 출발) 고도 무관 5분 간격.",
+  "detail": "FIR 경계 흐름 통제: M750, RCTP·VHHH 출발 일본 착륙 동행(EB) 항공기에 MOLKA에서 고도 무관 5분 간격. 23NOV26 0720~1100Z."
+ },
+ "RJJJ Z2003/26": {
+  "summary": "B576/Y742 남행 한국 출발·KABAM 경유 마닐라 FIR 진입기: ATOTI/MUGUS 12분 간격, 우회 불가.",
+  "detail": "FIR 경계 흐름 통제: B576/Y742, 한국 출발 KABAM 경유 마닐라 FIR 진입 남행(SB) 항공기(VVDN행 제외). (1) ATOTI 또는 MUGUS에서 고도 무관 12분 간격 (2) 우회용 다른 항로 사용 불가. 23NOV26 0524~1600Z."
+ },
+ "RJJJ Z1622/26": {
+  "summary": "B576/Y741/Y743 북행 인천 FIR 진입기 SALMI·LIPLO에서 FL390 사용 불가 (1910~2200Z).",
+  "detail": "FIR 경계 흐름 통제: B576/Y741/Y743, 인천 FIR로 들어가는 북행(NB) 항공기 SALMI·LIPLO에서 FL390 사용 불가. D) 매일 1910-2200Z, ~09DEC26."
+ },
+ "RCAA A0135/25": {
+  "summary": "뤼다오 VOR GID 교체로 사용 불가(~26.12.31), DME는 정상 — B591은 NDB GI 사용.",
+  "detail": "AIP SUP 06/24: 뤼다오 VOR GID 사용 불가, 종료일 31DEC26로 연장. DME GID는 정상. B591 중 GID 관련 구간은 뤼다오 NDB GI 사용, 요청 시 ATC가 직항 또는 레이더 유도 제공."
+ },
+ "RCAA AIP ENR 3.2": {
+  "summary": "ENVAR/M750 경유 타이베이 FIR 진입기 FL290 사용 불가 — 매일 0000~1200·2300~2359Z.",
+  "detail": "안전상 M750 ENVAR로 타이베이 FIR 진입 항공기는 매일 0000-1200Z와 2300-2359Z에 FL290 사용 불가. FL270으로 타이베이 FIR 통과 교통은 더 높은 고도 요청받을 수 있음."
+ },
+ "RCAA AIP ENR 3.1-5": {
+  "summary": "B576/SALMI 경유 타이베이 FIR 진입기 FL300 사용 불가.",
+  "detail": "B576 SALMI로 타이베이 FIR에 들어오는 항공기는 FL300 사용 불가(상시). 우리는 FL380 순항."
+ },
+ "RCAA AIP ENR 1.8.2.4": {
+  "summary": "매일 1750~2020Z POTIB 경유 인천 FIR행 교통은 Q11 TINHO-KUDOS-M750-MOLKA-Z401 계획 가능.",
+  "detail": "항로 제한 사용: 매일 1750-2020Z, POTIB 경유 인천 FIR행 교통은 Q11 TINHO DCT KUDOS M750 MOLKA로 후쿠오카 FIR의 Z401에 합류하는 항로로 비행계획 가능."
+ },
+ "RCAA A3367/26": {
+  "summary": "타이베이 FIR 비행시험 공역 봉쇄(SFC~FL450) 10~12월 지정일 0200~0300Z — A1(HLG-MKG) 등 영향.",
+  "detail": "AIP SUP 23/26: 비행시험으로 공역 봉쇄 시 대체항로·조치. 봉쇄구역 241000N1203100E 등 다각형 SFC~FL450, 10월 1-2·5-7·13-16·19-22·28-30, 11월 2-6·9-13·16-20·23-27·30, 12월 1-4·7-11·14-18·21-23·29-31일 매일 0200-0300Z(영향 항로는 0120-0300Z). 영향 항로: A1(HLG-MKG), W4(HLG-TNN), M750(TONGA-PILOX), B1·T3·T5 트랜지션."
+ },
+ "RCAA AIP ENR 1.8.13": {
+  "summary": "타이베이 FIR FL290 이상은 ADS-B OUT 필수 (미장착 시 FL280 이하).",
+  "detail": "타이베이 FIR에서 FL290 이상 비행 항공기는 ADS-B OUT 장착 필수, 미장착 시 FL280 이하로 제한. 비행 중 ADS-B OUT 고장 시 기장·운항사가 즉시 ATC에 통보."
+ },
+ "RCAA A4273/26": {
+  "summary": "한국 출발·KABAM 경유 마닐라 FIR 진입기 SALMI 10분 간격 (VVDN행 제외).",
+  "detail": "마닐라 ACC 흐름 통제에 따른 FIR 경계 통제: 한국/일본 출발, 타이베이 FIR 통과 KABAM 경유 마닐라 FIR 진입 항공기. (1) SALMI 고도 무관 10분 간격(한국 출발 SALMI 경유) (2) BULAN 15분 (3) IGURU 12분(일본 출발). VVDN행 제외. 23NOV26 0500~1600Z."
+ },
+ "RCAA A3295/26": {
+  "summary": "M750 북행 인천 FIR 진입기 ENVAR에서 FL390 사용 불가 (매일 1800~2100Z).",
+  "detail": "FIR 경계 흐름 통제: M750, 인천 FIR(RKRR)로 들어가는 북행 항공기는 ENVAR에서 FL390 사용 불가. D) 매일 1800-2100Z, ~08DEC26."
+ },
+ "RCAA U2944/26": {
+  "summary": "화롄 신청향 무인기 비행구역 FL200~FL260 (VFR 회랑 C6 일부 중첩).",
+  "detail": "무인기 운용(사례 M261110000402): 화롄현 신청향, 231532N1212848E~234758N1214300E 사각 구역, FL200~FL260. VFR 회랑 C6 일부와 겹침, 주의 권고. 22NOV26~31DEC26."
+ },
+ "RCAA U2943/26": {
+  "summary": "화롄 신청향 무인기 비행구역 5,000ft~FL200 (VFR 회랑 C6 일부 중첩).",
+  "detail": "무인기 운용(사례 M261110000401): 화롄현 신청향, 231532N1212848E~234758N1214300E 사각 구역, 5,000ft AMSL~FL200. 22NOV26~31DEC26."
+ },
+ "RCAA U2933/26": {
+  "summary": "가오슝 쭤잉구 무인기 비행구역 SFC~1,800ft — 매일 2000~1400Z.",
+  "detail": "무인기 운용(사례 AB261007001003): 가오슝시 쭤잉구, 223923N1201634E 등 다각형, SFC~1,800ft AMSL. VFR 회랑 C9·C13 일부 중첩. D) 2000-1400Z, 22NOV26~31DEC26."
+ },
+ "RCAA U2780/26": {
+  "summary": "타이완 동쪽 해상 무인기 비행구역 FL200~FL260 (CK 군 훈련구역 중첩).",
+  "detail": "무인기 운용(사례 M261020000602): 241504N1221246E~260356N1224033E 좁은 띠 구역, FL200~FL260. CK 군 훈련구역 일부 중첩. 31OCT26~31DEC26."
+ },
+ "RCAA U2779/26": {
+  "summary": "타이완 동쪽 해상 무인기 비행구역 FL200~FL260 (A2 군 훈련구역 중첩).",
+  "detail": "무인기 운용(사례 M261020000802): 251525N1222623E~260527N1224041E 띠 구역, FL200~FL260. A2 군 훈련구역 일부 중첩. 31OCT26~31DEC26."
+ },
+ "RCAA U2778/26": {
+  "summary": "타이완 동쪽 해상 무인기 비행구역 6,000ft~FL200 (A2 군 훈련구역 중첩).",
+  "detail": "무인기 운용(사례 M261020000801): 251525N1222623E~260527N1224041E 띠 구역, 6,000ft AMSL~FL200. 31OCT26~31DEC26."
+ },
+ "VHHK AIP SUP 21/26": {
+  "summary": "A1/P901 경유 ENVAR M750 인천 FIR행 통과기: IKELA에서 동일 고도 5분 간격 (매일 1600~2030Z).",
+  "detail": "홍콩 FIR을 A1 또는 P901로 통과해 ENVAR M750으로 인천 FIR에 가는 교통은 하류 ACC 요구로 IKELA에서 같은 고도 5분 이상(일정 또는 증가) 종적 간격. D) 매일 1600-2030Z. 홍콩 흐름관리자 재량으로 조정 가능."
+ },
+ "VHHK A2715/26": {
+  "summary": "홍콩 FIR 통과 A461 NOMAN-DOTMI A470 경유 교통 8분 간격 흐름통제 (0930~1200Z).",
+  "detail": "교통량으로 홍콩 FIR 통과 항공기 흐름 통제: ZSAM·ZSFZ·ZSQZ행을 한 흐름, 그 외를 한 흐름으로 보고 A461 NOMAN-DOTMI A470 경유 시 8분 간격. 23NOV26 0930~1200Z."
+ },
+ "VHHK A2532/26": {
+  "summary": "홍콩-샤먼/상하이 관제구역 간 A470·M503 사용 고도(FLAS) 변경.",
+  "detail": "AIP ENR 1.8 8.2G·H 개정: A470 샤먼 관제구역 출구→홍콩·마카오 착륙 S0660/S0720/S0780, 홍콩 FIR 통과 S0660/S0720. 상하이 관제구역→홍콩 FIR 통과 FL280(샤먼 출발만)/FL300/FL360/FL380/FL400, 홍콩 FIR 출구→항저우·이우·닝보 착륙 S0810(조율)/FL330/FL350. M503 홍콩 착륙 FL300."
+ },
+ "VHHK A2117/26": {
+  "summary": "IKELA 진입·ENVAR 이탈 인천 FIR행 통과기 IKELA에서 FL390 사용 불가 (매일 1700~2030Z).",
+  "detail": "타이베이 ACC 제한(RCAA A3295/26)에 따라, IKELA로 홍콩 FIR에 들어와 ENVAR로 나가 인천 FIR로 가는 통과 항공기는 IKELA에서 FL390 사용 불가. D) 매일 1700-2030Z, ~08DEC26."
+ },
+ "ZJSA A4848/26": {
+  "summary": "산야 FIR 통과기 전부 CTOT(계산 이륙시각) 준수 — OCS 절차.",
+  "detail": "산야 FIR(ZJSA) OCS(One CTOT Solution) 시행: 산야 FIR을 통과하는 모든 항공기는 CTOT(계산된 이륙시각)에 따라 운항. 21SEP26~20MAR27."
+ },
+ "ZJSA A4027/26": {
+  "summary": "중국 항로 V5·V12 정기 비행계획 제출에 사용 가능.",
+  "detail": "RTE V5, V12를 정기 FPL 제출에 사용 가능. 중국 민항국 ATMB가 정기 FPL용 항로 DB를 주기적으로 최적화·갱신."
+ },
+ "VVHM A4443/26": {
+  "summary": "사격으로 R334(PQU-NUMDI)·M753(PQU-OSOTA) FL070 이하 사용 불가 — 지정 시간.",
+  "detail": "사격 활동(FRNG)으로 FL070 이하에서 R334 PQU-NUMDI, M753 PQU-OSOTA 구간 사용 불가. D) 19일 0630-0930, 25일 0030-0330, 26일 0030-0330·0630-0930Z. GND~FL070. VVVV A4273/26 참조. 저고도 항로, 회사 PQC/KTI·PQC/PNH 영향."
+ },
+ "VLVT COAD02/08": {
+  "summary": "VLVT 세관·출입국(CIQ) 업무 중단 1900~2300Z.",
+  "detail": "비엔티안 CIQ 통행금지(업무 중단) 1900Z~2300Z. 회항 시 시간 확인."
+ },
+ "VLVT A0288/26": {
+  "summary": "라오스 AIRAC AIP AMDT 1/26 발효 (26NOV26).",
+  "detail": "AIRAC AIP 개정 1/26 트리거, 발효일 26 NOV 2026. 내용은 AIP 개정본 확인."
+ },
+ "VLVT A0259/26": {
+  "summary": "VLVT RWY 13 접근차트 오류: 최저 대기고도·실패접근 상승고도 정답 3,500ft (RNP).",
+  "detail": "AD 2 VLVT IAC RWY 13-2 차트 오류: 최저 대기고도 5,000ft, 실패접근 '4,000ft로 상승'으로 잘못 게재. 두 항목 정답 3,500ft(RNP 실패접근 절차)."
+ },
+ "VTBB AIC 05/25": {
+  "summary": "방콕 FIR GNSS 전파간섭(RFI) 증가, 특히 서쪽(양곤 FIR) 항로 — 재래식 항법으로 위치 확인.",
+  "detail": "방콕 FIR, 특히 서부(양곤 FIR) 방면 항로에서 GNSS 전파간섭 증가 보고. VOR/DME 등으로 위치 확인, 필요 시 재래식 항법으로 전환 대비, 신호 상실·지도 이동·스푸핑 등 이상은 AIREP로 ATC에 보고."
+ },
+ "VTBB A4658/26": {
+  "summary": "B346·R474·W21·G473 경유기 방콕 ACC 126.5(주)/122.0(부) MHz 교신 — 주파수 간섭.",
+  "detail": "무선 주파수 간섭으로 B346, R474, W21, G473 경유 항공기는 방콕 ACC 주 주파수 126.500MHz, 보조 122.000MHz로 교신 권고. 20NOV26~05DEC26."
+ },
+ "VTBB AIP ENR 1.10": {
+  "summary": "VTBS 출발 VTN 통과 RNAV 비행계획 경로: 평일 0100~0900Z는 UGUVO Y27…, 그 외 NOBER W21….",
+  "detail": "AIP 태국 ENR 1.10 4.2.2.2.1: VTBS 출발 VTN 통과 RNAV 항공기 비행계획 — 월~금 0100-0900Z(공휴일 제외)는 UGUVO Y27 PIBAN Y29 PSL W26 CMP R474 VTN, 그 외는 NOBER W21 CMP R474 VTN. 회사: BKK/ICN 평일 0100-0900Z는 TY12AZ·TY12BZ·ZN22WZ·ZN22Z, 그 외 TY12A·TY12B·ZN22·ZN22W."
+ },
+ "VTBB A4684/26": {
+  "summary": "조건부 항로 Y5(RNAV 2) 11/23 종일 비행계획 가능 (FL130~FL460).",
+  "detail": "CDR Y5 (RNAV 2) 비행계획 사용 가능: 23NOV26 0000-2359Z, MEA 하한/상한 FL130/FL460."
+ },
+ "VTBB A4471/26": {
+  "summary": "M502 조건부 항로(CDR1) 이용 시간 변경 — 평일 1101~2359Z, 주말·공휴일.",
+  "detail": "M502 항로 비고 개정: CDR1 사용 가능 시간 1) 월~금 1101-2359Z 2) 금 1101Z~일 2359Z 3) 공휴일. CDR2 해당 없음. AKATO-BKK 구간은 BKK 통과(양방향) 및 VTBD·VTBS 출발 서행 사용 가능. 회사 영향: M502(BKK-LALIT) ICN/CMB·MLE·SEZ 노선."
+ },
+ "VTBB A3448/26": {
+  "summary": "VT D41A 활성으로 VTCC(치앙마이) 출발·도착 비행계획 경로 지정 (회사 항로 없음).",
+  "detail": "VT D41A 활성에 따른 VTCC 출도착 비행계획: 월~금 0000-1000Z(공휴일 제외)와 그 외 시간에 각각 지정 항로(W12/W22/R207/A581/W20 등). 회사 주석: 회사 항로 해당 없음. ~26NOV26."
+ },
+ "VTBB J7509/26": {
+  "summary": "방콕 FIR 공군 전술훈련 구역 고도 GND~FL400로 상향 (11/23~26) — W21 영향.",
+  "detail": "공군 전술 작전 평가 훈련, 훈련구역 수직 한계 GND~FL250 → GND~FL400(AIP SUP A37/26 참조). 23NOV26 0400Z~26NOV26 1000Z. 회사 영향: W21(BKK-CMP) ICN/HKT, W21(CMP-NOBER) ICN/BKK·BKK/ICN(TY12A·TY12B·ZN22·ZN22W)."
+ },
+ "VTBB J7504/26": {
+  "summary": "태국만 무인기 비행구역 SFC~FL320 — 11/23 0700~1100Z, 11/27 0300~0600Z.",
+  "detail": "무인기 운용: 태국만 122923N1011932E~121506N1011338E 사각 구역, SFC~FL320. D) 23일 0700-1100Z, 27일 0300-0600Z. 해당 항로 비행계획은 가능하나 민·군 관제 협조로 레이더 유도 예상. 회사 영향: W42(ALEMI-PIDEL) HKT/ICN."
  }
 }

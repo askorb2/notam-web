@@ -102,27 +102,18 @@ def parse_schedule(text, vs, ve, day0, day1):
     if not m:
         return [(vs, ve or datetime(2099, 1, 1))], None
     dtxt = m.group(1).strip()
-    toks = re.findall(r'\d{4}[-/]\d{4}|\d{1,2}-\d{1,2}|[A-Z]{3,5}|\d{1,2}', dtxt)
-    groups, days, times, last_time = [], [], [], False
-    month = vs.month
-    for tk in toks:
-        if tk in MON:
-            month = MON[tk]; continue
-        if re.fullmatch(r'\d{4}[-/]\d{4}', tk):
-            times.append(tk); last_time = True; continue
-        if re.fullmatch(r'\d{1,2}(-\d{1,2})?', tk):
-            if last_time:
-                groups.append((days, times)); days, times = [], []
-            a, _, b = tk.partition('-')
-            days += [(month, d) for d in range(int(a), int(b or a) + 1)]
-            last_time = False
-    groups.append((days, times))
+    groups = parse_d_groups(dtxt, vs)
+    if not groups:                                   # 못 읽는 표기(SR-SS 등) → 유효기간 전체로 보수적 판정
+        return [(vs, ve or datetime(2099, 1, 1))], dtxt
     out = []
     d = day0
     while d <= day1:
-        for gdays, gtimes in groups:
-            if gdays and (d.month, d.day) not in gdays: continue
-            for tm in gtimes:
+        for g in groups:
+            md, wd = (d.month, d.day), d.weekday()
+            if g['days'] and md not in g['days']: continue
+            if g['wdays'] and wd not in g['wdays']: continue
+            if md in g['xdays'] or wd in g['xwdays']: continue
+            for tm in (g['times'] or ['0000-2359']):
                 h1, m1, h2, m2 = int(tm[:2]), int(tm[2:4]), int(tm[5:7]), int(tm[7:9])
                 s = d.replace(hour=h1, minute=m1)
                 e = d.replace(hour=h2, minute=m2)
@@ -131,6 +122,72 @@ def parse_schedule(text, vs, ve, day0, day1):
                 if s < e: out.append((s, e))
         d += timedelta(days=1)
     return sorted(set(out)), dtxt
+
+WDAY = {'MON': 0, 'TUE': 1, 'WED': 2, 'THU': 3, 'FRI': 4, 'SAT': 5, 'SUN': 6}
+_D_TOK = re.compile(r'\d{4}[-/]\d{4}'                                   # 시간 1330-2100, 2300/1500
+                    r'|\d{1,2}-(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC) ?\d{1,2}'  # 월 걸친 범위 30-DEC 04
+                    r'|(?:MON|TUE|WED|THU|FRI|SAT|SUN)-(?:MON|TUE|WED|THU|FRI|SAT|SUN)'     # 요일 범위 MON-FRI
+                    r'|\d{1,2}-\d{1,2}|[A-Z]+|\d{1,2}')
+
+def _span(y, m1, d1, m2, d2):
+    """(m1,d1)~(m2,d2) 날짜 목록 (연말 넘김 포함)"""
+    a = datetime(y, m1, d1); b = datetime(y + (1 if m2 < m1 else 0), m2, d2)
+    out = []
+    while a <= b: out.append((a.month, a.day)); a += timedelta(days=1)
+    return out
+
+def parse_d_groups(dtxt, vs):
+    """D)행 → [{days, wdays, xdays, xwdays, times}]
+    지원: 날짜·범위(17-19), 월 이름(NOV 17), 월 걸친 범위(30-DEC 04), 요일(MON TUE, MON-FRI, EVERY MON),
+          제외(EXC SUN / EXC 25), DLY/DAILY, 'ON', 'AND', 'UTC', 쉼표"""
+    t = dtxt.upper().replace(',', ' ').replace('H24', '0000-2359')
+    t = re.sub(r'(?<![\d/-])\d{4}(?![\d/-])', ' ', t)          # 연도(2026) 등 홀로 선 4자리 숫자 제거
+    toks = _D_TOK.findall(t)
+    is_time = lambda x: re.fullmatch(r'\d{4}[-/]\d{4}', x)
+    new = lambda: dict(days=set(), wdays=set(), xdays=set(), xwdays=set(), times=[])
+    groups, g, month, exc, seen_time = [], new(), vs.month, False, False
+    def start_if_needed():
+        nonlocal g, seen_time, exc
+        if seen_time:                                 # 시간 다음에 날짜/요일 → 새 묶음
+            groups.append(g); g = new(); seen_time = False; exc = False
+    for i, tk in enumerate(toks):
+        is_wd = tk in WDAY or (re.fullmatch(r'([A-Z]{3})-([A-Z]{3})', tk) and tk[:3] in WDAY)
+        if is_wd and seen_time and not any(is_time(x) for x in toks[i + 1:]):
+            seen_time = False                         # '1830-2130 ON MON TUE FRI': 뒤에 온 요일 = 앞 시간의 요일
+        if tk in WDAY and not seen_time:
+            g['xwdays' if exc else 'wdays'].add(WDAY[tk]); continue
+        if tk in MON:
+            month = MON[tk]; continue
+        if tk in ('EXC', 'EXCEPT'):
+            if seen_time and not any(is_time(x) for x in toks[i + 1:]):
+                seen_time = False                     # '0000-0600 EXC 25': 뒤의 제외 = 앞 묶음의 제외
+            exc = True; continue
+        if re.fullmatch(r'\d{4}[-/]\d{4}', tk):
+            g['times'].append(tk); seen_time = True; exc = False; continue
+        mm = re.fullmatch(r'(\d{1,2})-([A-Z]{3}) ?(\d{1,2})', tk)
+        if mm:
+            start_if_needed()
+            m2 = MON[mm.group(2)]
+            g['xdays' if exc else 'days'].update(_span(vs.year, month, int(mm.group(1)), m2, int(mm.group(3))))
+            month = m2; continue
+        mw = re.fullmatch(r'([A-Z]{3})-([A-Z]{3})', tk)
+        if mw and mw.group(1) in WDAY:
+            start_if_needed()
+            a, b = WDAY[mw.group(1)], WDAY[mw.group(2)]
+            g['xwdays' if exc else 'wdays'].update(range(a, b + 1) if a <= b else [*range(a, 7), *range(0, b + 1)])
+            continue
+        if tk in WDAY:
+            start_if_needed()
+            g['xwdays' if exc else 'wdays'].add(WDAY[tk]); continue
+        md = re.fullmatch(r'(\d{1,2})(?:-(\d{1,2}))?', tk)
+        if md:
+            start_if_needed()
+            a, b = int(md.group(1)), int(md.group(2) or md.group(1))
+            if not 1 <= a <= 31 or not 1 <= b <= 31: continue
+            g['xdays' if exc else 'days'].update((month, d) for d in range(a, b + 1))
+    groups.append(g)
+    # 시간 없는 묶음 = 그 날짜/요일 종일. 날짜·요일·시간이 하나도 없으면 [] (못 읽음)
+    return [x for x in groups if x['times'] or x['days'] or x['wdays']]
 
 # ───────────────────────────────── 거리 계산 (NM, 국지 평면 근사)
 def _xy(p, lat0, lon0):
