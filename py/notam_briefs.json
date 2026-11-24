@@ -1,0 +1,158 @@
+{
+ "RKSI COAD03/26": {
+  "summary": "RKSI SID 저고도(400ft AGL 이하) 조기선회 문제 → FMS 업데이트로 해결.",
+  "detail": "AIRAC 2607(2026-07-09) 발효. 전 기종 FMS 항법DB 업데이트로 SID LNAV arming 및 비행지시계(FD) 조기선회(400ft AGL 이하) 문제 해소. 요구조치: 비행 전 첫 웨이포인트에 조건부 WPT 포함 여부 확인(400ft 이하 비명령 선회 방지)."
+ },
+ "RKSI COAD04/26": {
+  "summary": "26/27 시즌 제·방빙액 종류 안내 (KILFROST DF PLUS=Type1, ABC-S PLUS=Type4).",
+  "detail": "ICN 제·방빙 사용 유종: KAS/AAP KILFROST DF PLUS(Type 1), KILFROST ABC-S PLUS(Type 4)."
+ },
+ "RKSI COAD01/25": {
+  "summary": "도어 클로즈·PBB 분리 전 외부전원(GPU) 분리 확인 — 기체 손상 방지.",
+  "detail": "도어 클로즈 및 PBB 분리 전, 오버헤드 전기 패널에서 PBB 외부전원 분리 여부를 확인할 것(기체 손상 방지)."
+ },
+ "RKSI COAD02/25": {
+  "summary": "ICN 출·도착 시 GPS 간섭으로 EGPWS 지형경보 오경보 — TERR 오버라이드 절차.",
+  "detail": "GPS 간섭이 NOTAM/ATIS/ATC/회사로 통보되면 EGPWS TERR 경보 오버라이드(B: TERR-OVRD, A: TERR-OFF(A321·A350 제외), A220: TERR-INHIB). ICN 출·도착 시에만 적용."
+ },
+ "RKSI COAD02/22": {
+  "summary": "T2 MARS(복수기 램프) 게이트 도킹 주의 — 메인(실선)·사이드(점선) 혼동 주의.",
+  "detail": "T2에 MARS 게이트 다수(236R·239R·258R·266L/R 등). 메인게이트 리드인=실선, 사이드게이트=점선. FTG 제공되나 에이프런 게이트 번호와 VDGS 번호 재확인 필요."
+ },
+ "RKSI COAD01/14": {
+  "summary": "훈련·페리편(KE141F/T/M 등) T1 5번 게이트 보안요원 부재 시 연락 안내.",
+  "detail": "훈련·포지셔닝·감항점검편 대상. T1 1층 5번 게이트에 보안요원 없을 경우 ICN 스테이션 정보 참조, 보안실(032-741-3903/3902) 또는 T2 브리핑룸(032-742-6011) 연락."
+ },
+ "RKSI A1677/26": {
+  "summary": "ICN 주변 계절 조류 밀집(기러기·두루미, 최대 4kg, 50~500마리) — 조류충돌 주의.",
+  "detail": "공항 인근 계절적 조류 밀집: 종류 기러기·두루미, 최대중량 4000g, 군집 50~500마리."
+ },
+ "RKSI A1592/26": {
+  "summary": "서울 TMA 10,000ft 이하 250kt 속도제한(AIP AD2.22 변경) — 미준수 시 ATC 통보.",
+  "detail": "서울 TMA 내 10,000ft 이하 전 항공기 250kt IAS 초과 금지. 출발 시 성능/형상상 준수 불가하면 최소안전속도를 ATC에 통보."
+ },
+ "RKSI Z0286/26": {
+  "summary": "711번 주기장 임시시설 공사로 폐쇄 (Trigger NOTAM, AIP SUP 41/26).",
+  "detail": "AIRAC AIP SUP 41/26, 26.6.10 1600Z~26.12.24 0000Z. 711번 항공기 주기장이 임시시설 공사로 폐쇄."
+ },
+ "RKSI Z0511/24": {
+  "summary": "인천 FIR(인천·서울 인근) GPS 신호 불안정·소실 — GPS 사용 극도 주의.",
+  "detail": "인천 FIR에서 GPS 신호 간헐적 불안정/소실 보고. ICN/GMP 구역에서 GPS 간섭으로 GPWS 지형 오경보 발생. 관련 절차 검토."
+ },
+ "VTBS A4691/26": {
+  "summary": "[운항시간 외] 방콕(VTBS) RWY 01/19 공사 폐쇄 — 본 운항 시간대 해당 없음.",
+  "detail": "VTBS RWY 01/19가 공사(WIP)로 폐쇄. 유효 23NOV 1900–2330Z (도착 1528Z 이후)."
+ },
+ "VHHH A2677/26": {
+  "summary": "[운항시간 외] 홍콩(VHHH) 활주로 운영 변경(비행점검) — 본 운항 해당 없음.",
+  "detail": "비행점검(FLTCK)으로 AIP SUP 27/25 일시중단. 11/23 1800–2059Z: 북활주로(07L/25R) 대기폐쇄, 중앙(07C/25C) 사용가능, 남(07R/25L) 정비폐쇄."
+ },
+ "RJJJ P5802/26": {
+  "summary": "후쿠오카 FIR 내 미군 훈련공역 활성 — 비참가 IFR 통과 불가(우회 필요).",
+  "detail": "22NOV 2300 – 28NOV 1500Z, 일일 2300/1500. 7개 좌표로 둘러싸인 구역에서 미군 다중 훈련(TIGER-CENTER). ATC는 비참가 IFR의 구역 통과를 허가하지 않음. 고도 SFC–FL600.",
+  "where": "미군 다수 군사활동(TIGER-CENTER) — 오키나와 북동쪽 해상(26°~27°40′N, 128°30′~132°E), SFC~FL600, 비참여 IFR 통과 불허."
+ },
+ "VVHM A4291/26": {
+  "summary": "베트남 사격(FRNG) 금지구역 활성 — 구역 내 전 항공기 비행 금지.",
+  "detail": "16NOV 2330 – 24NOV 1330Z, 일일 시간대 운영(예: 24일 0000–0330, 1130–1330). 5개 좌표 구역에서 사격 실시, 구역 내 전 항공기 금지. 고도 GND–2700ft AMSL."
+ },
+ "VTBS COAD01/26": {
+  "summary": "VTBS 젭슨 차트에 오류 데이터 — FD-PRO의 JEPP CHART ALERT 참조.",
+  "detail": "VTBS(BKK) 공항 젭슨 차트에 잘못된 데이터 포함. FD-PRO 내 JEPP CHART ALERT 확인."
+ },
+ "VTBS COAD02/26": {
+  "summary": "VTBS 젭슨 AMM(공항기동매뉴얼)에 오류 데이터 — FD-PRO의 JEPP AMM ALERT 참조.",
+  "detail": "VTBS(BKK) 젭슨 AMM에 잘못된 데이터. FD-PRO 내 JEPP AMM ALERT 확인."
+ },
+ "VTBS COAD03/25": {
+  "summary": "B787, VTBS RWY 20L 'LIPLI 1G SID' 시 Dual FMC reset 방지 — Tech Notice 2025-17.",
+  "detail": "B787 한정, RWY 20L 출발 'RW 20L LIPLI 1G SID' 수행 시 Dual FMC reset 방지를 위해 기술회보 2025-17 참조."
+ },
+ "VTBS COAD01/23": {
+  "summary": "유사 콜사인 주의 — KE652↔YP652(에어프레미아), KE653/654↔CX653/654(캐세이).",
+  "detail": "같은 주파수에서 KE652와 YP652, KE653/654와 CX653/654가 동시 운용될 수 있음. ATC 교신 각별히 주의."
+ },
+ "VTBS COAD02/21": {
+  "summary": "VTBS, B787 탑승교(PBB)는 L1 도어로 운용 — 조인트 브리핑 시 퍼서 주지.",
+  "detail": "B787 탑승교(PBB)가 L1 도어로 접현. 조인트 브리핑 때 퍼서에게 상기시킬 것."
+ },
+ "VTBS COAD01/17": {
+  "summary": "VTBS 지상활주 주의(유도로 침범 사례) — RWY 20L 출발 시 E→E1 또는 D→D2 좌회전.",
+  "detail": "본 공항 유도로 침범 발생. RWY 20L 출발 시 E에서 E1로, D에서 D2로 확실히 좌회전(통과 금지)."
+ },
+ "VTBS COAD02/17": {
+  "summary": "VTBS A380 게이트·탑승교 번호 안내(MTB/SAT-1) — 해당 기종 한정 참고.",
+  "detail": "A380 전용 게이트·브릿지: MTB E4/E8/C3/C7(L1/L2/U1), G3(L1/U1), G5(L1/L2); SAT-1 S111~S118(U1). 브릿지 연결순서·PR 승객 L1 하기 등."
+ },
+ "VTBS A4539/26": {
+  "summary": "VTBS 유도로 D(주기장 510-515 뒤)·D2 등 공사 폐쇄 (11/13~12/28).",
+  "detail": "공사(WIP)로 TWY 폐쇄: TWY D(항공기 주기장 510-515 뒤), TWY D2 등. 유효 13NOV 1900Z~28DEC 1659Z."
+ },
+ "VTBS A4145/26": {
+  "summary": "VTBS 유도로 K(D~J4 구간)·J3·J4 공사 폐쇄 (10/20~익년 1/18).",
+  "detail": "공사(WIP)로 TWY 폐쇄: TWY K(TWY D~J4 사이), TWY J3, TWY J4. 유효 20OCT~18JAN 1659Z."
+ },
+ "VTBS A2287/25": {
+  "summary": "VTBS 임시 항공기 주기용 유도로 장기 폐쇄 (~2027/2/2) — 최신 NOTAM 확인.",
+  "detail": "임시 항공기 주기를 위한 유도로 폐쇄. 유효 02OCT25~02FEB27. 상세 구역은 최신 NOTAM 확인."
+ },
+ "VTBS A3625/24": {
+  "summary": "VTBS 임시주기용 유도로 폐쇄 개정 — TWY C(TXL T1-T2 사이)·C1 (Trigger, AIP SUP A01/25).",
+  "detail": "AIP SUP A01/25(WEF 23JAN25). 임시 항공기 주기 위한 유도로 폐쇄 개정. 임시폐쇄: TWY C(TXL T1~T2 사이)·TWY C1. 폐쇄구역 내 엔진 시동·운전 금지(최소 아이들 제외)."
+ },
+ "VTBS A3238/25": {
+  "summary": "VTBS 고속탈출유도로 지시등(RETIL) 사용불가 (Trigger, AIP SUP A53/25).",
+  "detail": "AIP SUP A53/25(WEF 25DEC25, UFN). RETILS 사용불가 — RWY 01/19: 고속탈출 B3·B5·B7·B8·B10·B11; RWY 02R/20L 등. 최신 NOTAM 확인."
+ },
+ "VTBS A4344/26": {
+  "summary": "VTBS A-VDGS 사용불가 주기장(119·129·505·512·520·525) — 마샬링 신호 엄수.",
+  "detail": "첨단시각주기유도시스템(A-VDGS) 정비로 주기장 119·129·505·512·520·525 사용불가. 항공기는 마샬링 신호를 엄격히 따를 것. 유효 02NOV~익년 02FEB."
+ },
+ "VTBD COAD01/20": {
+  "summary": "VTBD(돈므앙) ATIS 주파수 갱신 — 도착 126.4, 출발 118.55 MHz.",
+  "detail": "DMK ATIS 주파수: 도착 126.4 MHz, 출발 118.55 MHz."
+ },
+ "VTBD A4654/26": {
+  "summary": "VTBD RWY 03R/21L 공사 폐쇄(일일) — 본 운항일(11/23)은 폐쇄 일정 없음.",
+  "detail": "공사(WIP)로 RWY 03R/21L 폐쇄. 일정: 22·25일 1600-2200, 27일 1500-1600, 29일 1600-2200Z. 23일은 폐쇄 일정에 없음."
+ },
+ "VTBD A4585/26": {
+  "summary": "VTBD RWY 03L/21R 공사 폐쇄(일일) — 11/23 1600-2200Z 포함.",
+  "detail": "공사(WIP)로 RWY 03L/21R 폐쇄. 일정: 16·19·20·21·23일 1600-2200Z. 본 운항일 23일 저녁 포함(도착 1528Z 이후)."
+ },
+ "VTBD A3466/26": {
+  "summary": "VTBD 유도로 TXL T(TWY W~V 사이) Code C 이하만 사용 가능.",
+  "detail": "TXL T, TWY W와 TWY V 사이 구간은 Code C 이하 항공기까지 사용 가능."
+ },
+ "VTBD A3751/26": {
+  "summary": "VTBD RNP RWY 03L/03R LNAV 최저강하고도(OCA/H) 상향 변경.",
+  "detail": "IAC-ICAO RNP: RWY 03L은 660(653), RWY 03R은 660(655)로 변경(각각 590/500 대신). 참조 AIP AD VTBD 2.24."
+ },
+ "VVDN COAD02/25": {
+  "summary": "VVDN(다낭) 유사 콜사인 주의 — KE460 ↔ KE468.",
+  "detail": "KE460과 KE468 콜사인 혼동 주의."
+ },
+ "VVDN COAD01/24": {
+  "summary": "베트남(VVDN) 모든 접근에 운고(ceiling) 요구 — RVR/VIS 앞 작은 글씨로 표기.",
+  "detail": "베트남 AIP상 모든 접근에 ceiling 필요. ceiling은 RVR/VIS 앞에 더 작은 글씨로 표시됨."
+ },
+ "VVDN A4394/26": {
+  "summary": "다낭(VVDN) 사격활동으로 일부 SID/접근절차 사용금지(일일).",
+  "detail": "사격(FRNG)으로 사용금지: SID RWY 17L/R BUNTA 2A·ITBAM 1A; VOR Y/ILS Y RWY 35L/R 일부 IAF(DAN R336.1/R307.2/R254.9 D14.5). 일정 16~24일 시간대별(23일 2300-2359, 24일 0000-0330·1130-1330Z 등)."
+ },
+ "RKRR E5424/26": {
+  "where": "남해안 임시 제한구역 — 고흥·여수 남쪽 해상(34°08′~35°00′N, 127°18′~128°22′E), 7,000ft~FL430. 정기 민항기(RKJY·RKPS 출도착)는 제외."
+ },
+ "RKRR E5147/26": {
+  "where": "원주(WJU) 공항 인근 임시 제한구역 — 반경 3NM 원, 7,000~10,000ft AMSL."
+ },
+ "RJJJ R2029/26": {
+  "where": "사쿠라지마 화산 분화 — 가고시마 화산재 구름 관측(04:40Z), 31°35′~31°45′N 부근."
+ },
+ "VVHM A4111/26": {
+  "where": "베트남 남부 사격구역 — 메콩 델타 쪽(10°31′N 105°00′E) 소구역, GND~4,400ft, 구역 내 비행 금지."
+ },
+ "VTBB J6804/25": {
+  "where": "태국 해군 고층기상 풍선 관측 — 사따힙(우타파오 공항 포함) 중심 반경 32NM, GND~FL520."
+ }
+}

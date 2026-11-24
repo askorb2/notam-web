@@ -1,0 +1,12 @@
+{
+  "name": "notam-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "python scripts/sync_from_rea.py",
+    "test": "node scripts/test_node.mjs"
+  },
+  "devDependencies": {
+    "pyodide": "0.29.5"
+  }
+}

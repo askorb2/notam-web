@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NOTAM 패키지 분석기</title>
+<meta name="theme-color" content="#14213d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NOTAM 분석">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>NOTAM 패키지 분석기</h1>
+  <p class="sub">OFP 패키지 PDF를 넣으면 노탐마다 시간·경로·기종(B787)을 판정해 주석을 단 PDF를 만듭니다.</p>
+</header>
+
+<main>
+  <label id="drop" class="drop" tabindex="0">
+    <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+    <span class="big">패키지 PDF 선택</span>
+    <span class="hint">탭해서 고르거나, 여기로 끌어다 놓기</span>
+  </label>
+
+  <section id="status" class="status" aria-live="polite">
+    <span id="spin" class="spin"></span><span id="stage">준비 중…</span>
+  </section>
+
+  <section id="result" class="result" hidden>
+    <h2 id="rname"></h2>
+    <div class="counts">
+      <div class="c warn"><b id="nwarn">-</b><span>주의</span></div>
+      <div class="c info"><b id="ninfo">-</b><span>참고</span></div>
+      <div class="c none"><b id="nnone">-</b><span>비해당</span></div>
+    </div>
+    <p id="rmeta" class="meta"></p>
+    <div class="btns">
+      <button id="share" class="primary" hidden>공유 / 다른 앱에서 열기</button>
+      <a id="download" class="btn primary" download>PDF 저장</a>
+      <a id="open" class="btn" target="_blank" rel="noopener">브라우저에서 보기</a>
+      <a id="map" class="btn" target="_blank" rel="noopener" hidden>확대·축소 지도</a>
+    </div>
+    <p class="tip">노트(메모) 팝업과 빨간 박스는 PDF 앱(GoodNotes, Acrobat, Aviator 문서함 등)에서 잘 보입니다.</p>
+  </section>
+
+  <details class="log"><summary>처리 기록</summary><pre id="log"></pre></details>
+
+  <section class="about">
+    <h3>이렇게 동작합니다</h3>
+    <ul>
+      <li><b>PDF는 이 기기 밖으로 나가지 않습니다.</b> 분석은 브라우저 안에서 파이썬으로 실행됩니다. 인터넷은 처음에 프로그램 파일을 받을 때만 씁니다.</li>
+      <li>처음 열 때 약 30MB를 받아 1분 정도 걸립니다. 다음부터는 저장된 파일을 써서 빠릅니다.</li>
+      <li>홈 화면에 추가하면 앱처럼 쓸 수 있습니다 (Safari 공유 → 홈 화면에 추가).</li>
+      <li>판정 규칙: <a href="https://claude.ai/artifact/RW37ACsjYdtTAUcJUPNPbd" target="_blank" rel="noopener">NOTAM 패키지 분석 규칙</a></li>
+    </ul>
+    <p class="warn-note">규칙 기반 자동 판정입니다. '주의'가 아닌 노탐도 원문 확인이 필요합니다.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
