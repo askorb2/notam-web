@@ -15,6 +15,9 @@ from datetime import datetime, timedelta
 from math import log, tan, cos, pi
 try:
     from staticmap import StaticMap, CircleMarker, Line
+    import staticmap.staticmap as _smod
+    # 경도를 -180~180으로 되돌리지 않게 (날짜변경선 넘는 항로를 +360으로 그리기 위함, 타일은 라이브러리가 이어 붙임) v2.5
+    _smod._lon_to_x = lambda lon, zoom: ((lon + 180.) / 360) * pow(2, zoom)
 except Exception:                      # 웹(Pyodide)에서 미설치 시 지도만 생략
     StaticMap = None
 from PIL import ImageDraw, ImageFont
@@ -145,7 +148,7 @@ def flight_info(doc):
 def parse_route(doc):
     """OFP navlog에서 항로 waypoint 좌표 추출 → [(name,lat,lon)...] (외부 navdata 불필요)"""
     lat_re = re.compile(r'([NS])(\d{2})\s+(\d{2}\.\d)')
-    wp_re  = re.compile(r'^([A-Z]{3,5})\s+([EW])(\d{2,3})\s+(\d{2}\.\d)')
+    wp_re  = re.compile(r'^((?=[A-Z0-9]*[A-Z])[A-Z0-9]{3,5})\s+([EW])(\d{2,3})\s+(\d{2}\.\d)')   # 39E60 같은 위경도점 포함 (v2.5)
     route = []
     for pno in range(1, min(8, doc.page_count)):
         L = doc[pno].get_text().splitlines()
@@ -187,10 +190,19 @@ def build_route_map_page(doc, route, geoms, major=None, size=(1100, 1300)):
        geoms = [(nid, kind, color, [(lat,lon)...]) ...]  → 지도 page index 반환"""
     png = f'{MAP_DIR}/_route.png'
     ok = StaticMap is not None
+    # 이 편 공항만 (출발·목적지·교체·ERA) — 다른 노선 공항이 찍히지 않게 (v2.5)
+    aps = {k: AIRPORTS[k] for k in [FLT.get('dep'), FLT.get('dest'), FLT.get('altn')] + list(FLT.get('era') or [])
+           if k and k in AIRPORTS}
+    # 날짜변경선을 넘는 항로(예: 인천→밴쿠버)는 서경을 +360 → 태평양을 가운데로 (v2.5)
+    if ERA.dateline([lo for _, _, lo in route] + [v[1] for v in aps.values()]):
+        L = ERA.shift_lon
+        route = [(n, la, L(lo)) for n, la, lo in route]
+        geoms = [(nid, kind, color, [(la, L(lo)) for la, lo in cs]) for nid, kind, color, cs in geoms]
+        aps = {k: (la, L(lo)) for k, (la, lo) in aps.items()}
     try:
         if not ok: raise RuntimeError('staticmap 없음')
         m = StaticMap(size[0], size[1], url_template=TILE_URL)
-        ends = [AIRPORTS.get(FLT.get('dep')), AIRPORTS.get(FLT.get('dest'))]
+        ends = [aps.get(FLT.get('dep')), aps.get(FLT.get('dest'))]
         pts = ([(ends[0][1], ends[0][0])] if ends[0] else []) + \
               [(lo, la) for _, la, lo in route] + \
               ([(ends[1][1], ends[1][0])] if ends[1] else [])
@@ -204,7 +216,7 @@ def build_route_map_page(doc, route, geoms, major=None, size=(1100, 1300)):
             for la, lo in cs:
                 m.add_marker(CircleMarker((lo, la), '#ffffff', 11))
                 m.add_marker(CircleMarker((lo, la), color, 8))
-        for ap, (la, lo) in AIRPORTS.items():               # 공항(초록)
+        for ap, (la, lo) in aps.items():               # 공항(초록)
             m.add_marker(CircleMarker((lo, la), '#ffffff', 13))
             m.add_marker(CircleMarker((lo, la), '#15803d', 9))
         img = m.render()
@@ -217,7 +229,7 @@ def build_route_map_page(doc, route, geoms, major=None, size=(1100, 1300)):
         for name, la, lo in route:                          # 주요 fix만 이름 라벨
             if name in major:
                 x, y = px(la, lo); d.text((x+5, y-5), name, fill=(40, 70, 130), font=fwp)
-        for ap, (la, lo) in AIRPORTS.items():               # 공항명(초록)
+        for ap, (la, lo) in aps.items():               # 공항명(초록)
             x, y = px(la, lo); d.text((x+7, y-6), ap, fill=(14, 100, 40), font=fap)
         for nid, kind, color, cs in geoms:                  # 노탐 라벨(구역 중심)
             if kind != '구역': continue
@@ -553,8 +565,9 @@ def annotate(src, dst=None):
         coords, coord_rects = [], []
         for cs_, lat, lon in PM.find_coords(full):          # v2.4: DDMM·공백·소수·N/E 접두 형식까지
             coords.append((cs_, lat, lon))
-            for p_, r_ in parts:
-                coord_rects += [(p_, q) for q in doc[p_].search_for(cs_, clip=r_)]
+            for frag in [x.strip() for x in cs_.split('\n') if x.strip()]:   # 줄바꿈으로 잘린 좌표는 조각마다 링크
+                for p_, r_ in parts:
+                    coord_rects += [(p_, q) for q in doc[p_].search_for(frag, clip=r_)]
         color = ORANGE_HEX if active else GRAY_HEX
         if coords:                                 # 좌표 있는(구역) 노탐만 지도 오버레이
             geoms.append((nid, '구역', color, [(la, lo) for _, la, lo in coords]))
@@ -611,9 +624,16 @@ def annotate(src, dst=None):
             for f in firs:
                 s0, e0 = fir_wins.get(f, (eto_[x], eto_[y]))
                 fir_wins[f] = (min(s0, eto_[x]), max(e0, eto_[y]))
-    if FLT.get('dep') and segs:                   # 출발 FIR은 이륙부터
-        f0 = next(iter(segs[0][3]))
-        if f0 in fir_wins: fir_wins[f0] = (win[0], fir_wins[f0][1])
+    dep_fir = ERA.START_FIR.get((dep or '')[:2])
+    if dep_fir in fir_wins:                       # 출발 FIR은 이륙부터
+        fir_wins[dep_fir] = (win[0], fir_wins[dep_fir][1])
+    # v2.5: ATS FPL EET/로 항로명 없는 구간(태평양 위경도 DCT 등)의 FIR까지 보충
+    fn0, _ln0 = notam_page_range(doc)
+    for f, w_ in PM.eet_fir_wins(doc, win, dep_fir, fn0).items():
+        a0, b0 = fir_wins.get(f, w_)
+        fir_wins[f] = (min(a0, w_[0]), max(b0, w_[1]))   # 항로 구간과 EET 중 넓은 쪽 (보수적)
+        route_firs.add(f)
+    print('FIR 통과: ' + '  '.join(f'{f} {a:%H%M}-{b:%H%M}Z' for f, (a, b) in sorted(fir_wins.items(), key=lambda x: x[1][0])))
     ectx = dict(win=win, route_t=route_t, segs=segs, rfixes=rfixes, cruise=cruise, airports=set(roles) | set(AIRPORTS),
                 route_firs=route_firs, dest=dest, roles=roles, fir_wins=fir_wins)
     FKEY = output_name(doc)                       # 확정 브리핑의 편 일치 확인용

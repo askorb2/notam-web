@@ -25,21 +25,42 @@ def _dec(d, m, s, frac, last_is_sec):
     return v
 
 def find_coords(text):
-    """[(원문, lat, lon)] — 같은 위치의 중복 없이 원문 순서대로"""
+    """[(원문, lat, lon)] — 같은 위치의 중복 없이 원문 순서대로.
+    줄바꿈으로 잘린 좌표(예: '3538' / '10N1272850E')도 이어 붙여 인식 → 원문에 줄바꿈('\\n')이 남아 있음 (v2.5)"""
+    keep, omap = [], []
+    i, n = 0, len(text)
+    while i < n:                                   # 숫자·N/S 뒤 줄바꿈 + 숫자·N/S/E/W 앞 → 붙인다
+        c = text[i]
+        if c == '\n' and keep and re.match(r'[\dNS.]', keep[-1]):
+            j = i
+            while j < n and text[j] in ' \t\n': j += 1
+            k = len(keep)
+            while k > 0 and keep[k - 1] in ' \t': k -= 1
+            if j < n and re.match(r'[\dNSEW.]', text[j]) and k == len(keep):
+                i = j; continue
+        keep.append(c); omap.append(i); i += 1
+    joined = ''.join(keep)
+    res = []
+    for s, la, lo, a, b in _find_coords(joined):
+        os_, oe = omap[a], omap[b - 1] + 1
+        res.append((text[os_:oe], la, lo))
+    return res
+
+def _find_coords(text):
     out, spans = [], []
     for m in _C1.finditer(text):
         la_d, la_m, la_s, la_f, ns, lo_d, lo_m, lo_s, lo_f, ew = m.groups()
         lat, lon = _dec(la_d, la_m, la_s, la_f, bool(la_s)), _dec(lo_d, lo_m, lo_s, lo_f, bool(lo_s))
         if lat > 90 or lon > 180: continue
-        out.append((m.start(), m.group(0), -lat if ns == 'S' else lat, -lon if ew == 'W' else lon)); spans.append(m.span())
+        out.append((m.start(), m.end(), m.group(0), -lat if ns == 'S' else lat, -lon if ew == 'W' else lon)); spans.append(m.span())
     for m in _C2.finditer(text):
         if any(a <= m.start() < b for a, b in spans): continue
         ns, la_d, la_m, la_s, la_f, ew, lo_d, lo_m, lo_s, lo_f = m.groups()
         lat, lon = _dec(la_d, la_m, la_s, la_f, bool(la_s)), _dec(lo_d, lo_m, lo_s, lo_f, bool(lo_s))
         if lat > 90 or lon > 180: continue
-        out.append((m.start(), m.group(0), -lat if ns == 'S' else lat, -lon if ew == 'W' else lon))
+        out.append((m.start(), m.end(), m.group(0), -lat if ns == 'S' else lat, -lon if ew == 'W' else lon))
     out.sort()
-    return [(s, round(la, 5), round(lo, 5)) for _, s, la, lo in out]
+    return [(s, round(la, 5), round(lo, 5), a, b) for a, b, s, la, lo in out]
 
 # ───────────────────────────── D)행 하이라이트
 def flight_days(w0, w1):
@@ -176,6 +197,25 @@ def cfp_ats_check(doc, first_notam_page):
     if dt and dof:
         cmp('DOF', f'{dt.group(3)}{MON[dt.group(2)]:02d}{dt.group(1)}', dof.group(1))
     return diffs
+
+# ───────────────────────────── ATS FPL EET/ → FIR 통과 시각 (v2.5)
+def eet_fir_wins(doc, win, dep_fir=None, first_notam_page=None):
+    """FPL의 EET/(이륙 후 FIR 경계까지 경과시간)로 {FIR: (진입, 이탈)}.
+       위경도점·ADIZ는 건너뜀. 출발 FIR = 이륙~첫 FIR 진입, 마지막 FIR = ~도착."""
+    last = first_notam_page if first_notam_page else min(15, doc.page_count)
+    t = '\n'.join(doc[p].get_text() for p in range(min(last, doc.page_count)))
+    m = re.search(r'EET/(.*?)(?=\s(?:SEL|CODE|RALT|RIF|RMK|PER|TALT|DOF|REG|NAV|PBN|STS|ORGN|OPR|SUR|DAT|COM)/|\n-|\))', t, re.S)
+    if not m: return {}
+    ents = []
+    for nm, hh, mm in re.findall(r'\b([A-Z0-9]{2,5})(\d{2})(\d{2})\b', m.group(1)):
+        if re.fullmatch(r'[A-Z]{4}', nm) and nm != 'ADIZ':
+            ents.append((nm, win[0] + timedelta(hours=int(hh), minutes=int(mm))))
+    out = {}
+    if dep_fir and ents: out[dep_fir] = (win[0], ents[0][1])
+    for i, (f, s) in enumerate(ents):
+        e = ents[i + 1][1] if i + 1 < len(ents) else win[1]
+        out[f] = (s, max(s, e))
+    return out
 
 # ───────────────────────────── 북마크
 _SEC = re.compile(r'^\[(DEP|DEST|ALTN|ERA|3% ERA|EDTO|REFILE|FIR)\]\s*([A-Z]{4})', re.M)

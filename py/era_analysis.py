@@ -25,7 +25,7 @@ EDGE = [r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe',
 def parse_route_timed(doc, dep, dep_ap, dep_ll, arr, arr_ap, arr_ll):
     """navlog → [(name, lat, lon, ETO datetime)]  (출발·도착 공항 포함)"""
     lat_re = re.compile(r'([NS])(\d{2})\s+(\d{2}\.\d)')
-    wp_re  = re.compile(r'^([A-Z]{3,5})\s+([EW])(\d{2,3})\s+(\d{2}\.\d)')
+    wp_re  = re.compile(r'^((?=[A-Z0-9]*[A-Z])[A-Z0-9]{3,5})\s+([EW])(\d{2,3})\s+(\d{2}\.\d)')   # 39E60 포함 (v2.5)
     tm_re  = re.compile(r'(\d{2})\.(\d{2})\s+\d{4}/')
     out = [(dep_ap, dep_ll[0], dep_ll[1], dep)]
     for pno in range(1, min(8, doc.page_count)):
@@ -319,8 +319,24 @@ def build_map_html(path, route, analyses, airports, briefs, title):
                      pass_=_hm(a['t_pass']), pp=a['p_pass'], pa=a['p_area'],
                      where=briefs.get(a['nid'], {}).get('where', ''))
                 for a in analyses])
+    if dateline(r['lo'] for r in data['route']):       # 날짜변경선을 넘는 항로: 서경 +360 (태평양 가운데)
+        for r in data['route'] + data['airports']: r['lo'] = shift_lon(r['lo'])
+        for nt in data['notams']:
+            g = nt['g']
+            if isinstance(g, dict):
+                if g.get('pts'): g['pts'] = [(la, shift_lon(lo)) for la, lo in g['pts']]
+                for k in ('center', 'psn'):
+                    if g.get(k): g[k] = (g[k][0], shift_lon(g[k][1]))
     html = MAP_TEMPLATE.replace('__DATA__', json.dumps(data, ensure_ascii=False))
     open(path, 'w', encoding='utf-8').write(html)
+
+def dateline(lons):
+    """항로가 날짜변경선(180°)을 넘는가: 동경 >90과 서경 <-90이 함께 있으면"""
+    lons = list(lons)
+    return any(x > 90 for x in lons) and any(x < -90 for x in lons)
+
+def shift_lon(lo):
+    return lo + 360 if lo < 0 else lo
 
 def screenshot(html_path, nid, out_png, size=(1000, 640)):
     """지도 HTML을 헤드리스 브라우저로 열어 해당 노탐 화면을 캡처"""
@@ -417,12 +433,12 @@ window.addEventListener('hashchange', focus); focus();
 </script></body></html>"""
 
 # ───────────────────────────────── 항로(airway)·waypoint 일치 판정
-AWY_RE = re.compile(r'^[A-Z]{1,2}\d{1,4}[A-Z]?$')
+AWY_RE = re.compile(r'^[A-Z]{1,3}\d{1,4}[A-Z]?$')        # OTR7 같은 3글자 항로명 포함 (v2.5)
 START_FIR = {'RK': 'RKRR', 'RJ': 'RJJJ', 'RC': 'RCAA', 'VH': 'VHHK', 'VT': 'VTBB', 'VV': 'VVHM', 'ZJ': 'ZJSA'}
 
 def route_structure(doc, dep_ap):
     """OFP → airway 구간 [(awy, 진입, 이탈, {통과 FIR})], 항로 fix 집합, 순항 FL"""
-    wp_re = re.compile(r'^([A-Z]{3,5})\s+[EW]\d{2,3}\s+\d{2}\.\d')
+    wp_re = re.compile(r'^((?=[A-Z0-9]*[A-Z])[A-Z0-9]{3,5})\s+[EW]\d{2,3}\s+\d{2}\.\d')   # 39E60 같은 위경도점 포함 (v2.5)
     fir_re = re.compile(r'/\s+([A-Z]{4}) FIR')
     order, fir = [], START_FIR.get(dep_ap[:2], dep_ap)
     fls = []
@@ -439,7 +455,7 @@ def route_structure(doc, dep_ap):
             order.append((m.group(1), fir))
     cruise = max(set(fls), key=fls.count) if fls else None
     full = "\n".join(doc[p].get_text() for p in range(1, min(4, doc.page_count)))
-    m = re.search(r'\n([A-Z]{4}\.\.[A-Z].*?\.\.[A-Z]{4})\s*\n', full, re.S)
+    m = re.search(r'\n([A-Z]{4}\.\.[A-Z].*?(?:\.\.|\s)[A-Z]{4})\s*\n', full, re.S)   # 끝이 'SHARK5 CYVR'(STAR+공항)여도 (v2.5)
     segs, fixes = [], {n for n, _ in order if n != 'FIR'}
     names = [n for n, _ in order]
     if m:

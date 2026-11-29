@@ -1,6 +1,6 @@
 // 분석 작업자(Web Worker): 브라우저 안에서 파이썬(Pyodide)으로 노탐 분석을 돌린다.
 // PDF는 이 기기 밖으로 나가지 않는다. 네트워크는 프로그램 파일(파이썬·라이브러리·폰트)을 받을 때만 쓴다.
-const APP_VERSION = '202611292356';
+const APP_VERSION = '202611300011';
 const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v0.29.5/full/';
 const FILES = ['web_shim.py', 'notam_annotate.py', 'era_analysis.py', 'notam_eval.py', 'notam_summary.py', 'notam_briefs.json', 'gold_briefs.json', 'pkg_mark.py',
                'fonts/NanumGothic-Regular.ttf', 'fonts/NanumGothic-Bold.ttf'];
