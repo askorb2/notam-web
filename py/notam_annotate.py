@@ -21,6 +21,7 @@ from PIL import ImageDraw, ImageFont
 import era_analysis as ERA
 import notam_eval as EV
 import notam_summary as SM
+import pkg_mark as PM
 
 # 타일 수신용 일반 User-Agent (개인정보 미포함)
 _op = urllib.request.build_opener()
@@ -235,12 +236,16 @@ def build_route_map_page(doc, route, geoms, major=None, size=(1100, 1300)):
     y = 730
     ktext(pg, (40, y), '범례', 12, (0, 0, 0)); y += 22
     ktext(pg, (50, y), '파란 선 = 비행 항로(OFP navlog)   흰·파란 점 = waypoint   초록 = 공항', 10); y += 20
+    first_map = doc.page_count - 1
     for nid, kind, color, cs in geoms:
+        if y > 1025:                                      # 범례가 넘치면 다음 페이지에 이어서
+            pg = doc.new_page(width=842, height=1050)
+            ktext(pg, (40, 46), '통합 항로지도 범례 (계속)', 13, (0.1, 0.2, 0.5)); y = 80
         b = BRIEF.get(nid, {})
         act = '유효' if color != GRAY_HEX else '운항시간 외'
         ktext(pg, (50, y), f'● {nid}  [{kind}·{act}]  {b.get("summary","")[:44]}', 9,
               (0.8, 0.3, 0.0) if color != GRAY_HEX else (0.4, 0.4, 0.4)); y += 15
-    return doc.page_count - 1
+    return first_map
 
 # ───────────────────────────────── ① 시간 파싱 / 운항창
 def parse_dt(s):
@@ -339,7 +344,7 @@ def notam_blocks(doc):
                 score = (len(text)
                          + (5000 if nid in hdr else 0)
                          + (2000 if 'E)' in text else 0)
-                         + (1500 if COORD_RE.search(text) else 0)
+                         + (1500 if PM.find_coords(text) else 0)
                          + (1500 if VALID_RE.search(text) else 0))
                 cand.setdefault(nid, []).append((score, pno, pymupdf.Rect(b[:4]), text))
     return {nid: max(lst, key=lambda c: c[0])[1:] for nid, lst in cand.items()}
@@ -546,11 +551,10 @@ def annotate(src, dst=None):
         active = is_active_sched(full, win)
         abbr = expand_abbrevs(full)
         coords, coord_rects = [], []
-        for cm in COORD_RE.finditer(full):
-            lat, lon = coord_to_decimal(cm)
-            coords.append((cm.group(0), lat, lon))
+        for cs_, lat, lon in PM.find_coords(full):          # v2.4: DDMM·공백·소수·N/E 접두 형식까지
+            coords.append((cs_, lat, lon))
             for p_, r_ in parts:
-                coord_rects += [(p_, q) for q in doc[p_].search_for(cm.group(0), clip=r_)]
+                coord_rects += [(p_, q) for q in doc[p_].search_for(cs_, clip=r_)]
         color = ORANGE_HEX if active else GRAY_HEX
         if coords:                                 # 좌표 있는(구역) 노탐만 지도 오버레이
             geoms.append((nid, '구역', color, [(la, lo) for _, la, lo in coords]))
@@ -616,6 +620,7 @@ def annotate(src, dst=None):
     n_eval = {'warn': 0, 'info': 0, 'none': 0}
     print('항로 airway 구간: ' + ' '.join(f'{a}({x}-{y})' for a, x, y, _ in segs) + f'  순항 FL{cruise}')
     written = matched = n_auto = 0
+    n_dhl = 0
     DUMP = []                                      # 검증용 덤프 (환경변수 NOTAM_DUMP=경로)
     for nid, (pno, rect, text) in blocks.items():
         it = items[nid]; brief = BRIEF.get(nid)
@@ -630,6 +635,17 @@ def annotate(src, dst=None):
                                    'page': map_pageno, 'to': pymupdf.Point(0, 0)})
             ul = pages[p_].add_underline_annot(r); ul.set_colors(stroke=BLUE); ul.update()
 
+        # ① 운항시간 안 → D)행에서 이번 편에 해당하는 날짜·시간을 노란 하이라이트 (v2.4)
+        if active:
+            vmh = VALID_RE.search(it['full'])
+            if vmh:
+                try:
+                    vs_ = EV.parse_valid(re.sub(r'\s+', ' ', vmh.group(0)))[0]
+                    bh = timedelta(hours=BUFFER_HOURS)
+                    for p_, r_ in PM.d_hits(doc, it['parts'], vs_, win[0] - bh, win[1] + bh):
+                        PM.add_hl(pages.get(p_) or doc.load_page(p_), r_); n_dhl += 1
+                except Exception as ex_:
+                    print('  D)행 하이라이트 실패', nid, ex_)
         # ① 운항시간 밖 → 빨간 삭선
         if not active:
             for p_, r_ in it['parts']:
@@ -686,6 +702,11 @@ def annotate(src, dst=None):
                         wb.set_colors(stroke=RED); wb.set_border(width=2.5)
                         wb.set_info(title='주의 노탐', content=ev['conclusion']); wb.update()
                 print(f"  평가 {nid}: {ev['conclusion']}")
+                col_, lab_ = PM.BADGE[ev['level']]
+                g_ = GOLD.get('items', {}).get(nid) if FKEY == GOLD.get('flight_key') else None
+                if g_: lab_ = '확정 · ' + g_['verdict']; col_ = PM.BADGE['warn' if g_['verdict'] == '영향 있음' else 'none'][0]
+                PM.badge(page, rect.x1 + (44 if nid in era else 12), rect.y0 + 1,
+                         lab_, col_, ktext)
         DUMP.append(dict(nid=nid, page=pno + 1, active=active, text=it['full'], summary=summary, detail=detail,
                          eval=ev_txt[1:-1], route=rm_txt[1:3]))
         note = [f"【{nid}】 {'■ 운항시간 외(삭선)' if not active else '● 유효'}", ""] + gold_note(nid, FKEY) + ev_txt + rm_txt + [
@@ -709,7 +730,24 @@ def annotate(src, dst=None):
     print(f'주석 완료: 노탐 {len(blocks)}건  요약(라이브러리) {written}  자동요약 {n_auto}  삭선 {strike}')
     # 결정 23: ① 패키지 전체 주석본(_전체.pdf) ② 노탐 페이지 + 부록만(기본 이름) 2개 저장
     full_dst = re.sub(r'\.pdf$', '_전체.pdf', dst, flags=re.I)
-    _full = pymupdf.open('pdf', doc.tobytes())       # 사본으로 저장 (원본을 정리 저장하면 뒤 작업이 깨짐 — 웹 PyMuPDF)
+    first_n, last_n = notam_page_range(doc)
+    if first_n is not None:
+        for pno in range(first_n, (last_n or first_n) + 1):         # [FIR] 제목 줄 → FIR 진입 시각 배지
+            pg_ = doc[pno]
+            for b_ in pg_.get_text('blocks'):
+                mf = re.match(r'\[FIR\]\s*([A-Z]{4})', b_[4])
+                if mf and mf.group(1) in fir_wins:
+                    s_, e_ = fir_wins[mf.group(1)]
+                    PM.badge(pg_, pg_.rect.x1 - 150, b_[1], f'FIR 통과 {s_:%H%M}Z~{e_:%H%M}Z', (0.1, 0.35, 0.85), ktext)
+        n_kw = PM.mark_ofp(doc, first_n)
+        diffs = PM.cfp_ats_check(doc, first_n)
+        if diffs:
+            for k_, dtx in enumerate(diffs):
+                PM.badge(doc[0], 300, 20 + 14 * k_, 'CHECK ' + dtx, (0.85, 0.12, 0.12), ktext)
+        print(f'패키지 전체본 표시: OFP·기상 키워드 {n_kw}곳, CFP·ATS 불일치 {len(diffs)}건 {diffs}')
+    print(f'D)행 해당 날짜·시간 하이라이트: {n_dhl}곳')
+    _full = pymupdf.open('pdf', doc.tobytes())
+    print(f'북마크 {PM.set_toc(_full)}개 (전체본)')       # 사본으로 저장 (원본을 정리 저장하면 뒤 작업이 깨짐 — 웹 PyMuPDF)
     _full.save(full_dst, garbage=3, deflate=True); _full.close()
     print(f'저장(패키지 전체 {doc.page_count}쪽): {full_dst}')
     # 노탐 패키지 페이지 + 부록(지도·분석)만 남기고 OFP 등은 삭제
@@ -717,6 +755,7 @@ def annotate(src, dst=None):
     if first is not None and last is not None:
         keep = list(range(first, last + 1)) + list(range(orig_pages, doc.page_count))
         doc.select(keep)
+        PM.set_toc(doc)
         print(f'노탐 페이지만 유지: 원본 p{first+1}~p{last+1} + 부록 {doc.page_count-(last-first+1)}쪽 → 총 {doc.page_count}쪽')
     doc.save(dst, garbage=4, deflate=True)
     print(f'저장: {dst}')

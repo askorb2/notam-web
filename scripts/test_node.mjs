@@ -6,7 +6,7 @@ import path from 'node:path';
 
 const ROOT = path.dirname(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, '$1')));
 const src = process.argv[2];
-const FILES = ['notam_annotate.py', 'era_analysis.py', 'notam_eval.py', 'notam_summary.py', 'notam_briefs.json', 'gold_briefs.json',
+const FILES = ['notam_annotate.py', 'era_analysis.py', 'notam_eval.py', 'notam_summary.py', 'notam_briefs.json', 'gold_briefs.json', 'pkg_mark.py',
                'fonts/NanumGothic-Regular.ttf', 'fonts/NanumGothic-Bold.ttf'];
 const t0 = Date.now();
 const py = await loadPyodide({ stdout: (t) => console.log(t), stderr: (t) => console.error(t) });
