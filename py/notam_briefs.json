@@ -515,7 +515,7 @@
  },
  "RJJJ P5748/26": {
   "summary": "후쿠오카 FIR: 북한 로켓 대비 요격미사일 발사 가능 (나하·미야코·이시가키·요나구니).",
-  "detail": "일본 자위대법 82-3조에 따라 북한 로켓 파괴용 요격미사일이 발사될 수 있음. 배치 위치: 나하 261219N1273929E, 미야코지마 244602N1251930E, 이시가키지마 242404N1241121E, 요나구니지마 242638N1225716E. SFC~UNL. 16NOV26~15FEB27."
+  "detail": "일본 자위대법 82-3조에 따라 북한 로켓 파괴용 요격미사일이 발사될 수 있음. 배치 위치: 나하 261219N1273929E, 미야코지마 244602N1251930E, 이시가키지마 242404N1241121E, 요나구니지마 242638N1225716E. SFC~UNL. 16NOV26~15FEB27. [판정] 영향 없음 — 배치 위치(오키나와·선도)가 항로와 멀어 지도에만 표시 (기장님 결정 26)."
  },
  "RJJJ P5438/26": {
   "summary": "경고구역 W-173(HOTEL HOTEL) 운영시간 임시 변경 2100~1500Z, SFC~UNL.",
@@ -672,5 +672,669 @@
  "VTBB J7504/26": {
   "summary": "태국만 무인기 비행구역 SFC~FL320 — 11/23 0700~1100Z, 11/27 0300~0600Z.",
   "detail": "무인기 운용: 태국만 122923N1011932E~121506N1011338E 사각 구역, SFC~FL320. D) 23일 0700-1100Z, 27일 0300-0600Z. 해당 항로 비행계획은 가능하나 민·군 관제 협조로 레이더 유도 예상. 회사 영향: W42(ALEMI-PIDEL) HKT/ICN."
+ },
+ "CYVR COAD01/26": {
+  "summary": "밴쿠버 26/27 시즌 제·방빙액 안내 (Aeromag: UCAR ADF Concentrate·Endurance EG106, Type 1·4).",
+  "detail": "CYVR 제빙 업체 Aeromag 사용 제·방빙액: Dow UCAR ADF Concentrate(Type 1), UCAR Endurance EG106(Type 4). 31OCT26~30APR27."
+ },
+ "CYVR COAD01/22": {
+  "summary": "밴쿠버 유사 콜사인 주의 — KE072 · KE082.",
+  "detail": "CYVR에서 KE072와 KE082가 같은 주파수에 있을 수 있음. 교신 시 콜사인 끝까지 확인."
+ },
+ "CYVR COAD02/22": {
+  "summary": "밴쿠버 RNAV(RNP) 접근 회사 인가 — B787 포함, RNAV(RNP) Y RWY 08L.",
+  "detail": "인가 기종: B737-800/900ER, B748, B777, B787-8/9/10, A330(일부), A220, A321, A350. 인가 접근: RNAV(RNP) Y RWY 08L."
+ },
+ "CYVR C5694/26": {
+  "summary": "밴쿠버 RWY 13/31 폐쇄 — 유도로로 사용, 헬기만 THR 31에서 이착륙.",
+  "detail": "16NOV26~19DEC26. RWY 13/31은 활주로로 쓰지 않고 유도로로 사용. 헬기 이착륙은 THR 31에서만 허용."
+ },
+ "CYVR C4309/26": {
+  "summary": "밴쿠버 TWY AS 중심선등 추가, 저시정 지상활주 경로(양방향)에 포함 — 차트 개정.",
+  "detail": "Taxi chart·저시정 Taxi chart 개정: TWY AS에 중심선등 추가, 저시정 지상활주 경로(양방향 통행)에 추가."
+ },
+ "CYVR C5773/26": {
+  "summary": "밴쿠버 Gate 70~71 사이 taxilane에 하중용 철판 설치.",
+  "detail": "21NOV26~12DEC26. Gate 70과 71 사이 taxilane에 하중을 견디는 철판(load bearing steel plate)이 있음. 지상 이동 시 참고."
+ },
+ "CYVR C5768/26": {
+  "summary": "밴쿠버 Gate 70 옆 taxilane에 하중용 철판 설치.",
+  "detail": "21NOV26~21JAN27. Gate 70 abeam taxilane에 하중용 철판이 있음."
+ },
+ "CYVR C5442/26": {
+  "summary": "밴쿠버 Apron II 폐쇄.",
+  "detail": "29OCT26~27JAN27. APN II 폐쇄. 배정 주기장이 Apron II이면 확인 필요."
+ },
+ "CYVR C5472/26": {
+  "summary": "밴쿠버 RWY 26L ILS CAT II/III 접근 불가(정비) — CAT I만.",
+  "detail": "30OCT26~27NOV26. RWY 26L ILS CAT II·III 접근 인가 안 됨. 저시정 시 다른 활주로·교체공항 검토."
+ },
+ "CYVR C5317/26": {
+  "summary": "밴쿠버 RNAV(RNP) RWY 08R·26R 접근차트 LDA 수정 (08R 10,804ft, 26R 9,941ft).",
+  "detail": "RNAV(RNP) Y/X RWY 08R: LDA 10804ft, RNAV(RNP) Y/X RWY 26R: LDA 9941ft로 차트 수정."
+ },
+ "CYVR C5046/26": {
+  "summary": "밴쿠버 RNAV(GNSS) Z RWY 26R: TOTIM~UDNAR 구간 최저고도 800→1,000ft.",
+  "detail": "접근차트 Profile view 수정: TOTIM과 UDNAR 사이 구간 최저고도를 800ft 대신 1000ft로."
+ },
+ "CYVR C4692/26": {
+  "summary": "밴쿠버 DME IMK(111.1MHz/CH48X) 사용 불가.",
+  "detail": "24SEP26~18DEC26. Vancouver DME IMK U/S."
+ },
+ "CYVR C4691/26": {
+  "summary": "밴쿠버 RWY 13 ILS 사용 불가.",
+  "detail": "24SEP26~18DEC26. ILS RWY 13 U/S. (RWY 13/31은 C5694/26으로 폐쇄 중)"
+ },
+ "CYVR C4205/26": {
+  "summary": "밴쿠버 RWY 13/31 모든 계기접근·출발절차 사용 불가.",
+  "detail": "02SEP26~03DEC26. RWY 13/31의 모든 계기접근, 출발절차, 출발경로 인가 안 됨."
+ },
+ "CYVR F6437/26": {
+  "summary": "밴쿠버 Centre 주파수 350.7MHz(UHF) 사용 불가.",
+  "detail": "20NOV26~18DEC26. Vancouver Centre 350.7MHz U/S (군용 UHF)."
+ },
+ "CYVR F6088/26": {
+  "summary": "밴쿠버 TWR 125.65MHz 사용 불가 — 124.025MHz 사용.",
+  "detail": "30OCT26~29JAN27. Vancouver Tower 125.65MHz U/S, 대신 124.025MHz 사용."
+ },
+ "CYVR F6087/26": {
+  "summary": "밴쿠버 Center 도착 352.7MHz·출발 363.8MHz(UHF) 사용 불가.",
+  "detail": "30OCT26~29JAN27. 군용 UHF 주파수 U/S. 민항기 VHF 교신에는 영향 없음."
+ },
+ "CYVR C5722/26": {
+  "summary": "밴쿠버 RWY 26R 접근 경로 부근 이동식 크레인 (매일 1400~2359, 219ft AMSL).",
+  "detail": "THR 26R 약 1.4NM 앞, 연장 중심선 북쪽 2,760ft, 반경 470ft. 203ft AGL / 219ft AMSL, 등화 있음·도색 없음. 매일 1400~2359."
+ },
+ "CYVR G1392/26": {
+  "summary": "밴쿠버 RNP 0.15 GPS RAIM 상실 예측 (24~26일 0200Z경 약 14분씩).",
+  "detail": "RNP 0.15 기준 RAIM 상실 예측: 24일 0206~0220Z, 25일 0202~0216Z, 26일 0158~0212Z."
+ },
+ "CYVR J1392/26": {
+  "summary": "밴쿠버 RNP 0.3 기준 GPS RAIM 상실 예측 없음.",
+  "detail": "22NOV26~25NOV26. RNP 0.3 기준으로는 GPS 상실 예측 없음."
+ },
+ "CYVR C1741/25": {
+  "summary": "밴쿠버 West Deice Bay 7~9 운영.",
+  "detail": "서쪽 제빙장(West deice bays) 7~9번 운영."
+ },
+ "KSEA COAD01/26": {
+  "summary": "미국행 전 편 에볼라(DR콩고 여행 이력) 확인서 제출 의무 (CDC).",
+  "detail": "04NOV26~19DEC26. 승객·승무원·정비사 등 탑승자 전원이 DR콩고 여행 이력 확인서를 출발 전 매 편 제출해야 함."
+ },
+ "KSEA COAD02/26": {
+  "summary": "시애틀 26/27 시즌 제·방빙액 안내 (승객편 PrimeFlight, 화물 Swissport).",
+  "detail": "PAX PrimeFlight: UCAR PG ADF Concentrate, Clariant Safewing MP IV Launch (Type 1·4). CGO Swissport: Safewing MP I LFD(50/50), MP IV Launch."
+ },
+ "KSEA COAD01/25": {
+  "summary": "시애틀 유사 콜사인 주의 — KE042 · KE742.",
+  "detail": "KSEA에서 KE042와 KE742 혼동 주의."
+ },
+ "KSEA COAD01/20": {
+  "summary": "시애틀 RNAV(RNP) Z 접근 회사 인가 — B787 포함, RWY 16L/C/R·34L/C/R.",
+  "detail": "인가 기종 B787-8/9/10, B777, B747-8, A330(일부). 인가 접근: RNAV(RNP) Z RWY 16L·16C·16R·34L·34C·34R."
+ },
+ "KSEA A2858/26": {
+  "summary": "시애틀 공항 야생동물(코요테) 위험.",
+  "detail": "19NOV26~28NOV26. 공항 내 코요테 출몰."
+ },
+ "KSEA A2904/26": {
+  "summary": "시애틀 TWY N의 RWY 16C/34C 정지위치 표지판(동쪽) 조명 사용 불가.",
+  "detail": "22NOV26~28NOV26. TWY N holding position sign(동쪽) 조명 U/S."
+ },
+ "KSEA A2920/26": {
+  "summary": "시애틀 SEA VORTAC 사용 불가 (23일 1600~2355Z).",
+  "detail": "23NOV26 1600~2355Z. SEA VORTAC U/S → 관련 SID·IAP는 GPS 장착 RNAV 항공기만 가능(A2921~A2928)."
+ },
+ "KSEA A2923/26": {
+  "summary": "시애틀 HAROB 6 출발(RWY 34R): GPS 필요 — SEA VORTAC 사용 불가.",
+  "detail": "23NOV26 1600~2355Z. HAROB SIX DEPARTURE (RNAV) RWY 34R 이륙 시 GPS 필요."
+ },
+ "KSEA A2265/26": {
+  "summary": "시애틀 ELMAA 5 출발 Hoquiam transition: GPS 장착 RNAV 항공기만 — HQM VORTAC 사용 불가.",
+  "detail": "24SEP26~02FEB27. HQM VORTAC U/S로 Hoquiam transition은 GPS 탑재 RNAV 항공기만 사용 가능."
+ },
+ "KSEA A2262/26": {
+  "summary": "시애틀 BANGR 9 출발(RWY 16L/C/R): GPS 필요 — HQM VORTAC 사용 불가.",
+  "detail": "24SEP26~02FEB27. BANGR NINE DEPARTURE (RNAV) RWY 16L·16C·16R 이륙 시 GPS 필요."
+ },
+ "KSEA A2928/26": {
+  "summary": "시애틀 ILS/LOC RWY 16R(CAT I·II·III): GPS 장착 RNAV 항공기만 — SEA VORTAC 사용 불가.",
+  "detail": "23NOV26 1600~2355Z. ILS OR LOC RWY 16R AMDT 5 절차는 GPS 탑재 RNAV 항공기만 사용 가능."
+ },
+ "KSEA A2927/26": {
+  "summary": "시애틀 ILS/LOC RWY 16L(CAT I·II·III): GPS 장착 RNAV 항공기만 — SEA VORTAC 사용 불가.",
+  "detail": "23NOV26 1600~2355Z. ILS OR LOC RWY 16L AMDT 8A 절차는 GPS 탑재 RNAV 항공기만."
+ },
+ "KSEA A2926/26": {
+  "summary": "시애틀 이륙 최저치·장애물 출발절차(ODP): GPS 장착 RNAV 항공기만 — SEA VORTAC 사용 불가.",
+  "detail": "23NOV26 1600~2355Z. Takeoff minimums and (obstacle) departure procedures AMDT 4B는 GPS 탑재 RNAV 항공기만."
+ },
+ "KSEA A2925/26": {
+  "summary": "시애틀 ILS/LOC RWY 34L(CAT I·II): GPS 장착 RNAV 항공기만 — SEA VORTAC 사용 불가.",
+  "detail": "23NOV26 1600~2355Z. ILS OR LOC RWY 34L AMDT 1F."
+ },
+ "KSEA A2924/26": {
+  "summary": "시애틀 ILS/LOC RWY 16C(CAT I·II·III): GPS 장착 RNAV 항공기만 — SEA VORTAC 사용 불가.",
+  "detail": "23NOV26 1600~2355Z. ILS OR LOC RWY 16C AMDT 17. (16C ILS 자체도 A2828/26으로 U/S)"
+ },
+ "KSEA A2922/26": {
+  "summary": "시애틀 ILS/LOC RWY 34R(CAT I·II): GPS 장착 RNAV 항공기만 — SEA VORTAC 사용 불가.",
+  "detail": "23NOV26 1600~2355Z. ILS OR LOC RWY 34R AMDT 3."
+ },
+ "KSEA A2921/26": {
+  "summary": "시애틀 ILS/LOC RWY 34C(CAT I·II): GPS 장착 RNAV 항공기만 — SEA VORTAC 사용 불가.",
+  "detail": "23NOV26 1600~2355Z. ILS OR LOC RWY 34C AMDT 3E. (34C ILS 자체도 A2829/26으로 U/S)"
+ },
+ "KSEA A2885/26": {
+  "summary": "시애틀 RNAV(GPS) Y RWY 16R LNAV/VNAV 최저치: DA 805ft(HAT 390), RVR 3500.",
+  "detail": "IAP RNAV (GPS) Y RWY 16R AMDT 2A 최저치 변경."
+ },
+ "KSEA A2877/26": {
+  "summary": "시애틀 RNAV(RNP) Z RWY 16L: RNP 0.30 DA 859ft(HAT 424).",
+  "detail": "IAP RNAV (RNP) Z RWY 16L AMDT 2A 최저치 변경."
+ },
+ "KSEA A2829/26": {
+  "summary": "시애틀 RWY 34C ILS 사용 불가.",
+  "detail": "17NOV26~04DEC26. ILS RWY 34C U/S."
+ },
+ "KSEA A2828/26": {
+  "summary": "시애틀 RWY 16C ILS 사용 불가.",
+  "detail": "17NOV26~04DEC26. ILS RWY 16C U/S."
+ },
+ "KSEA A2783/26": {
+  "summary": "시애틀 RNAV(RNP) Z RWY 34C: RNP 0.30 DA 832ft(HAT 445).",
+  "detail": "IAP RNAV (RNP) Z RWY 34C AMDT 2B 최저치 변경."
+ },
+ "KSEA A2676/26": {
+  "summary": "시애틀 RNAV(RNP) Z RWY 16C: RNP 0.12 DA 766ft, RNP 0.30 DA 853ft.",
+  "detail": "IAP RNAV (RNP) Z RWY 16C AMDT 1A: RNP 0.12 DA 766/HAT 336, RNP 0.30 DA 853/HAT 424. (회사 RNP AR 0.11까지 확인 — 결정 24)"
+ },
+ "KSEA A1795/26": {
+  "summary": "시애틀 ILS/LOC RWY 34C: 장비 주석 'DME 필요'로 변경, RYBKA·UFMOP 레이더 설명 무시.",
+  "detail": "IAP ILS OR LOC RWY 34C AMDT 3E 차트 주석 변경: DME REQUIRED. RYBKA stepdown과 UFMOP missed approach fix의 레이더 설명은 무시."
+ },
+ "KSEA A2575/25": {
+  "summary": "시애틀 RNAV(RNP) Z RWY 34L: RNP 0.15 DA 713ft·RVR 2600, ALS 불가 시 RVR 상향.",
+  "detail": "RNP 0.15 전 CAT 713/2600/334. ALS 사용 불가 시 RNP 0.15는 RVR 5000, RNP 0.30은 RVR 6000으로 상향."
+ },
+ "KSEA A0624/25": {
+  "summary": "시애틀 RNAV(RNP) Z RWY 34R: RNP 0.28 DA 889ft·RVR 5500, RNP 0.30 DA 894ft.",
+  "detail": "IAP RNAV (RNP) Z RWY 34R AMDT 1B 최저치: RNP 0.28 DA 889/HAT 517, RVR 5500. RNP 0.30 DA 894/HAT 522, 시정 1-1/2SM."
+ },
+ "KSEA A0585/25": {
+  "summary": "시애틀 RNAV(GPS) Y RWY 34C LNAV: CAT A/B RVR 4000, ALS 불가 시 CAT C/D 1 3/8SM.",
+  "detail": "LNAV 시정 CAT A/B RVR 4000, VDP 1.39NM. ALS 사용 불가 시 LNAV CAT A/B RVR 5500, CAT C/D 시정 1 3/8SM."
+ },
+ "KSEA A1728/26": {
+  "summary": "시애틀 공항 남쪽 1.4NM 크레인 473ft AMSL(150ft AGL), 등화.",
+  "detail": "20JUL26~31DEC26. 472535N1221902W, 473ft AMSL (150ft AGL), LGTD."
+ },
+ "KSEA A1727/26": {
+  "summary": "시애틀 공항 남남서 1.4NM 크레인 429ft AMSL(150ft AGL), 등화.",
+  "detail": "20JUL26~31DEC26. 472540N1221909W, 429ft AMSL (150ft AGL), LGTD."
+ },
+ "KSEA A1726/26": {
+  "summary": "시애틀 공항 남남서 1.0NM 크레인 419ft AMSL(150ft AGL), 등화.",
+  "detail": "20JUL26~31DEC26. 472602N1221911W, 419ft AMSL (150ft AGL), LGTD."
+ },
+ "KSEA A1724/26": {
+  "summary": "시애틀 공항 남쪽 1.3NM 크레인 430ft AMSL(150ft AGL), 등화.",
+  "detail": "20JUL26~31DEC26. 472541N1221904W, 430ft AMSL (150ft AGL), LGTD."
+ },
+ "KSEA A1723/26": {
+  "summary": "시애틀 공항 남쪽 1.4NM 크레인 437ft AMSL(150ft AGL), 등화.",
+  "detail": "20JUL26~31DEC26. 472537N1221857W, 437ft AMSL (150ft AGL), LGTD."
+ },
+ "KSEA A1721/26": {
+  "summary": "시애틀 공항 남쪽 1.6NM 크레인 388ft AMSL(150ft AGL), 등화.",
+  "detail": "20JUL26~31DEC26. 472524N1221824W, 388ft AMSL (150ft AGL), LGTD."
+ },
+ "KSEA A1712/26": {
+  "summary": "시애틀 공항 남쪽 1.6NM 크레인 456ft AMSL(150ft AGL), 등화.",
+  "detail": "20JUL26~31DEC26. 472522N1221840W, 456ft AMSL (150ft AGL), LGTD."
+ },
+ "KSEA A1709/26": {
+  "summary": "시애틀 공항 남쪽 1.5NM 크레인 402ft AMSL(150ft AGL), 등화.",
+  "detail": "20JUL26~31DEC26. 472529N1221823W, 402ft AMSL (150ft AGL), LGTD."
+ },
+ "KSEA A1707/26": {
+  "summary": "시애틀 공항 남쪽 1.6NM 크레인 490ft AMSL(150ft AGL), 등화.",
+  "detail": "20JUL26~31DEC26. 472528N1221905W, 490ft AMSL (150ft AGL), LGTD."
+ },
+ "KSEA A1705/26": {
+  "summary": "시애틀 공항 남쪽 1.7NM 크레인 423ft AMSL(150ft AGL), 등화.",
+  "detail": "20JUL26~31DEC26. 472518N1221836W, 423ft AMSL (150ft AGL), LGTD."
+ },
+ "KSEA J1392/26": {
+  "summary": "시애틀 RNP 0.3 기준 GPS RAIM 상실 예측 없음.",
+  "detail": "22NOV26~25NOV26. RNP 0.3 기준 GPS 상실 예측 없음."
+ },
+ "KSEA A2902/26": {
+  "summary": "시애틀 RWY 16C/34C 활주로 안전구역(RSA) 비표준.",
+  "detail": "21NOV26~26NOV26. RWY 16C/34C safety area not standard."
+ },
+ "KSEA A1287/26": {
+  "summary": "시애틀 TWY A의 Air Cargo 5 Ramp 안내 표지판 없음.",
+  "detail": "31MAY26~31MAY27. TWY A cargo sign(Air Cargo 5 ramp) 분실."
+ },
+ "KSEA A0802/25": {
+  "summary": "시애틀 RNAV(RNP) Z RWY 34L Special 절차: RNP 0.15 DA 713ft(HAT 334).",
+  "detail": "SEA SPECIAL RNAV (RNP) Z RWY 34L AMDT 3A, RNP 0.15 DA 713/HAT 334 전 CAT."
+ },
+ "PANC COAD01/26": {
+  "summary": "앵커리지 A330-300EN(HL8001 등) 자동착륙·rollout 금지 — MAGVAR 미갱신 (B787 무관).",
+  "detail": "A330-300EN(HL8001/02/03/25/26/27) 한정. MAGVAR 미갱신으로 자동착륙·rollout 운용 불가."
+ },
+ "PANC COAD04/26": {
+  "summary": "앵커리지 원격주기장 K-02 Category 6 인증, Jeppesen 차트 개정 대기 — B748F 자력 주기 가능.",
+  "detail": "ANC remote spot K-02는 FAA Category 6 인증. Jeppesen 차트 개정 전이며 B747-8F 자력 주기 가능."
+ },
+ "PANC COAD05/26": {
+  "summary": "미국행 전 편 에볼라(DR콩고 여행 이력) 확인서 제출 의무 (CDC).",
+  "detail": "04NOV26~19DEC26. 탑승자 전원 DR콩고 여행 이력 확인서를 매 편 출발 전 제출."
+ },
+ "PANC COAD06/26": {
+  "summary": "앵커리지 회사 공지 (26/27 시즌, 본문 없음 — 원문 확인).",
+  "detail": "31OCT26~30APR27. 패키지에 본문이 비어 있음. 제·방빙액 안내로 추정 — 원문 확인 필요."
+ },
+ "PANC COAD01/25": {
+  "summary": "앵커리지 TWY E(RWY 07R~TWY K)는 90도 회전 구간 — 저속 권고.",
+  "detail": "TWY E는 Design Group 6 항공기 허용이나 RWY 07R과 TWY K 사이는 90도 회전이 필요하므로 저속 진행 권고."
+ },
+ "PANC COAD02/20": {
+  "summary": "앵커리지 RNAV(RNP) 접근 회사 인가 — B787 포함, RNAV(RNP) Z RWY 07R·RNAV(RNP) RWY 33.",
+  "detail": "인가 기종 B787-8/9/10, B777, B747-8, A330(일부)."
+ },
+ "PANC A7269/26": {
+  "summary": "앵커리지 RWY 07R 노면 FICON 5/5/5, 100% WET (23일 0211Z 관측).",
+  "detail": "RCC 5/5/5, 100% wet. 23NOV26 0211Z 관측, 24시간 유효."
+ },
+ "PANC A7266/26": {
+  "summary": "앵커리지 RWY 07L 노면 FICON 5/5/5, 100% WET (23일 0210Z 관측).",
+  "detail": "RCC 5/5/5, 100% wet."
+ },
+ "PANC A7265/26": {
+  "summary": "앵커리지 RWY 33 노면 FICON 5/5/5, 100% WET (23일 0210Z 관측).",
+  "detail": "RCC 5/5/5, 100% wet. 23NOV26 1600Z까지."
+ },
+ "PANC A7200/26": {
+  "summary": "앵커리지 RWY 15/33 폐쇄 (23일 1630Z~24일 0230Z).",
+  "detail": "23NOV26 1630Z~24NOV26 0230Z RWY 15/33 CLSD."
+ },
+ "PANC A7272/26": {
+  "summary": "앵커리지 전 유도로 FICON: 부분 결빙·부분 젖음.",
+  "detail": "TWY ALL patchy ice and patchy wet. 23NOV26 0212Z 관측."
+ },
+ "PANC A6730/26": {
+  "summary": "앵커리지 TWY J stop bar 등화 사용 불가.",
+  "detail": "11NOV26~31DEC26. TWY J stop bar light U/S."
+ },
+ "PANC A6099/26": {
+  "summary": "앵커리지 TWY K(TWY J~TWY Y 서쪽 500ft) 비이동지역 지정.",
+  "detail": "19OCT26~30NOV26. 해당 구간 non-movement area."
+ },
+ "PANC A6130/26": {
+  "summary": "앵커리지 전 유도로 중심선등 비표준.",
+  "detail": "20OCT26~31DEC26. TWY ALL CL LGT not standard."
+ },
+ "PANC A7270/26": {
+  "summary": "앵커리지 전 계류장 FICON: 부분 결빙, 1/8in 젖은 눈.",
+  "detail": "Apron all patchy ice and patchy 1/8in wet snow. 23NOV26 0212Z 관측."
+ },
+ "PANC A3696/25": {
+  "summary": "앵커리지 TURNAGAIN 8 출발: DME 필요(GPS RNAV 제외), ENA VOR 348~015° 20NM 이원 사용 불가.",
+  "detail": "06AUG25~08AUG27. SID TURNAGAIN EIGHT은 DME 필요, GPS 장착 RNAV 항공기는 예외. ENA VOR radial 348-015 20NM 이원 모든 고도 사용 불가."
+ },
+ "PANC A4189/25": {
+  "summary": "앵커리지 RNAV(GPS) RWY 7L LNAV MDA 620ft(HAT 492).",
+  "detail": "IAP RNAV (GPS) RWY 7L AMDT 3 최저치 변경."
+ },
+ "PANC A4133/25": {
+  "summary": "앵커리지 RNAV(GPS) Y RWY 7R LPV DA 369ft(HAT 237) — B787은 LPV 없음.",
+  "detail": "IAP RNAV (GPS) Y RWY 7R AMDT 5 LPV 최저치 변경. B787은 SBAS/LPV 장비가 없어 직접 해당 없음."
+ },
+ "PANC A4115/25": {
+  "summary": "앵커리지 RNAV(GPS) RWY 15 LNAV/VNAV MDA 406ft(HAT 255).",
+  "detail": "IAP RNAV (GPS) RWY 15 AMDT 3 최저치 변경."
+ },
+ "PANC A4082/25": {
+  "summary": "앵커리지 RNAV(RNP) RWY 33: RNP 0.11 DA 465ft, RNP 0.20 DA 542ft.",
+  "detail": "IAP RNAV (RNP) RWY 33 AMDT 1A: RNP 0.11 DA 465/HAT 344, RNP 0.20 DA 542/HAT 421, 시정 1 1/4."
+ },
+ "PANC A4182/26": {
+  "summary": "앵커리지 ASOS(자동기상관측) 전화번호 변경 907-560-7681.",
+  "detail": "운항 영향 없음."
+ },
+ "PANC J1391/26": {
+  "summary": "앵커리지 RNP 0.3 기준 GPS RAIM 상실 예측 없음.",
+  "detail": "21NOV26~24NOV26."
+ },
+ "PAFA COAD01/26": {
+  "summary": "페어뱅크스 A380·A330-300EN 자동착륙·rollout 금지 — MAGVAR 미갱신 (B787 무관).",
+  "detail": "대상: 전 A380, A330-300EN(HL8001 등)."
+ },
+ "PAFA COAD02/26": {
+  "summary": "페어뱅크스 관제탑 미운영 시 CTAF 118.3MHz로 자기 위치 통보, 착륙 후 FSS 122.2/124.1 보고.",
+  "detail": "19OCT26~31OCT27. Non-tower 운영 시 Class D 내 CTAF 118.3MHz self-announce, 착륙 후 Fairbanks FSS 122.2 또는 124.1MHz 보고."
+ },
+ "PAFA COAD02/25": {
+  "summary": "페어뱅크스 B747·B737-8 ILS/LOC AP·FD 접근 금지 — MAGVAR 미갱신 (B787 무관).",
+  "detail": "대상: 전 B747, B737-8 신조기."
+ },
+ "PAFA COAD01/22": {
+  "summary": "페어뱅크스 RNAV(RNP) Z RWY 02L·20R 회사 인가 — B787 포함.",
+  "detail": "인가 기종 B787-8/9/10, B777, B747-8, A330(일부)."
+ },
+ "PAFA A8361/26": {
+  "summary": "페어뱅크스 RWY 02L FICON 5/5/5, 다져진 눈 10%·서리 30%.",
+  "detail": "23NOV26 0431Z 관측."
+ },
+ "PAFA A8359/26": {
+  "summary": "페어뱅크스 RWY 02R FICON 5/5/5, 다져진 눈 10%·서리 75%.",
+  "detail": "23NOV26 0431Z 관측."
+ },
+ "PAFA A6220/26": {
+  "summary": "페어뱅크스 관제탑 매일 0700~1500Z 미운영 — 118.3 CTAF, 허가는 FSS 122.2.",
+  "detail": "02NOV26~14MAR27 DLY 0700-1500. TWR CLSD, 118.3 CTAF, Class D. VFR 터미널 레이더 서비스 불가, Clearance delivery는 Fairbanks FSS 122.2."
+ },
+ "PAFA A3289/25": {
+  "summary": "페어뱅크스 RWY 02L/20R 운영 개시 11,800×150ft, 공시거리 안내.",
+  "detail": "RWY 02L TORA 11800 TODA 12800 ASDA 11680 LDA 10930ft. RWY 20R TORA 11800 TODA 12800 ASDA 11035 LDA 10285ft."
+ },
+ "PAFA A6184/26": {
+  "summary": "페어뱅크스 매일 0700~1500Z 조종사 등화조작(PCL) 불가 — 공항 운영팀이 수동 점등.",
+  "detail": "DLY 0700-1500. 등화는 기상예보에 따라 공항 운영팀이 수동 점등(118.3 또는 907-750-0890)."
+ },
+ "PAFA A8387/26": {
+  "summary": "페어뱅크스 TWY U·V·W FICON 1/8in 건설 위 다져진 눈.",
+  "detail": "23NOV26 0448Z 관측."
+ },
+ "PAFA A8386/26": {
+  "summary": "페어뱅크스 TWY T FICON 1/8in 건설 위 다져진 눈.",
+  "detail": "23NOV26 0448Z 관측."
+ },
+ "PAFA A8385/26": {
+  "summary": "페어뱅크스 TWY D FICON 1/8in 건설 위 다져진 눈.",
+  "detail": "23NOV26 0448Z 관측."
+ },
+ "PAFA A8383/26": {
+  "summary": "페어뱅크스 TWY C(TWY Y~W) FICON 1/8in 건설 위 다져진 눈.",
+  "detail": "23NOV26 0448Z 관측."
+ },
+ "PAFA A8382/26": {
+  "summary": "페어뱅크스 TWY B(RWY 02L/20R~TWY C) 부분 눈·서리, 제동 GOOD~MEDIUM.",
+  "detail": "Patchy 1/8in dry snow over patchy compacted snow and patchy frost, BA good to medium."
+ },
+ "PAFA A8381/26": {
+  "summary": "페어뱅크스 TWY Q·R·S 부분 눈·서리, 제동 MEDIUM.",
+  "detail": "23NOV26 0447Z 관측."
+ },
+ "PAFA A8380/26": {
+  "summary": "페어뱅크스 TWY F·G·P 부분 눈·결빙, 제동 MEDIUM.",
+  "detail": "23NOV26 0447Z 관측."
+ },
+ "PAFA A8379/26": {
+  "summary": "페어뱅크스 TWY C(TWY Y~RWY 02R 접근단) 부분 눈·서리, 제동 MEDIUM.",
+  "detail": "23NOV26 0447Z 관측."
+ },
+ "PAFA A8378/26": {
+  "summary": "페어뱅크스 TWY H·M·N·B 일부 부분 눈·결빙, 제동 GOOD~MEDIUM.",
+  "detail": "23NOV26 0447Z 관측."
+ },
+ "PAFA A8375/26": {
+  "summary": "페어뱅크스 TWY A 부분 눈·서리, 제동 GOOD~MEDIUM.",
+  "detail": "23NOV26 0446Z 관측."
+ },
+ "PAFA A8373/26": {
+  "summary": "페어뱅크스 North Terminal 계류장 부분 결빙·눈, 제동 MEDIUM.",
+  "detail": "23NOV26 0446Z 관측."
+ },
+ "PAFA A8372/26": {
+  "summary": "페어뱅크스 East 계류장 1/8in 건설 위 다져진 눈.",
+  "detail": "23NOV26 0446Z 관측."
+ },
+ "PAFA A8371/26": {
+  "summary": "페어뱅크스 Heavy Cargo 계류장 부분 눈·결빙(40ft 폭 제설), 제동 GOOD~MEDIUM.",
+  "detail": "23NOV26 0446Z 관측."
+ },
+ "PAFA A8370/26": {
+  "summary": "페어뱅크스 South Terminal 계류장 부분 결빙·눈, 제동 MEDIUM.",
+  "detail": "23NOV26 0446Z 관측."
+ },
+ "PAFA A3922/26": {
+  "summary": "페어뱅크스 ILS RWY 2L·20R(CAT I·II·III) — 관제탑 미운영 시 사용 불가.",
+  "detail": "19OCT26~31DEC27. ILS RWY 2L(SA CAT I, CAT II/III), ILS Z RWY 20R(SA CAT I/II) 절차는 관제탑 폐쇄 시간(매일 0700~1500Z, A6220/26) 동안 NA."
+ },
+ "PAFA A3762/26": {
+  "summary": "페어뱅크스 RWY 02L ILS 내측 마커(IM) 사용 불가.",
+  "detail": "23SEP26~25JUL27. ILS RWY 02L IM U/S."
+ },
+ "PAFA A3383/26": {
+  "summary": "페어뱅크스 ILS RWY 2L CAT II: 전파고도계 장착 항공기만 — IM 사용 불가.",
+  "detail": "03SEP26~25DEC26. S-ILS 2L CAT II NA except radio altimeter 장착기. I-CNA inner marker U/S. B787은 전파고도계 장착."
+ },
+ "PAFA A1891/26": {
+  "summary": "페어뱅크스 RNAV(GPS) RWY 20L LNAV/VNAV DA 755ft, 시정 1SM — 임시 크레인 545ft MSL.",
+  "detail": "28APR26~08DEC26. LNAV/VNAV DA 755/HAT 321, VIS 1. RWY 20L 북동 5,542ft부터 임시 크레인 545ft MSL."
+ },
+ "PAFA A6185/26": {
+  "summary": "페어뱅크스 매일 0700~1500Z 자동기상방송(AWBS) 사용 불가.",
+  "detail": "02NOV26~14MAR27 DLY 0700-1500. Automated weather broadcast system U/S."
+ },
+ "PAFA J1392/26": {
+  "summary": "페어뱅크스 RNP 0.3 기준 GPS RAIM 상실 예측 없음.",
+  "detail": "22NOV26~25NOV26."
+ },
+ "RJCC COAD02/26": {
+  "summary": "삿포로 신치토세 26/27 시즌 제·방빙액 안내 (KAAS, Type 1·4).",
+  "detail": "Clariant Safewing MP I LFD 80 & Kilfrost DF Plus(Dyed), Safewing MP IV Launch & Kilfrost ABC-S Plus / Type 1·4."
+ },
+ "RJCC C3067/26": {
+  "summary": "신치토세 RWY 01R/19L 일부 그루빙 제거(공사) — THR 01R에서 43.5~90.7m 구간.",
+  "detail": "20NOV26~01DEC26. 길이 47.2m(THR 01R에서 43.5~90.7m), 폭 16.3m(RCL 서쪽 13.7~30.0m)."
+ },
+ "RJCC C3066/26": {
+  "summary": "신치토세 TWY E9 지상유도 표지 사용 불가(제설).",
+  "detail": "19NOV26~23DEC26. Taxiing guidance sign for TWY E9 U/S due to snow removal."
+ },
+ "PMDY COAD01/21": {
+  "summary": "미드웨이 활주로등은 조종사 조작(PCL) — Midway radio 주파수로 마이크 5초 안에 7번 → 15분 점등.",
+  "detail": "고광도: 5초 안에 마이크 키 7회. 15분간 점등. Jeppesen North America ATC/US Airport Lighting 참조."
+ },
+ "PMDY A0016/26": {
+  "summary": "미드웨이 FBO 전화번호 907-317-7791.",
+  "detail": "04SEP26~04DEC26. 운항 영향 없음."
+ },
+ "PACD COAD01/21": {
+  "summary": "콜드베이 활주로등은 조종사 조작(PCL) — CTAF로 마이크 5초 안에 7번 → 15분 점등.",
+  "detail": "고광도: 5초 안에 마이크 키 7회. 15분간 점등."
+ },
+ "PACD A4941/26": {
+  "summary": "콜드베이 RWY 15 FICON 5/5/5, 100% WET.",
+  "detail": "22NOV26 1619Z 관측, 23NOV26 1619Z까지."
+ },
+ "PACD A4940/26": {
+  "summary": "콜드베이 RWY 08 FICON 5/5/5, 100% WET.",
+  "detail": "22NOV26 1619Z 관측, 23NOV26 1619Z까지."
+ },
+ "PACD A4074/26": {
+  "summary": "콜드베이 공항 조류 활동 증가.",
+  "detail": "28OCT26~01JAN27."
+ },
+ "PACD A4440/26": {
+  "summary": "콜드베이 RWY 08/26 활주로 가장자리등(REDL) 사용 불가.",
+  "detail": "10NOV26~10DEC26. 야간 착륙 시 영향 큼."
+ },
+ "PACD A4842/26": {
+  "summary": "콜드베이 CDB TACAN 방위 기능 사용 불가.",
+  "detail": "20NOV26~16DEC26. TACAN azimuth U/S (DME 기능은 언급 없음)."
+ },
+ "RJTT COAD03/26": {
+  "summary": "하네다 유사 콜사인 주의 — KE2101 · KE2171.",
+  "detail": "교신 시 콜사인 끝까지 확인."
+ },
+ "RJTT COAD04/26": {
+  "summary": "하네다 26/27 시즌 제·방빙액 안내 (JALEC, Safewing MP I LFD 80·MP IV Launch).",
+  "detail": "Type 1·4."
+ },
+ "RJTT COAD01/25": {
+  "summary": "하네다 RWY 23 CAT I 자동착륙 금지 — LOC 코스 오프셋.",
+  "detail": "ILS localizer course offset으로 RWY 23 CAT I autoland 금지."
+ },
+ "RJTT COAD01/23": {
+  "summary": "하네다 RNP RWY 23 (AR) 회사 인가 — B787 포함.",
+  "detail": "인가 기종 B737-8/800/900ER, B748, B777, B787-8/9/10, A350-900, A330(일부), A220, A321. B737-8 최저 RNP 0.3(일부 기체 0.1)."
+ },
+ "RJTT COAD01/20": {
+  "summary": "하네다 RWY 34R BEKLA 3A SID: KAIJI 속도 230kt 입력, TORAM 통과 전 가속 금지 — 의도치 않은 선회 방지.",
+  "detail": "KAIJI에 230kt 입력, TORAM 통과 전까지 이륙 플랩 속도 유지. TORAM 이후 출발 경로 감시, 의도치 않은 선회 시 레이더 유도 요청."
+ },
+ "RJTT J2242/26": {
+  "summary": "하네다 RWY 05/23 폐쇄(정비) — 지정일 1430~2100Z.",
+  "detail": "D) 04 07 11 14 18 21 25 28, 1430/2100. AIP RJTT AD2.23 참조."
+ },
+ "RJTT J2241/26": {
+  "summary": "하네다 RWY 16L/34R 폐쇄(정비) — 지정일 1530~2130Z.",
+  "detail": "D) 03 05-06 10 12-13 17 19-20 24 26-27, 1530/2130."
+ },
+ "RJTT J2240/26": {
+  "summary": "하네다 RWY 04/22 폐쇄(정비) — 지정일 1430~2100Z, 23일 포함.",
+  "detail": "D) 01-03 05-06 08-10 12-13 15-17 19-20 22-24 26-27 29-30, 1430/2100. 폐쇄되지 않은 유도로로 횡단 가능."
+ },
+ "RJTT J2239/26": {
+  "summary": "하네다 RWY 16R/34L 폐쇄(정비) — 지정일 1430~2100Z, 23일 포함.",
+  "detail": "D) 01-02 04 07-09 11 14-16 18 21-23 25 28-30, 1430/2100. 폐쇄되지 않은 유도로로 횡단 가능."
+ },
+ "RJTT J2174/26": {
+  "summary": "하네다 RWY 16L/34R 그루빙 일부 제거·설치 중.",
+  "detail": "28OCT26~25NOV26. AIP SUP 249/26 RWY 53·58 참조. 다음 기간은 추후 노탐."
+ },
+ "RJTT J2337/26": {
+  "summary": "하네다 모든 가변 메시지 표지(VMS) 사용 불가 (23일 1430~2000Z).",
+  "detail": "공사로 VMS U/S."
+ },
+ "RJTT J2233/26": {
+  "summary": "하네다 RWY 16L/34R 활주로 중심선등(RCLL) 사용 불가.",
+  "detail": "28OCT26~25NOV26. AIP SUP 249/26 RWY 51. 저시정 이착륙 최저치에 영향."
+ },
+ "RJTT J2231/26": {
+  "summary": "하네다 Spot 47 주기장 번호 표지·VDGS 사용 불가, Spot 401 투광등 일부 불가.",
+  "detail": "28OCT26~25NOV26. AIP SUP 249/26 APRON 3·8·9."
+ },
+ "RJTT J2229/26": {
+  "summary": "하네다 T12·T14·Q·Q1·Q2 지상유도 표지, C10 고속탈출유도로 지시등 사용 불가.",
+  "detail": "28OCT26~25NOV26. AIP SUP 249/26 TWY 13·43."
+ },
+ "RJTT J2224/26": {
+  "summary": "하네다 RWY 34R 등화 CAT II/III → CAT I로 격하, 16L THR 식별등·34L/34R 섬광등 등 불가.",
+  "detail": "28OCT26~25NOV26. RWY 16L 활주로시단식별등 U/S, RWY 34L·34R sequenced flashing light U/S, RWY 16L/34R REDL 일부 U/S, RWY 16R/16L 접근유도등 일부 U/S, RWY 34R 등화 CAT-2·3 → CAT-1."
+ },
+ "RJTT J2219/26": {
+  "summary": "하네다 Spot 505·506 계류장 투광등 일부 사용 불가.",
+  "detail": "25OCT26~25JAN27."
+ },
+ "RJTT J2402/26": {
+  "summary": "하네다 RWY 34R ILS(LOC·GP·DME·IM) 사용 불가(고장) — 23일 0330Z~24일 1530Z.",
+  "detail": "ILS RWY 34R 전체 U/S due to trouble."
+ },
+ "RJTT J2164/26": {
+  "summary": "하네다 RWY 16L ILS 사용 불가(공사) — 지정일 1530~2130Z.",
+  "detail": "D) 03 05-06 10 12-13 17 19-20 24 26-27, 1530/2130."
+ },
+ "RJTT J2163/26": {
+  "summary": "하네다 RWY 34R ILS 사용 불가(공사) — 지정일 1530~2130Z.",
+  "detail": "D) 03 05-06 10 12-13 17 19-20 24 26-27, 1530/2130."
+ },
+ "RJTT J2162/26": {
+  "summary": "하네다 RWY 23 ILS 사용 불가(공사) — 지정일 1430~2100Z.",
+  "detail": "D) 04 07 11 14 18 21 25 28, 1430/2100."
+ },
+ "RJTT J2161/26": {
+  "summary": "하네다 RWY 22 ILS 사용 불가(공사) — 지정일 1430~2100Z, 23일 포함.",
+  "detail": "D) 01-03 05-06 08-10 12-13 15-17 19-20 22-24 26-27 29-30, 1430/2100."
+ },
+ "RJTT J2160/26": {
+  "summary": "하네다 RWY 34L ILS 사용 불가(공사) — 지정일 1430~2100Z, 23일 포함.",
+  "detail": "D) 01-02 04 07-09 11 14-16 18 21-23 25 28-30, 1430/2100."
+ },
+ "RJTT J2159/26": {
+  "summary": "하네다 RWY 16R ILS 사용 불가(공사) — 지정일 1430~2100Z, 23일 포함.",
+  "detail": "D) 01-02 04 07-09 11 14-16 18 21-23 25 28-30, 1430/2100."
+ },
+ "RJTT J2225/26": {
+  "summary": "하네다 RWY 22 섬광등(sequenced flashing light) 사용 불가.",
+  "detail": "06NOV26~25NOV26. AIP SUP 249/26 RWY 59."
+ },
+ "RJJJ X7115/26": {
+  "summary": "도쿄 접근관제구역 흐름 통제 — SPENS·SELNO·TOPIT·DOLBA·UTIBO 경유 RJTT행 출발 허가 시각 지정.",
+  "detail": "23NOV26 0505~1000Z. RJTT행 해당 경유 항공기에 예상 출발 허가 시각(EDCT) 발부. AIP ENR 1.9-1."
+ },
+ "RJJJ X7113/26": {
+  "summary": "후쿠오카 FIR Sector F15 흐름 통제 — 해당 섹터행 출발 허가 시각 지정.",
+  "detail": "23NOV26 0450~1000Z. AIP ENR 1.9-1."
+ },
+ "KZAK A5642/26": {
+  "summary": "태평양 PACOTS TDM Track E (23일 1900Z~24일 0800Z, 동→서).",
+  "detail": "LINUZ NATTE ZANNG 48N140W 49N150W 50N160W 50N170W 49N180E 47N170E 44N160E KALNA. 일일 트랙 — 우리 FPL 항로와 다르면 참고."
+ },
+ "KZAK A5641/26": {
+  "summary": "태평양 PACOTS TDM Track F (23일 1900Z~24일 0800Z), Track H는 바람으로 없음.",
+  "detail": "REDWD UNVER 42N130W 47N140W 48N150W 49N160W 49N170W 48N180E 46N170E 42N160E EMRON, 이후 OTR9 AVBET."
+ },
+ "KZAK A5640/26": {
+  "summary": "태평양 PACOTS TDM Track A (하와이 방면), Track B 없음.",
+  "detail": "PUPPI CRESP 23N170W 24N180E 26N170E 29N160E 33N150E MORAY."
+ },
+ "KZAK A5639/26": {
+  "summary": "태평양 PACOTS TDM Track C (알래스카 북쪽, 23일 1500Z~24일 0800Z).",
+  "detail": "KATCH HMPTN GRIZZ CJAYY 58N160W 58N170W ECOMI NATES NIKLL NYMPH NUZAN NRKEY NIPPI, 이후 R220 NANAC."
+ },
+ "KZAK A5636/26": {
+  "summary": "태평양 PACOTS TDM Track J (23일 0500~2100Z).",
+  "detail": "REDWD TRYSH 41N130W 46N140W 48N150W 50N160W 50N170W 49N180E 47N170E 44N160E KALNA, 이후 OTR5 ADNAP."
+ },
+ "KZAK A3628/26": {
+  "summary": "알래스카 V438 HOMER(HOM) VOR R-179~COP 구간 MEA 7,100ft.",
+  "detail": "저고도 항로 변경. 고고도 순항 편은 해당 없음."
+ },
+ "KZAK A5630/26": {
+  "summary": "오클랜드 FIR 경고구역 W291E 활성 SFC~FL800 (23일 1400Z~24일 0759Z).",
+  "detail": "Warning area W291E 활성."
+ },
+ "KZAK A4724/26": {
+  "summary": "콰절린 환초(PKWA) 3NM 반경 고강도 전자기장(HIRF) 위험구역 FL055~FL310 — 상공 회피 권고.",
+  "detail": "084325N1674307E 중심 반경 3NM. 항공기 시스템 전자기 간섭 가능. PKWA 출도착기는 M0306/26 등 확인."
+ },
+ "KZAK A4625/26": {
+  "summary": "알래스카 T269 AKCAR~FLIPS MOCA 무시, AKCAR~BKA GNSS MEA 6,300ft.",
+  "detail": "저고도 RNAV 항로 변경."
+ },
+ "KZAK A0290/26": {
+  "summary": "알래스카 V481 BIG~FYU 구간 GPS RNAV 항공기만 — FYU VOR 15NM 이원 사용 불가.",
+  "detail": "21JAN26~21JAN28. 저고도 항로."
+ },
+ "KZAK A0289/26": {
+  "summary": "알래스카 V438 FAI~SCC 구간 GPS RNAV 항공기만 — FYU VOR 15NM 이원 사용 불가.",
+  "detail": "21JAN26~21JAN28. 저고도 항로."
+ },
+ "KZAK A0288/26": {
+  "summary": "알래스카 V302 FAI~FYU 구간 GPS RNAV 항공기만 — FYU VOR 15NM 이원 사용 불가.",
+  "detail": "21JAN26~21JAN28. 저고도 항로."
+ },
+ "KZAK A0287/26": {
+  "summary": "알래스카 V301 FAI~FYU 구간 GPS RNAV 항공기만 — FYU VOR 15NM 이원 사용 불가.",
+  "detail": "21JAN26~21JAN28. 저고도 항로."
+ },
+ "CZVR F6458/26": {
+  "summary": "에드먼턴 Centre 원격국(PAL) 135.75MHz(Lethbridge) 사용 불가.",
+  "detail": "22NOV26~25NOV26."
+ },
+ "CZVR F6436/26": {
+  "summary": "밴쿠버 Centre 원격국(PAL) 245.0MHz(UHF) 사용 불가.",
+  "detail": "20NOV26~18DEC26. 군용 UHF."
+ },
+ "CZVR F6433/26": {
+  "summary": "밴쿠버 FIR FL180 이상 상층풍 정보 제공 불가.",
+  "detail": "20NOV26~11DEC26. Upper wind above FL180 not available."
  }
 }

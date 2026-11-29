@@ -1,6 +1,6 @@
 // 화면 쪽: 파일 받기 → 작업자(worker.js)에 넘기기 → 결과 PDF 내려주기
-const APP_VERSION = '202611300011';      // 빌드 번호 (scripts/sync_from_rea.py가 갱신)
-const APP_SEMVER = '2.5';       // 표시 버전 (변경이력.md 맨 위 항목)
+const APP_VERSION = '202611300019';      // 빌드 번호 (scripts/sync_from_rea.py가 갱신)
+const APP_SEMVER = '2.6';       // 표시 버전 (변경이력.md 맨 위 항목)
 const $ = (id) => document.getElementById(id);
 const worker = new Worker('worker.js');
 let readyFlag = false, busy = false, pending = null, lastUrl = null, mapUrl = null, logLines = [];
