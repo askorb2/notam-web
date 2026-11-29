@@ -20,6 +20,11 @@ const path = require('path'), fs = require('fs');
   console.log('상태:', await page.textContent('#stage'), '|', await page.textContent('#rname'), await page.textContent('#rmeta'));
   console.log('평가:', await page.textContent('.counts'));
   await page.screenshot({ path: path.join(path.dirname(pdf), 'ui_1.png'), fullPage: true });
+  if (await page.isVisible('#full')) {                     // v2.3: 패키지 전체 PDF
+    const [fl] = await Promise.all([page.waitForEvent('download'), page.click('#full')]);
+    const fp = path.join(path.dirname(pdf), 'browser_' + fl.suggestedFilename()); await fl.saveAs(fp);
+    console.log('전체 다운로드:', fp, fs.statSync(fp).size);
+  } else console.log('전체 버튼 없음');
   const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#download')]);
   const out = path.join(path.dirname(pdf), 'browser_' + dl.suggestedFilename());
   await dl.saveAs(out);

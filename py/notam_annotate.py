@@ -299,6 +299,23 @@ try:
     BRIEF = _json.load(open(_BRIEF_PATH, encoding='utf-8'))
 except Exception:
     BRIEF = {}
+# 기장 확정 브리핑(정답예시). 같은 편이면 4줄 전체, 다른 편이면 공통 부분(결론 제외 핵심 한 줄)만 표시
+try:
+    _gd = os.path.dirname(os.path.abspath(__file__))     # PC: 정답예시.json / 웹: gold_briefs.json(같은 내용)
+    GOLD = _json.load(open(_first(os.path.join(_gd, '정답예시.json'), os.path.join(_gd, 'gold_briefs.json')), encoding='utf-8'))
+except Exception:
+    GOLD = {}
+
+def gold_note(nid, flight_key):
+    g = GOLD.get('items', {}).get(nid)
+    if not g: return []
+    if flight_key and flight_key == GOLD.get('flight_key'):
+        tag = ' · 브리핑 대상' if g.get('briefing_target') else ''
+        out = [f"[기장 확정 브리핑 · {g['verdict']}{tag}]", g['headline'],
+               '· 우리 편: ' + g['ours'], '· 판단: ' + g['judge'], '· 조치: ' + g['action']]
+        out += ['· ' + n for n in g.get('notes', []) if not n.startswith('⚠')]
+        return out + ['']
+    return ['[확정 브리핑 참고 · 다른 편(' + GOLD.get('flight', '') + ') 기준]', g['headline'], '']
 
 # ───────────────────────────────── 노탐 블록 위치 찾기
 ID_RE = re.compile(r'(?<![A-Z])[A-Z]{4}\s+(?:[A-Z]+\d+|[A-Z]\d{4})/\d{2}')          # RKSI A1234/26, VTBS COAD01/26
@@ -579,15 +596,27 @@ def annotate(src, dst=None):
     segs, rfixes, cruise = ERA.route_structure(doc, dep)
     route_firs = set().union(*(f for *_, f in segs))
     roles = {dep: ('출발', win[0]), dest: ('목적지', win[1])}
-    if altn: roles[altn] = ('교체', win[1] + timedelta(minutes=20))
+    if altn: roles[altn] = ('교체', win[1] + timedelta(hours=1))      # 결정 19: 목적지 도착 + 1h
     for ap in FLT['era']:
         ll = AIRPORTS.get(ap)                         # 좌표 모르면 시각=None → 운항창 전체로 판정
         roles[ap] = ('ERA', ERA.closest_approach(route_t, dict(kind='point', pts=[ll]))[1] if ll else None)
+    eto_ = {r[0]: r[3] for r in route_t}
+    fir_wins = {}                                 # FIR별 통과 시각 (FIR 전체 대상 노탐용)
+    for _a, x, y, firs in segs:
+        if x in eto_ and y in eto_:
+            for f in firs:
+                s0, e0 = fir_wins.get(f, (eto_[x], eto_[y]))
+                fir_wins[f] = (min(s0, eto_[x]), max(e0, eto_[y]))
+    if FLT.get('dep') and segs:                   # 출발 FIR은 이륙부터
+        f0 = next(iter(segs[0][3]))
+        if f0 in fir_wins: fir_wins[f0] = (win[0], fir_wins[f0][1])
     ectx = dict(win=win, route_t=route_t, segs=segs, rfixes=rfixes, cruise=cruise, airports=set(roles) | set(AIRPORTS),
-                route_firs=route_firs, dest=dest, roles=roles)
+                route_firs=route_firs, dest=dest, roles=roles, fir_wins=fir_wins)
+    FKEY = output_name(doc)                       # 확정 브리핑의 편 일치 확인용
     n_eval = {'warn': 0, 'info': 0, 'none': 0}
     print('항로 airway 구간: ' + ' '.join(f'{a}({x}-{y})' for a, x, y, _ in segs) + f'  순항 FL{cruise}')
     written = matched = n_auto = 0
+    DUMP = []                                      # 검증용 덤프 (환경변수 NOTAM_DUMP=경로)
     for nid, (pno, rect, text) in blocks.items():
         it = items[nid]; brief = BRIEF.get(nid)
         page = doc.load_page(pno)                  # new_page 후 참조 갱신
@@ -657,7 +686,9 @@ def annotate(src, dst=None):
                         wb.set_colors(stroke=RED); wb.set_border(width=2.5)
                         wb.set_info(title='주의 노탐', content=ev['conclusion']); wb.update()
                 print(f"  평가 {nid}: {ev['conclusion']}")
-        note = [f"【{nid}】 {'■ 운항시간 외(삭선)' if not active else '● 유효'}", ""] + ev_txt + rm_txt + [
+        DUMP.append(dict(nid=nid, page=pno + 1, active=active, text=it['full'], summary=summary, detail=detail,
+                         eval=ev_txt[1:-1], route=rm_txt[1:3]))
+        note = [f"【{nid}】 {'■ 운항시간 외(삭선)' if not active else '● 유효'}", ""] + gold_note(nid, FKEY) + ev_txt + rm_txt + [
                 "[요약]", summary, "",
                 "[상세]", detail, "",
                 "[약어 풀이]", abbr_txt]
@@ -667,10 +698,20 @@ def annotate(src, dst=None):
         ta = page.add_text_annot(pt, "\n".join(note), icon='Note')
         ta.set_colors(stroke=YELLOW); ta.set_info(title=f'NOTAM {nid}'); ta.update()
 
+    if os.environ.get('NOTAM_DUMP'):
+        import json as _j
+        with open(os.environ['NOTAM_DUMP'], 'w', encoding='utf-8') as f:
+            _j.dump(dict(dep=dep, dest=dest, altn=altn, era=FLT['era'], win=[str(w) for w in win], cruise=cruise,
+                         route=[(r[0], str(r[3])) for r in route_t], notams=DUMP), f, ensure_ascii=False, indent=1)
     strike = sum(1 for nid in blocks if not items[nid]['active'])
     print(f'항로 일치(빨간 박스): {matched}건')
     print(f"3단계 평가: 주의 {n_eval['warn']} · 참고 {n_eval['info']} · 비해당 {n_eval['none']}")
     print(f'주석 완료: 노탐 {len(blocks)}건  요약(라이브러리) {written}  자동요약 {n_auto}  삭선 {strike}')
+    # 결정 23: ① 패키지 전체 주석본(_전체.pdf) ② 노탐 페이지 + 부록만(기본 이름) 2개 저장
+    full_dst = re.sub(r'\.pdf$', '_전체.pdf', dst, flags=re.I)
+    _full = pymupdf.open('pdf', doc.tobytes())       # 사본으로 저장 (원본을 정리 저장하면 뒤 작업이 깨짐 — 웹 PyMuPDF)
+    _full.save(full_dst, garbage=3, deflate=True); _full.close()
+    print(f'저장(패키지 전체 {doc.page_count}쪽): {full_dst}')
     # 노탐 패키지 페이지 + 부록(지도·분석)만 남기고 OFP 등은 삭제
     first, last = notam_page_range(doc)
     if first is not None and last is not None:

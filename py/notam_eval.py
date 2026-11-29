@@ -15,7 +15,13 @@ ACFT = dict(type='B787', code='E', cat='D', wingspan_m=60.1)
 MON = ERA.MON
 PASS_MIN = 30          # 항로 통과시각 ± 분
 AP_HOURS = 1           # 공항 관련 시각 ± 시간
-ERA_AS_ROUTE = False   # True면 ERA 공항 노탐도 '경로 일치'로 보고 '주의' 가능
+ERA_AS_ROUTE = True    # 결정 9: ERA 공항도 출발·목적지·교체와 같은 무게 ('주의' 가능)
+KAL_STANDS = {'RKSI': (208, 290)}   # 결정 16: 대한항공 주기장 범위 (그 밖은 영향 없음)
+# 회사 주석의 비적용 문구 (형광펜 사이트 규칙 참고, 2026-11-29)
+NONAPPL_RE = re.compile(r'\bNO\s+(?:COMPANY|KOREAN\s+AIR|KAL|KE)(?:\s+(?:RTE|ROUTE|FLT|FLIGHT)S?)?\s*(?:INCLUDED|AFFECTED)?\b|'
+                        r'\bNOT\s+(?:APPLICABLE|VALID|AFFECTED)\s+(?:TO|FOR)\s+(?:KAL|KE|KOREAN\s+AIR|COMPANY)\b|'
+                        r'\b(?:KAL|KE)\s+(?:ROUTE|RTE|FLIGHT|FLT)S?\s+NOT\s+(?:AFFECTED|APPLICABLE)\b')
+FIRWIDE_RE = re.compile(r'\b(?:GPS|GNSS|RAIM|JAMMING|SPOOFING)\b|\b(?:ENTIRE|WHOLE|ALL OF)\s+(?:THE\s+)?[A-Z ]{3,20}FIR\b')
 
 def parse_valid(valid):
     m = re.match(r'(\d{2})([A-Z]{3})(\d{2}) (\d{2}):(\d{2}) - (UFN|(\d{2})([A-Z]{3})(\d{2}) (\d{2}):(\d{2}))', valid)
@@ -77,6 +83,18 @@ def eval_route(nid, text, ctx):
     """반환: (상태 'hit'|'cond'|'miss', 설명, 관련 시각 창 [(s,e)], 일치 토큰)"""
     issuer = nid.split()[0]
     t = body(text)
+    flat = re.sub(r'\s+', ' ', text)
+    cm = re.search(r'\b(?:COMMENT|REMARKS?|RMK)\b\s*\)?\s*:?', flat)
+    if cm and NONAPPL_RE.search(flat[cm.end():]):           # 회사 주석: 우리 회사 항로 해당 없음
+        return 'miss', '회사 주석에 회사 항로 해당 없음(' + NONAPPL_RE.search(flat[cm.end():]).group(0) + ')', [], [], ''
+    if re.search(r'\bEXC(?:EPT)?\s+(?:SKED|SCHEDULED)\b', flat):  # 정기편 제외
+        return 'miss', '정기편 제외(EXC SKED) — 우리 편은 정기편', [], [], ''
+    rng = KAL_STANDS.get(issuer)
+    if rng and re.search(r'\b(?:STAND|STANDS|SPOT|SPOTS)\b', flat):
+        nums = [int(n) for s in re.findall(r'\b(?:STAND|STANDS|SPOT|SPOTS)\b(?:\s+NR)?([\s\d,\-ANDLR]{1,60})', flat)
+                for n in re.findall(r'\b(\d{3})', s)]
+        if nums and all(not (rng[0] <= n <= rng[1]) for n in nums):
+            return 'miss', f'주기장 {", ".join(map(str, nums))}번 — 대한항공 주기장({rng[0]}~{rng[1]}번) 밖', [], [], ''
     route_t = ctx['route_t']
     names = [r[0] for r in route_t]
     eto = {r[0]: r[3] for r in route_t}
@@ -93,6 +111,9 @@ def eval_route(nid, text, ctx):
         return 'miss', f'{issuer}: 우리 항로가 지나지 않는 FIR/공항', [], [], ''
     awys, fx = ERA.route_match(nid, text, ctx['segs'], ctx['rfixes'], exclude=ctx['airports'])
     if not (awys or fx):
+        fw = ctx.get('fir_wins', {}).get(issuer)
+        if fw and FIRWIDE_RE.search(t) and not re.search(r'\d{4,6}[NS]\s*\d{5,7}[EW]|\bAREA\b|AIP SUP', t):
+            return 'hit', f'{issuer} FIR 전체 대상 노탐 (우리 항로가 이 FIR을 지남)', [fw], [], f'{issuer} FIR 통과 {_hm(fw[0])}~{_hm(fw[1])}'
         return 'miss', f'{issuer} FIR 노탐이지만 우리 airway·waypoint 언급 없음', [], [], ''
     # 관련 시각 창: 일치 fix 통과시각, airway 구간 진입~이탈
     m = timedelta(minutes=PASS_MIN); wins, where = [], []

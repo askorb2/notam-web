@@ -12,6 +12,8 @@ FILES = ['notam_annotate.py', 'era_analysis.py', 'notam_eval.py', 'notam_summary
 for f in FILES:
     shutil.copy2(os.path.join(REA, f), os.path.join(HERE, 'py', f))
     print('복사:', f)
+shutil.copy2(os.path.join(REA, '정답예시.json'), os.path.join(HERE, 'py', 'gold_briefs.json'))   # 기장 확정 브리핑
+print('복사: 정답예시.json → gold_briefs.json')
 
 # 변경 이력 → CHANGELOG.md, 맨 위 버전을 앱 버전으로
 log = open(os.path.join(REA, '변경이력.md'), encoding='utf-8').read()

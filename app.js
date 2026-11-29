@@ -1,9 +1,10 @@
 // 화면 쪽: 파일 받기 → 작업자(worker.js)에 넘기기 → 결과 PDF 내려주기
-const APP_VERSION = '202611241448';      // 빌드 번호 (scripts/sync_from_rea.py가 갱신)
-const APP_SEMVER = '2.2';       // 표시 버전 (변경이력.md 맨 위 항목)
+const APP_VERSION = '202611292331';      // 빌드 번호 (scripts/sync_from_rea.py가 갱신)
+const APP_SEMVER = '2.3';       // 표시 버전 (변경이력.md 맨 위 항목)
 const $ = (id) => document.getElementById(id);
 const worker = new Worker('worker.js');
 let readyFlag = false, busy = false, pending = null, lastUrl = null, mapUrl = null, logLines = [];
+let fullUrl = null;
 
 function stage(text, spinning = true) {
   $('stage').textContent = text;
@@ -55,6 +56,10 @@ function showResult(m) {
   $('rmeta').textContent = `${pages ? pages + '쪽 · ' : ''}${(blob.size / 1e6).toFixed(1)} MB · 분석 ${m.sec}초`;
   $('download').href = lastUrl; $('download').download = m.name;
   $('open').href = lastUrl;
+  if (fullUrl) URL.revokeObjectURL(fullUrl);
+  fullUrl = m.full ? URL.createObjectURL(new Blob([m.full], { type: 'application/pdf' })) : null;
+  $('full').hidden = !fullUrl;
+  if (fullUrl) { $('full').href = fullUrl; $('full').download = m.name.replace(/\.pdf$/i, '_전체.pdf'); }
   if (mapUrl) URL.revokeObjectURL(mapUrl);
   mapUrl = m.map ? URL.createObjectURL(new Blob([m.map], { type: 'text/html' })) : null;
   $('map').hidden = !mapUrl; if (mapUrl) $('map').href = mapUrl;

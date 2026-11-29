@@ -1,8 +1,8 @@
 // 분석 작업자(Web Worker): 브라우저 안에서 파이썬(Pyodide)으로 노탐 분석을 돌린다.
 // PDF는 이 기기 밖으로 나가지 않는다. 네트워크는 프로그램 파일(파이썬·라이브러리·폰트)을 받을 때만 쓴다.
-const APP_VERSION = '202611241448';
+const APP_VERSION = '202611292331';
 const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v0.29.5/full/';
-const FILES = ['web_shim.py', 'notam_annotate.py', 'era_analysis.py', 'notam_eval.py', 'notam_summary.py', 'notam_briefs.json',
+const FILES = ['web_shim.py', 'notam_annotate.py', 'era_analysis.py', 'notam_eval.py', 'notam_summary.py', 'notam_briefs.json', 'gold_briefs.json',
                'fonts/NanumGothic-Regular.ttf', 'fonts/NanumGothic-Bold.ttf'];
 
 importScripts(PYODIDE + 'pyodide.js');
@@ -48,10 +48,12 @@ async function run(name, bytes) {
   if (!dst) throw new Error('운항 정보(ETD/ETA, DOF)를 찾지 못했습니다. KAL OFP 패키지 PDF가 맞는지 확인해 주세요.');
   const out = py.FS.readFile(dst);
   const outName = dst.split('/').pop();
+  const fullPath = dst.replace(/\.pdf$/, '_전체.pdf');
+  const full = py.FS.analyzePath(fullPath).exists ? py.FS.readFile(fullPath).buffer : null;
   const mapPath = dst.replace(/\.pdf$/, '_map.html');
   const map = py.FS.analyzePath(mapPath).exists ? py.FS.readFile(mapPath).buffer : null;
   say('done', { name: outName.startsWith('input_') ? name.replace(/\.pdf$/i, '') + '_annotated.pdf' : outName,
-                bytes: out.buffer, map, sec: ((performance.now() - t0) / 1000).toFixed(1) });
+                bytes: out.buffer, full, map, sec: ((performance.now() - t0) / 1000).toFixed(1) });
 }
 
 onmessage = async (e) => {
