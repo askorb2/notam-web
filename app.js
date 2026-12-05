@@ -1,6 +1,6 @@
 // 화면 쪽: 파일 받기 → 작업자(worker.js)에 넘기기 → 결과 PDF 내려주기
-const APP_VERSION = '202611300019';      // 빌드 번호 (scripts/sync_from_rea.py가 갱신)
-const APP_SEMVER = '2.6';       // 표시 버전 (변경이력.md 맨 위 항목)
+const APP_VERSION = '202612060045';      // 빌드 번호 (scripts/sync_from_rea.py가 갱신)
+const APP_SEMVER = '3.0';       // 표시 버전 (변경이력.md 맨 위 항목)
 const $ = (id) => document.getElementById(id);
 const worker = new Worker('worker.js');
 let readyFlag = false, busy = false, pending = null, lastUrl = null, mapUrl = null, logLines = [];
@@ -47,11 +47,18 @@ function showResult(m) {
   const blob = new Blob([m.bytes], { type: 'application/pdf' });
   if (lastUrl) URL.revokeObjectURL(lastUrl);
   lastUrl = URL.createObjectURL(blob);
-  const ev = logLines.join('\n').match(/주의 (\d+) · 참고 (\d+) · 비해당 (\d+)/);
-  $('nwarn').textContent = ev ? ev[1] : '-';
-  $('ninfo').textContent = ev ? ev[2] : '-';
-  $('nnone').textContent = ev ? ev[3] : '-';
-  const pages = (logLines.join('\n').match(/총 (\d+)쪽/) || [])[1];
+  const L = logLines.join('\n');
+  // Rev2 깔끔 표시: "표시 N건 (빨간 박스 R) / 표시 없음 M건" (연료 판단 실패 시에는 Rev1 "주의·참고·비해당")
+  const cv = [...L.matchAll(/표시 (\d+)건 \(빨간 박스 (\d+)\) \/ 표시 없음 (\d+)건/g)].pop();
+  const ev = L.match(/주의 (\d+) · 참고 (\d+) · 비해당 (\d+)/);
+  const useCv = cv && m.mode === 'rev2';
+  const n = useCv ? [cv[2], String(cv[1] - cv[2]), cv[3]] : ev ? [ev[1], ev[2], ev[3]] : ['-', '-', '-'];
+  $('nwarn').textContent = n[0]; $('ninfo').textContent = n[1]; $('nnone').textContent = n[2];
+  $('lwarn').textContent = useCv ? '빨간 박스' : '주의';
+  $('linfo').textContent = useCv ? '시간·경로 표시' : '참고';
+  $('lnone').textContent = useCv ? '무관' : '비해당';
+  $('rnote').textContent = m.note || ''; $('rnote').hidden = !m.note;
+  const pages = m.pages || ([...L.matchAll(/총 (\d+)쪽/g)].pop() || [])[1];
   $('rname').textContent = m.name;
   $('rmeta').textContent = `${pages ? pages + '쪽 · ' : ''}${(blob.size / 1e6).toFixed(1)} MB · 분석 ${m.sec}초`;
   $('download').href = lastUrl; $('download').download = m.name;
@@ -59,7 +66,7 @@ function showResult(m) {
   if (fullUrl) URL.revokeObjectURL(fullUrl);
   fullUrl = m.full ? URL.createObjectURL(new Blob([m.full], { type: 'application/pdf' })) : null;
   $('full').hidden = !fullUrl;
-  if (fullUrl) { $('full').href = fullUrl; $('full').download = m.name.replace(/\.pdf$/i, '_전체.pdf'); }
+  if (fullUrl) { $('full').href = fullUrl; $('full').download = m.mode === 'rev2' ? m.name.replace(/_노탐만\.pdf$/i, '_전체.pdf') : m.name.replace(/\.pdf$/i, '_전체.pdf'); }
   if (mapUrl) URL.revokeObjectURL(mapUrl);
   mapUrl = m.map ? URL.createObjectURL(new Blob([m.map], { type: 'text/html' })) : null;
   $('map').hidden = !mapUrl; if (mapUrl) $('map').href = mapUrl;

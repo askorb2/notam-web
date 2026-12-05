@@ -344,7 +344,7 @@ def screenshot(html_path, nid, out_png, size=(1000, 640)):
     if not exe: return False
     url = 'file:///' + os.path.abspath(html_path).replace('\\', '/') + '?shot=1#' + safe_id(nid)
     if os.path.exists(out_png): os.remove(out_png)
-    cmd = [exe, '--headless=new', '--disable-gpu', '--hide-scrollbars',
+    cmd = [exe, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=2',
            f'--window-size={size[0]},{size[1]}', '--virtual-time-budget=25000',
            f'--screenshot={os.path.abspath(out_png)}', url]
     subprocess.run(cmd, capture_output=True, timeout=90)
@@ -403,7 +403,7 @@ D.notams.forEach(n => {
   const c = COL[n.tag]; let lay;
   if (n.g.kind === 'circle') lay = L.circle(n.g.center, {radius: n.g.radius_nm * 1852, color: c, weight: 2, fillOpacity: .18});
   else if (n.g.kind === 'polygon') lay = L.polygon(n.g.pts, {color: c, weight: 2, fillOpacity: .18});
-  else lay = L.layerGroup(n.g.pts.map(p => L.circleMarker(p, {radius: 7, color: c, fillOpacity: .6})));
+  else lay = L.featureGroup(n.g.pts.map(p => L.circleMarker(p, {radius: 7, color: c, fillOpacity: .6})));
   const grp = L.featureGroup([lay]);
   if (n.g.psn) grp.addLayer(L.marker(n.g.psn));
   // 최근접 거리선
@@ -424,9 +424,18 @@ function focus() {
   document.querySelectorAll('.it').forEach(e => e.classList.toggle('on', e.id === 'it_' + id));
   const o = layers[id];
   if (!o) { map.fitBounds(L.latLngBounds(rl).pad(0.05)); return; }
-  const b = o.grp.getBounds().extend(o.n.pp);
-  map.fitBounds(b.pad(0.25), {maxZoom: 9, animate: false});
-  document.getElementById('cap').innerHTML = o.n.nid + ' &nbsp;<span class="tag ' + o.n.tag + '">' + o.n.verdict + '</span>';
+  // 축척: 구역 자체가 알아보이게. 항로가 가까우면(150NM 이내) 최근접점까지 함께, 멀면 구역만 (거리는 글로)
+  const dist = parseFloat(o.n.dist);
+  const ab = (o.n.g.kind === 'circle') ? L.latLng(o.n.g.center).toBounds(o.n.g.radius_nm * 1852 * 2) : L.latLngBounds(o.n.g.pts);
+  const b = L.latLngBounds(ab.getSouthWest(), ab.getNorthEast());
+  if (dist <= 150) b.extend(o.n.pp);
+  // 위치를 알아볼 기준: 구역 중심에서 가장 가까운 공항(500NM 이내)을 화면에 함께
+  const c0 = ab.getCenter(); let best = null;
+  D.airports.forEach(a => { const d = c0.distanceTo([a.la, a.lo]) / 1852; if (d < 500 && (!best || d < best[0])) best = [d, a]; });
+  if (best) b.extend([best[1].la, best[1].lo]);
+  map.fitBounds(b.pad(dist <= 150 ? 0.3 : 0.6), {maxZoom: 11, animate: false});
+  document.getElementById('cap').innerHTML = o.n.nid + ' &nbsp;<span class="tag ' + o.n.tag + '">' + o.n.verdict + '</span>'
+    + (dist > 150 ? '<br><span style="font-weight:normal">우리 항로까지 ' + Math.round(dist) + ' NM (화면 밖)</span>' : '');
   if (!shot) o.grp.openPopup();
 }
 window.addEventListener('hashchange', focus); focus();

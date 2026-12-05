@@ -1,0 +1,176 @@
+{
+ "icao": "PANC",
+ "source": {
+  "기관": "FAA (미국 연방항공청) Aeronautical Information Services",
+  "문서": "d-TPP (Terminal Procedures Publication) Metafile + Alternate Minimums",
+  "AIRAC": "2611",
+  "유효": "0901Z  10/29/26 ~ 0901Z  11/26/26",
+  "URL": "https://aeronav.faa.gov/d-tpp/2611/"
+ },
+ "approaches": [
+  {
+   "name": "ILS OR LOC RWY 07L",
+   "rwy": "07L",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "amdt": "5A",
+   "amdt_date": "10/29/2026",
+   "src": "FAA d-TPP 2611 01500IL7L.PDF"
+  },
+  {
+   "name": "ILS OR LOC RWY 07R",
+   "rwy": "07R",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "amdt": "5A",
+   "amdt_date": "10/29/2026",
+   "src": "FAA d-TPP 2611 01500IL7R.PDF"
+  },
+  {
+   "name": "ILS RWY 15",
+   "rwy": "15",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "amdt": "7A",
+   "amdt_date": "05/16/2024",
+   "src": "FAA d-TPP 2611 01500I15.PDF"
+  },
+  {
+   "name": "ILS RWY 07R (SA CAT I)",
+   "rwy": "07R",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "SA CAT",
+   "amdt": "5A",
+   "amdt_date": "10/29/2026",
+   "src": "FAA d-TPP 2611 01500I7RSAC1.PDF"
+  },
+  {
+   "name": "ILS RWY 07L (SA CAT I - II)",
+   "rwy": "07L",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "SA CAT",
+   "amdt": "5A",
+   "amdt_date": "10/29/2026",
+   "src": "FAA d-TPP 2611 01500I7LSAC1_2.PDF"
+  },
+  {
+   "name": "ILS RWY 07R (CAT II - III)",
+   "rwy": "07R",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "CAT II-III",
+   "amdt": "5A",
+   "amdt_date": "10/29/2026",
+   "src": "FAA d-TPP 2611 01500I7RC2_3.PDF"
+  },
+  {
+   "name": "RNAV (RNP) RWY 33",
+   "rwy": "33",
+   "type": "RNP",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "amdt": "1A",
+   "amdt_date": "02/28/2019",
+   "src": "FAA d-TPP 2611 01500RR33.PDF"
+  },
+  {
+   "name": "RNAV (RNP) Z RWY 07R",
+   "rwy": "07R",
+   "type": "RNP",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "amdt": "0D",
+   "amdt_date": "07/19/2018",
+   "src": "FAA d-TPP 2611 01500RRZ7R.PDF"
+  },
+  {
+   "name": "RNAV (GPS) RWY 07L",
+   "rwy": "07L",
+   "type": "RNAV(GPS)",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "amdt": "3",
+   "amdt_date": "10/10/2019",
+   "src": "FAA d-TPP 2611 01500R7L.PDF"
+  },
+  {
+   "name": "RNAV (GPS) RWY 15",
+   "rwy": "15",
+   "type": "RNAV(GPS)",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "amdt": "3",
+   "amdt_date": "10/10/2019",
+   "src": "FAA d-TPP 2611 01500R15.PDF"
+  },
+  {
+   "name": "RNAV (GPS) Y RWY 07R",
+   "rwy": "07R",
+   "type": "RNAV(GPS)",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "amdt": "5",
+   "amdt_date": "10/10/2019",
+   "src": "FAA d-TPP 2611 01500RY7R.PDF"
+  }
+ ],
+ "alternate_minimums": {
+  "listed": true,
+  "text": "INTL (ANC) (PANC)................. ILS or LOC Rwy 7L1\nILS or LOC Rwy 7R1\nRNAV (GPS) Rwy 7L23\nRNAV (GPS) Rwy 153\nRNAV (GPS) Y Rwy 7R23\n1LOC Cat D 800-2½, Cat E 800-2¾.\n2NA when local weather not available.\n3Cat D 800-2½.",
+  "pdf": "AKALT.PDF",
+  "meaning": "목록에 나온 접근은 비표준 교체 최저치 또는 NA 조건이 있음 (원문 그대로 확인). 목록에 없는 접근은 표준"
+ },
+ "restrictions": [],
+ "by_runway_end": {
+  "07L": {
+   "ground": [
+    "ILS OR LOC RWY 07L",
+    "ILS RWY 07L (SA CAT I - II)"
+   ],
+   "gps": [
+    "RNAV (GPS) RWY 07L"
+   ]
+  },
+  "07R": {
+   "ground": [
+    "ILS OR LOC RWY 07R",
+    "ILS RWY 07R (SA CAT I)",
+    "ILS RWY 07R (CAT II - III)"
+   ],
+   "gps": [
+    "RNAV (RNP) Z RWY 07R",
+    "RNAV (GPS) Y RWY 07R"
+   ]
+  },
+  "15": {
+   "ground": [
+    "ILS RWY 15"
+   ],
+   "gps": [
+    "RNAV (GPS) RWY 15"
+   ]
+  },
+  "33": {
+   "ground": [],
+   "gps": [
+    "RNAV (RNP) RWY 33"
+   ]
+  }
+ }
+}

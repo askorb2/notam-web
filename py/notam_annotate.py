@@ -311,7 +311,9 @@ def is_active(valid_text, win):
 #   key = 노탐번호.  summary=요약 1줄, detail=상세(펼침)
 # ④ 한국어 브리핑 라이브러리 (번호별, 재사용 가능). 미작성분은 폴백.
 import json as _json
-_BRIEF_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'notam_briefs.json')
+# [Rev2] 노탐 요약 라이브러리는 Rev1(../NOTAM)과 함께 씀 (기장님 결정: 요약은 Rev1에도 반영)
+_BRIEF_PATH = _first(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'NOTAM', 'notam_briefs.json'),
+                     os.path.join(os.path.dirname(os.path.abspath(__file__)), 'notam_briefs.json'))   # 웹: 같은 폴더
 try:
     BRIEF = _json.load(open(_BRIEF_PATH, encoding='utf-8'))
 except Exception:
@@ -587,7 +589,13 @@ def annotate(src, dst=None):
     route_t = ERA.parse_route_timed(doc, win[0], dep, dep_ll, win[1], dest, dest_ll)
     era = {}
     for nid, (pno, rect, text) in blocks.items():
-        if 'where' not in BRIEF.get(nid, {}): continue
+        if 'where' not in BRIEF.get(nid, {}):
+            # [Rev2] 깔끔 표시 모드: 좌표 구역 노탐은 라이브러리에 없어도 분석·지도 쪽을 만든다 (공항 근처 좌표는 공항 확대 지도로)
+            import clean_view as _CV
+            if not (os.environ.get('NOTAM_FA') and items[nid]['coords']
+                    and not _CV.near_airport(nid, items[nid]['coords'], AIRPORTS)):
+                continue
+            BRIEF.setdefault(nid, {})['where'] = re.sub(r'^\[[^]]*\]\s*', '', SM.auto_summary(nid, items[nid]['full'])[0])
         vm = VALID_RE.search(text)
         if not vm: continue
         text = items[nid]['full']                       # 아래(다음 페이지 포함)로 이어지는 D)/E)/F)/G) 줄 포함
@@ -608,6 +616,29 @@ def annotate(src, dst=None):
                                             it['pno'], it['rect'])
             it['active'] = bool(a['act_flight'])          # D)행 스케줄 반영한 활성 판정
             print(f'  {nid}: {a["verdict"]}  (캡처 {"OK" if ok else "실패"}) → p{era_pages[nid]+1}')
+
+    # ── [Rev2] 깔끔한 표시 준비 (NOTAM_FA=<FA.json> 일 때): 노탐 종류·Rev2 시간 창·공항 확대 지도
+    CLEAN = os.environ.get('NOTAM_FA')
+    if CLEAN:
+        import json as _j
+        import clean_view as CV
+        from fuel_plan import read_f0
+        FA = _j.load(open(CLEAN, encoding='utf-8'))
+        REV2W = CV.rev2_windows(read_f0(src))
+        CV.PM_AIRPORTS.clear(); CV.PM_AIRPORTS.update(AIRPORTS)
+        fn_, ln_ = notam_page_range(doc)
+        CATS = CV.categories(doc, fn_, ln_)
+        groups = {}
+        for nid, it in items.items():
+            na = CV.near_airport(nid, it['coords'], AIRPORTS)
+            if na:
+                b_ = BRIEF.get(nid, {}).get('summary') or SM.auto_summary(nid, it['full'])[0]
+                groups.setdefault(na[0], []).append((nid, it['coords'][0][1], it['coords'][0][2], re.sub(r'^\[[^]]*\]\s*', '', b_)))
+        APT_PG = CV.build_airport_pages(doc, groups, AIRPORTS, MAP_DIR, {n: (items[n]['pno'], items[n]['rect']) for n in items})
+        for nid, a in era.items():
+            a['_page'] = era_pages[nid]
+        print('공항 확대 지도: ' + ', '.join(f'{k} {len(v)}건' for k, v in groups.items()))
+        CLEAN_OUT = []
 
     # ── Phase C: 본문 주석 (삭선·좌표링크·브리핑 노트·항로일치 박스)
     segs, rfixes, cruise = ERA.route_structure(doc, dep)
@@ -650,6 +681,26 @@ def annotate(src, dst=None):
 
         # ③ 본문 좌표 클릭 → 통합 항로지도로 점프
         pages = {p_: (page if p_ == pno else doc.load_page(p_)) for p_, _ in it['parts']}
+        if CLEAN:
+            if nid in era:
+                summary = era[nid]['summary']
+            elif brief and 'summary' in brief:
+                summary = brief['summary']
+            else:
+                summary = SM.auto_summary(nid, it['full'])[0]
+            summary = re.sub(r'^\[[^]]*\]\s*', '', summary)
+            vm2 = VALID_RE.search(it['full'])
+            ev = EV.evaluate(nid, it['full'], re.sub(r'\s+', ' ', vm2.group(0)), ectx) if vm2 else None
+            ea = era.get(nid)
+            if ea is None and it['coords'] and vm2 and not CV.near_airport(nid, it['coords'], AIRPORTS):
+                try:
+                    ea = ERA.analyze(nid, it['full'], re.sub(r'\s+', ' ', vm2.group(0)), win, route_t)
+                except Exception:
+                    ea = None
+            info = CV.process(doc, page, pages, it, nid, CV.cat_ko(CATS.get(nid), nid), summary, ev, FA.get(nid),
+                              REV2W, ea, APT_PG, map_pageno, ktext, PM, win, timedelta(hours=BUFFER_HOURS))
+            CLEAN_OUT.append(info)
+            continue
         for p_, r in it['coord_rects']:
             pages[p_].insert_link({'kind': pymupdf.LINK_GOTO, 'from': r,
                                    'page': map_pageno, 'to': pymupdf.Point(0, 0)})
@@ -739,6 +790,11 @@ def annotate(src, dst=None):
         ta = page.add_text_annot(pt, "\n".join(note), icon='Note')
         ta.set_colors(stroke=YELLOW); ta.set_info(title=f'NOTAM {nid}'); ta.update()
 
+    if CLEAN and os.environ.get('NOTAM_CLEAN_OUT'):
+        import json as _j
+        _j.dump(CLEAN_OUT, open(os.environ['NOTAM_CLEAN_OUT'], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        mk = [i for i in CLEAN_OUT if i['marked']]
+        print(f"[Rev2 깔끔 표시] 표시 {len(mk)}건 (빨간 박스 {sum(1 for i in mk if i['t'] and i['r'] and i['f'])}) / 표시 없음 {len(CLEAN_OUT) - len(mk)}건")
     if os.environ.get('NOTAM_DUMP'):
         import json as _j
         with open(os.environ['NOTAM_DUMP'], 'w', encoding='utf-8') as f:
@@ -760,6 +816,8 @@ def annotate(src, dst=None):
                     s_, e_ = fir_wins[mf.group(1)]
                     PM.badge(pg_, pg_.rect.x1 - 150, b_[1], f'FIR 통과 {s_:%H%M}Z~{e_:%H%M}Z', (0.1, 0.35, 0.85), ktext)
         n_kw = PM.mark_ofp(doc, first_n)
+        sr_y, sr_r, n_msa = PM.mark_navlog(doc, first_n)
+        print(f'OFP navlog: SR 5~6 노랑 {sr_y} · SR 7+ 빨강 {sr_r} · MSA 10,000ft+ {n_msa}')
         diffs = PM.cfp_ats_check(doc, first_n)
         if diffs:
             for k_, dtx in enumerate(diffs):

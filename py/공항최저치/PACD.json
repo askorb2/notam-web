@@ -1,0 +1,85 @@
+{
+ "icao": "PACD",
+ "source": {
+  "기관": "FAA (미국 연방항공청) Aeronautical Information Services",
+  "문서": "d-TPP (Terminal Procedures Publication) Metafile + Alternate Minimums",
+  "AIRAC": "2611",
+  "유효": "0901Z  10/29/26 ~ 0901Z  11/26/26",
+  "URL": "https://aeronav.faa.gov/d-tpp/2611/"
+ },
+ "method": "자동(FAA 차트 PDF 글자)",
+ "approaches": [
+  {
+   "name": "ILS OR LOC RWY 15",
+   "rwy": "15",
+   "ground": true,
+   "gps": false,
+   "h_ft": 329,
+   "vis_m": 1609,
+   "h_high": 440,
+   "vis_high": 1609,
+   "exact": false,
+   "src": "FAA d-TPP 2611 01241IL15.PDF — 차트 최저치 줄 440/24 440, 560-1 329 (낮은 값 HAT 329·1SM, 높은 값 HAT 440; LPV·선회 섞일 수 있음)"
+  },
+  {
+   "name": "RNAV (GPS) RWY 15",
+   "rwy": "15",
+   "ground": false,
+   "gps": true,
+   "h_ft": 405,
+   "vis_m": 1219,
+   "h_high": 560,
+   "vis_high": 1609,
+   "exact": false,
+   "src": "FAA d-TPP 2611 01241R15.PDF — 차트 최저치 줄 480/24 440, 480/40 405, 560-1 560 (낮은 값 HAT 405·RVR 4000ft, 높은 값 HAT 560; LPV·선회 섞일 수 있음)"
+  },
+  {
+   "name": "RNAV (GPS) RWY 26",
+   "rwy": "26",
+   "ground": false,
+   "gps": true,
+   "h_ft": 500,
+   "vis_m": 1609,
+   "h_high": 660,
+   "vis_high": 1609,
+   "exact": false,
+   "src": "FAA d-TPP 2611 01241R26.PDF — 차트 최저치 줄 500-1 500, 660-1 660, 700-1 500, 700-1 600 (낮은 값 HAT 500·1SM, 높은 값 HAT 660; LPV·선회 섞일 수 있음)"
+  },
+  {
+   "name": "RNAV (GPS) RWY 33",
+   "rwy": "33",
+   "ground": false,
+   "gps": true,
+   "h_ft": 407,
+   "vis_m": 1609,
+   "h_high": 560,
+   "vis_high": 1609,
+   "exact": false,
+   "src": "FAA d-TPP 2611 01241R33.PDF — 차트 최저치 줄 500-1 407, 560-1 560 (낮은 값 HAT 407·1SM, 높은 값 HAT 560; LPV·선회 섞일 수 있음)"
+  },
+  {
+   "name": "LOC BC RWY 33",
+   "rwy": "33",
+   "ground": true,
+   "gps": false,
+   "h_ft": 327,
+   "vis_m": 1609,
+   "h_high": 760,
+   "vis_high": 3218,
+   "exact": false,
+   "src": "FAA d-TPP 2611 01241LBC33.PDF — 차트 최저치 줄 420-1 327, 560-1 460, 860-2 760 (낮은 값 HAT 327·1SM, 높은 값 HAT 760; LPV·선회 섞일 수 있음)"
+  },
+  {
+   "name": "VOR RWY 15",
+   "rwy": "15",
+   "ground": true,
+   "gps": false,
+   "h_ft": 145,
+   "vis_m": 3218,
+   "h_high": 540,
+   "vis_high": 3218,
+   "exact": false,
+   "src": "FAA d-TPP 2611 01241V15.PDF — 차트 최저치 줄 480/24 440, 480/40 405, 560-1 540, 860-2 145 (낮은 값 HAT 145·2SM, 높은 값 HAT 540; LPV·선회 섞일 수 있음)"
+  }
+ ]
+}

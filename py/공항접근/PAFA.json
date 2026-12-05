@@ -1,0 +1,187 @@
+{
+ "icao": "PAFA",
+ "source": {
+  "기관": "FAA (미국 연방항공청) Aeronautical Information Services",
+  "문서": "d-TPP (Terminal Procedures Publication) Metafile + Alternate Minimums",
+  "AIRAC": "2611",
+  "유효": "0901Z  10/29/26 ~ 0901Z  11/26/26",
+  "URL": "https://aeronav.faa.gov/d-tpp/2611/"
+ },
+ "approaches": [
+  {
+   "name": "ILS OR LOC RWY 02L",
+   "rwy": "02L",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "amdt": "12",
+   "amdt_date": "09/03/2026",
+   "src": "FAA d-TPP 2611 01234IL2L.PDF"
+  },
+  {
+   "name": "ILS Z OR LOC Z RWY 20R",
+   "rwy": "20R",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "amdt": "25C",
+   "amdt_date": "",
+   "src": "FAA d-TPP 2611 01234IZLZ20R.PDF"
+  },
+  {
+   "name": "ILS RWY 02L (SA CAT I)",
+   "rwy": "02L",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "SA CAT",
+   "amdt": "12",
+   "amdt_date": "09/03/2026",
+   "src": "FAA d-TPP 2611 01234I2LSAC1.PDF"
+  },
+  {
+   "name": "ILS Z RWY 20R (SA CAT I - II)",
+   "rwy": "20R",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "SA CAT",
+   "amdt": "25C",
+   "amdt_date": "",
+   "src": "FAA d-TPP 2611 01234IZ20RSAC1_2.PDF"
+  },
+  {
+   "name": "ILS RWY 02L (CAT II - III)",
+   "rwy": "02L",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "CAT II-III",
+   "amdt": "12",
+   "amdt_date": "09/03/2026",
+   "src": "FAA d-TPP 2611 01234I2LC2_3.PDF"
+  },
+  {
+   "name": "RNAV (RNP) Z RWY 02L",
+   "rwy": "02L",
+   "type": "RNP",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "amdt": "3",
+   "amdt_date": "09/03/2026",
+   "src": "FAA d-TPP 2611 01234RRZ2L.PDF"
+  },
+  {
+   "name": "RNAV (RNP) Z RWY 20R",
+   "rwy": "20R",
+   "type": "RNP",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "amdt": "2",
+   "amdt_date": "",
+   "src": "FAA d-TPP 2611 01234RRZ20R.PDF"
+  },
+  {
+   "name": "RNAV (GPS) RWY 02R",
+   "rwy": "02R",
+   "type": "RNAV(GPS)",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "amdt": "1B",
+   "amdt_date": "",
+   "src": "FAA d-TPP 2611 01234R2R.PDF"
+  },
+  {
+   "name": "RNAV (GPS) RWY 20L",
+   "rwy": "20L",
+   "type": "RNAV(GPS)",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "amdt": "2",
+   "amdt_date": "",
+   "src": "FAA d-TPP 2611 01234R20L.PDF"
+  },
+  {
+   "name": "RNAV (GPS) Y RWY 02L",
+   "rwy": "02L",
+   "type": "RNAV(GPS)",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "amdt": "1C",
+   "amdt_date": "",
+   "src": "FAA d-TPP 2611 01234RY2L.PDF"
+  },
+  {
+   "name": "RNAV (GPS) Y RWY 20R",
+   "rwy": "20R",
+   "type": "RNAV(GPS)",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "amdt": "1E",
+   "amdt_date": "",
+   "src": "FAA d-TPP 2611 01234RY20R.PDF"
+  },
+  {
+   "name": "TACAN RWY 20R",
+   "rwy": "20R",
+   "type": "TACAN",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "amdt": "0",
+   "amdt_date": "",
+   "src": "FAA d-TPP 2611 01234T20R.PDF"
+  }
+ ],
+ "alternate_minimums": {
+  "listed": true,
+  "text": "INTL (FAI) (PAFA)………....… . ILS or LOC Rwy 2L1\nILS Z or LOC Z Rwy 20R1\nTACAN Rwy 20R2\n1LOC Cat E 800-2¼.\n2Cat E 800-2½.",
+  "pdf": "AKALT.PDF",
+  "meaning": "목록에 나온 접근은 비표준 교체 최저치 또는 NA 조건이 있음 (원문 그대로 확인). 목록에 없는 접근은 표준"
+ },
+ "restrictions": [],
+ "by_runway_end": {
+  "02L": {
+   "ground": [
+    "ILS OR LOC RWY 02L",
+    "ILS RWY 02L (SA CAT I)",
+    "ILS RWY 02L (CAT II - III)"
+   ],
+   "gps": [
+    "RNAV (RNP) Z RWY 02L",
+    "RNAV (GPS) Y RWY 02L"
+   ]
+  },
+  "02R": {
+   "ground": [],
+   "gps": [
+    "RNAV (GPS) RWY 02R"
+   ]
+  },
+  "20L": {
+   "ground": [],
+   "gps": [
+    "RNAV (GPS) RWY 20L"
+   ]
+  },
+  "20R": {
+   "ground": [
+    "ILS Z OR LOC Z RWY 20R",
+    "ILS Z RWY 20R (SA CAT I - II)",
+    "TACAN RWY 20R"
+   ],
+   "gps": [
+    "RNAV (RNP) Z RWY 20R",
+    "RNAV (GPS) Y RWY 20R"
+   ]
+  }
+ }
+}

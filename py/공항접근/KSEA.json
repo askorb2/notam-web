@@ -1,0 +1,380 @@
+{
+ "icao": "KSEA",
+ "source": {
+  "기관": "FAA (미국 연방항공청) Aeronautical Information Services",
+  "문서": "d-TPP (Terminal Procedures Publication) Metafile + Alternate Minimums",
+  "AIRAC": "2611",
+  "유효": "0901Z  10/29/26 ~ 0901Z  11/26/26",
+  "URL": "https://aeronav.faa.gov/d-tpp/2611/"
+ },
+ "approaches": [
+  {
+   "name": "ILS OR LOC RWY 16C",
+   "rwy": "16C",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "amdt": "17",
+   "amdt_date": "02/28/2019",
+   "src": "FAA d-TPP 2611 00582IL16C.PDF"
+  },
+  {
+   "name": "ILS OR LOC RWY 16L",
+   "rwy": "16L",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "amdt": "8A",
+   "amdt_date": "06/17/2021",
+   "src": "FAA d-TPP 2611 00582IL16L.PDF"
+  },
+  {
+   "name": "ILS OR LOC RWY 16R",
+   "rwy": "16R",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "amdt": "5",
+   "amdt_date": "02/28/2019",
+   "src": "FAA d-TPP 2611 00582IL16R.PDF"
+  },
+  {
+   "name": "ILS OR LOC RWY 34C",
+   "rwy": "34C",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "amdt": "3E",
+   "amdt_date": "06/21/2018",
+   "src": "FAA d-TPP 2611 00582IL34C.PDF"
+  },
+  {
+   "name": "ILS OR LOC RWY 34L",
+   "rwy": "34L",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "amdt": "1F",
+   "amdt_date": "04/26/2018",
+   "src": "FAA d-TPP 2611 00582IL34L.PDF"
+  },
+  {
+   "name": "ILS OR LOC RWY 34R",
+   "rwy": "34R",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "amdt": "3",
+   "amdt_date": "02/28/2019",
+   "src": "FAA d-TPP 2611 00582IL34R.PDF"
+  },
+  {
+   "name": "ILS RWY 16C (SA CAT I)",
+   "rwy": "16C",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "SA CAT",
+   "amdt": "17",
+   "amdt_date": "02/28/2019",
+   "src": "FAA d-TPP 2611 00582I16CSAC1.PDF"
+  },
+  {
+   "name": "ILS RWY 16L (SA CAT I)",
+   "rwy": "16L",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "SA CAT",
+   "amdt": "8A",
+   "amdt_date": "06/17/2021",
+   "src": "FAA d-TPP 2611 00582I16LSAC1.PDF"
+  },
+  {
+   "name": "ILS RWY 16R (SA CAT I)",
+   "rwy": "16R",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "SA CAT",
+   "amdt": "5",
+   "amdt_date": "02/28/2019",
+   "src": "FAA d-TPP 2611 00582I16RSAC1.PDF"
+  },
+  {
+   "name": "ILS RWY 34C (SA CAT I - II)",
+   "rwy": "34C",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "SA CAT",
+   "amdt": "3E",
+   "amdt_date": "06/21/2018",
+   "src": "FAA d-TPP 2611 00582I34CSAC1_2.PDF"
+  },
+  {
+   "name": "ILS RWY 34L (SA CAT I - II)",
+   "rwy": "34L",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "SA CAT",
+   "amdt": "1F",
+   "amdt_date": "04/26/2018",
+   "src": "FAA d-TPP 2611 00582I34LSAC1_2.PDF"
+  },
+  {
+   "name": "ILS RWY 34R (SA CAT I - II)",
+   "rwy": "34R",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "SA CAT",
+   "amdt": "3",
+   "amdt_date": "02/28/2019",
+   "src": "FAA d-TPP 2611 00582I34RSAC1_2.PDF"
+  },
+  {
+   "name": "ILS RWY 16C (CAT II - III)",
+   "rwy": "16C",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "CAT II-III",
+   "amdt": "17",
+   "amdt_date": "02/28/2019",
+   "src": "FAA d-TPP 2611 00582I16CC2_3.PDF"
+  },
+  {
+   "name": "ILS RWY 16L (CAT II - III)",
+   "rwy": "16L",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "CAT II-III",
+   "amdt": "8A",
+   "amdt_date": "06/17/2021",
+   "src": "FAA d-TPP 2611 00582I16LC2_3.PDF"
+  },
+  {
+   "name": "ILS RWY 16R (CAT II - III)",
+   "rwy": "16R",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "CAT II-III",
+   "amdt": "5",
+   "amdt_date": "02/28/2019",
+   "src": "FAA d-TPP 2611 00582I16RC2_3.PDF"
+  },
+  {
+   "name": "RNAV (RNP) Z RWY 16C",
+   "rwy": "16C",
+   "type": "RNP",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "amdt": "1A",
+   "amdt_date": "10/12/2017",
+   "src": "FAA d-TPP 2611 00582RRZ16C.PDF"
+  },
+  {
+   "name": "RNAV (RNP) Z RWY 16L",
+   "rwy": "16L",
+   "type": "RNP",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "amdt": "2A",
+   "amdt_date": "10/12/2017",
+   "src": "FAA d-TPP 2611 00582RRZ16L.PDF"
+  },
+  {
+   "name": "RNAV (RNP) Z RWY 16R",
+   "rwy": "16R",
+   "type": "RNP",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "amdt": "1A",
+   "amdt_date": "10/12/2017",
+   "src": "FAA d-TPP 2611 00582RRZ16R.PDF"
+  },
+  {
+   "name": "RNAV (RNP) Z RWY 34C",
+   "rwy": "34C",
+   "type": "RNP",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "amdt": "2B",
+   "amdt_date": "06/20/2019",
+   "src": "FAA d-TPP 2611 00582RRZ34C.PDF"
+  },
+  {
+   "name": "RNAV (RNP) Z RWY 34L",
+   "rwy": "34L",
+   "type": "RNP",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "amdt": "2A",
+   "amdt_date": "10/12/2017",
+   "src": "FAA d-TPP 2611 00582RRZ34L.PDF"
+  },
+  {
+   "name": "RNAV (RNP) Z RWY 34R",
+   "rwy": "34R",
+   "type": "RNP",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "amdt": "1B",
+   "amdt_date": "06/20/2019",
+   "src": "FAA d-TPP 2611 00582RRZ34R.PDF"
+  },
+  {
+   "name": "RNAV (GPS) Y RWY 16C",
+   "rwy": "16C",
+   "type": "RNAV(GPS)",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "amdt": "3A",
+   "amdt_date": "10/12/2017",
+   "src": "FAA d-TPP 2611 00582RY16C.PDF"
+  },
+  {
+   "name": "RNAV (GPS) Y RWY 16L",
+   "rwy": "16L",
+   "type": "RNAV(GPS)",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "amdt": "5B",
+   "amdt_date": "06/21/2018",
+   "src": "FAA d-TPP 2611 00582RY16L.PDF"
+  },
+  {
+   "name": "RNAV (GPS) Y RWY 16R",
+   "rwy": "16R",
+   "type": "RNAV(GPS)",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "amdt": "2A",
+   "amdt_date": "10/12/2017",
+   "src": "FAA d-TPP 2611 00582RY16R.PDF"
+  },
+  {
+   "name": "RNAV (GPS) Y RWY 34C",
+   "rwy": "34C",
+   "type": "RNAV(GPS)",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "amdt": "2D",
+   "amdt_date": "06/21/2018",
+   "src": "FAA d-TPP 2611 00582RY34C.PDF"
+  },
+  {
+   "name": "RNAV (GPS) Y RWY 34L",
+   "rwy": "34L",
+   "type": "RNAV(GPS)",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "amdt": "1C",
+   "amdt_date": "10/12/2017",
+   "src": "FAA d-TPP 2611 00582RY34L.PDF"
+  },
+  {
+   "name": "RNAV (GPS) Y RWY 34R",
+   "rwy": "34R",
+   "type": "RNAV(GPS)",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "amdt": "2D",
+   "amdt_date": "10/12/2017",
+   "src": "FAA d-TPP 2611 00582RY34R.PDF"
+  }
+ ],
+ "alternate_minimums": {
+  "listed": false,
+  "text": null,
+  "meaning": "교체 최저치 목록(ALTERNATE MINIMUMS)에 없음 → 모든 접근이 표준 교체 최저치"
+ },
+ "restrictions": [],
+ "by_runway_end": {
+  "16C": {
+   "ground": [
+    "ILS OR LOC RWY 16C",
+    "ILS RWY 16C (SA CAT I)",
+    "ILS RWY 16C (CAT II - III)"
+   ],
+   "gps": [
+    "RNAV (RNP) Z RWY 16C",
+    "RNAV (GPS) Y RWY 16C"
+   ]
+  },
+  "16L": {
+   "ground": [
+    "ILS OR LOC RWY 16L",
+    "ILS RWY 16L (SA CAT I)",
+    "ILS RWY 16L (CAT II - III)"
+   ],
+   "gps": [
+    "RNAV (RNP) Z RWY 16L",
+    "RNAV (GPS) Y RWY 16L"
+   ]
+  },
+  "16R": {
+   "ground": [
+    "ILS OR LOC RWY 16R",
+    "ILS RWY 16R (SA CAT I)",
+    "ILS RWY 16R (CAT II - III)"
+   ],
+   "gps": [
+    "RNAV (RNP) Z RWY 16R",
+    "RNAV (GPS) Y RWY 16R"
+   ]
+  },
+  "34C": {
+   "ground": [
+    "ILS OR LOC RWY 34C",
+    "ILS RWY 34C (SA CAT I - II)"
+   ],
+   "gps": [
+    "RNAV (RNP) Z RWY 34C",
+    "RNAV (GPS) Y RWY 34C"
+   ]
+  },
+  "34L": {
+   "ground": [
+    "ILS OR LOC RWY 34L",
+    "ILS RWY 34L (SA CAT I - II)"
+   ],
+   "gps": [
+    "RNAV (RNP) Z RWY 34L",
+    "RNAV (GPS) Y RWY 34L"
+   ]
+  },
+  "34R": {
+   "ground": [
+    "ILS OR LOC RWY 34R",
+    "ILS RWY 34R (SA CAT I - II)"
+   ],
+   "gps": [
+    "RNAV (RNP) Z RWY 34R",
+    "RNAV (GPS) Y RWY 34R"
+   ]
+  }
+ }
+}

@@ -248,3 +248,52 @@ def set_toc(doc, extra=()):
         lv = min(lv, last + 1); fixed.append([lv, title, p]); last = lv
     doc.set_toc(fixed)
     return len(fixed)
+
+# ───────────────────────────── [Rev2] OFP navlog: Shear Rate · MSA 하이라이트 (기장님 2026-12-02)
+SR_YEL, SR_RED, MSA_FT = (5, 6), 7, 10000
+
+def mark_navlog(doc, first_notam_page):
+    """navlog 줄의 SR 5~6 노랑 / 7 이상 빨강, MSA 10,000ft 이상 노랑. 교체 줄 MSA, 'SR 07' 같은 문구도. 반환 (SR 노랑, SR 빨강, MSA)"""
+    import pymupdf
+    YEL, REDH = (1, 0.93, 0.3), (1, 0.45, 0.45)
+    cnt = [0, 0, 0]
+    def hl(pg, r, col, title):
+        a = pg.add_highlight_annot(r); a.set_colors(stroke=col); a.set_info(title=title); a.update()
+    for pno in range(0, first_notam_page or 0):
+        pg = doc[pno]
+        rows = {}
+        for w in pg.get_text('words'):
+            rows.setdefault((round(w[1] / 2), w[5]), []).append(w)
+        lines = {}
+        for (yk, _b), ws in rows.items():
+            lines.setdefault(yk, []).extend(ws)
+        for yk, ws in lines.items():
+            ws.sort(key=lambda w: w[0])
+            toks = [w[4] for w in ws]
+            txt = ' '.join(toks)
+            if re.match(r'^\d{4} [NS]\d{2} ', txt):                      # navlog 첫 줄
+                for i, t in enumerate(toks):
+                    m = re.match(r'^(?:-{3}|\d{4})/(\d{3})$', t)
+                    if m and int(m.group(1)) * 100 >= MSA_FT:
+                        r = pymupdf.Rect(ws[i][:4])            # 'ETO/MSA' 중 '/' 뒤 숫자만 (고정폭 글꼴)
+                        cw = r.width / len(t)
+                        r.x0 = r.x0 + cw * (t.index('/') + 1)
+                        hl(pg, r, YEL, f'MSA {int(m.group(1)) * 100:,}ft'); cnt[2] += 1
+                    if re.match(r'^\d{5}[PM]\d{3}$', t) and i + 1 < len(toks) and re.match(r'^\d{2}$', toks[i + 1]):
+                        sr = int(toks[i + 1])
+                        if sr >= SR_RED:
+                            hl(pg, pymupdf.Rect(ws[i + 1][:4]), REDH, f'Shear Rate {sr}'); cnt[1] += 1
+                        elif sr in SR_YEL:
+                            hl(pg, pymupdf.Rect(ws[i + 1][:4]), YEL, f'Shear Rate {sr}'); cnt[0] += 1
+            m = re.match(r'^ALTERNATE - ?\d+ [A-Z]{4} (\d{3}) ', txt.replace(' - ', ' - '))
+            if m and int(m.group(1)) * 100 >= MSA_FT:
+                i = toks.index(m.group(1), 3)
+                hl(pg, pymupdf.Rect(ws[i][:4]), YEL, f'교체 MSA {int(m.group(1)) * 100:,}ft'); cnt[2] += 1
+            for k, t in enumerate(toks[:-1]):                         # 'SR 07' 문구
+                if t == 'SR' and re.match(r'^\(?\d{2}\)?$', toks[k + 1].strip(')')) and not re.match(r'^\d{4} [NS]\d{2} ', txt):
+                    sr = int(toks[k + 1].strip('()'))
+                    if sr >= SR_YEL[0]:
+                        r = pymupdf.Rect(ws[k][:4]) | pymupdf.Rect(ws[k + 1][:4])
+                        hl(pg, r, REDH if sr >= SR_RED else YEL, f'Shear Rate {sr}')
+                        cnt[1 if sr >= SR_RED else 0] += 1
+    return tuple(cnt)

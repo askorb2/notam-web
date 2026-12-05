@@ -1,0 +1,110 @@
+{
+ "icao": "PACD",
+ "source": {
+  "기관": "FAA (미국 연방항공청) Aeronautical Information Services",
+  "문서": "d-TPP (Terminal Procedures Publication) Metafile + Alternate Minimums",
+  "AIRAC": "2611",
+  "유효": "0901Z  10/29/26 ~ 0901Z  11/26/26",
+  "URL": "https://aeronav.faa.gov/d-tpp/2611/"
+ },
+ "approaches": [
+  {
+   "name": "ILS OR LOC RWY 15",
+   "rwy": "15",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "amdt": "19",
+   "amdt_date": "09/10/2020",
+   "src": "FAA d-TPP 2611 01241IL15.PDF"
+  },
+  {
+   "name": "RNAV (GPS) RWY 15",
+   "rwy": "15",
+   "type": "RNAV(GPS)",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "amdt": "3",
+   "amdt_date": "09/10/2020",
+   "src": "FAA d-TPP 2611 01241R15.PDF"
+  },
+  {
+   "name": "RNAV (GPS) RWY 26",
+   "rwy": "26",
+   "type": "RNAV(GPS)",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "amdt": "4",
+   "amdt_date": "06/20/2019",
+   "src": "FAA d-TPP 2611 01241R26.PDF"
+  },
+  {
+   "name": "RNAV (GPS) RWY 33",
+   "rwy": "33",
+   "type": "RNAV(GPS)",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "amdt": "3",
+   "amdt_date": "09/10/2020",
+   "src": "FAA d-TPP 2611 01241R33.PDF"
+  },
+  {
+   "name": "LOC BC RWY 33",
+   "rwy": "33",
+   "type": "LOC",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "amdt": "11",
+   "amdt_date": "09/10/2020",
+   "src": "FAA d-TPP 2611 01241LBC33.PDF"
+  },
+  {
+   "name": "VOR RWY 15",
+   "rwy": "15",
+   "type": "VOR",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "amdt": "16",
+   "amdt_date": "11/05/2020",
+   "src": "FAA d-TPP 2611 01241V15.PDF"
+  }
+ ],
+ "alternate_minimums": {
+  "listed": true,
+  "text": "COLD BAY (CDB) (PACD)…... ..ILS or LOC Rwy 151\nLOC BC Rwy 332\nRNAV (GPS) Rwy 152\nRNAV (GPS) Rwy 262\nRNAV (GPS) Rwy 332\nVOR Rwy 152\n1LOC Cat D 800-2½.\n2Cat D 800-2½.",
+  "pdf": "AKALT.PDF",
+  "meaning": "목록에 나온 접근은 비표준 교체 최저치 또는 NA 조건이 있음 (원문 그대로 확인). 목록에 없는 접근은 표준"
+ },
+ "restrictions": [],
+ "by_runway_end": {
+  "15": {
+   "ground": [
+    "ILS OR LOC RWY 15",
+    "VOR RWY 15"
+   ],
+   "gps": [
+    "RNAV (GPS) RWY 15"
+   ]
+  },
+  "26": {
+   "ground": [],
+   "gps": [
+    "RNAV (GPS) RWY 26"
+   ]
+  },
+  "33": {
+   "ground": [
+    "LOC BC RWY 33"
+   ],
+   "gps": [
+    "RNAV (GPS) RWY 33"
+   ]
+  }
+ }
+}

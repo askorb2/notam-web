@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""REA 폴더(분석 로직 원본)의 파이썬 파일과 변경 이력을 웹앱으로 복사하고 버전을 갱신.
+"""NOTAM 폴더(Rev1 분석 로직 원본, 옛 이름 REA)의 파이썬 파일과 변경 이력을 웹앱으로 복사하고 버전을 갱신.
 규칙을 바꾼 뒤 웹에도 반영하려면:
-  1) REA/변경이력.md 맨 위에 새 버전 항목 추가  (## vX.Y — YYYY-MM-DD · 제목)
+  1) NOTAM/변경이력.md 맨 위에 새 버전 항목 추가  (## vX.Y — YYYY-MM-DD · 제목)
   2) python scripts/sync_from_rea.py  →  git commit/push"""
 import os, shutil, re, json, time
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REA = os.path.join(os.path.dirname(HERE), 'REA')
+REA = os.path.join(os.path.dirname(HERE), 'NOTAM')   # 2026-11-30 REA → NOTAM 폴더 이름 변경 (Rev1 원본)
 FILES = ['notam_annotate.py', 'era_analysis.py', 'notam_eval.py', 'notam_summary.py', 'notam_briefs.json', 'pkg_mark.py']
 
 for f in FILES:

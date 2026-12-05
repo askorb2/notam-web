@@ -1,6 +1,6 @@
 // 오프라인 캐시: 한 번 받은 프로그램 파일(Pyodide·라이브러리·폰트·규칙)은 다시 받지 않는다.
 // 사용자 PDF는 캐시하지 않는다(브라우저 메모리 안에서만 처리).
-const APP_VERSION = '202611300019';
+const APP_VERSION = '202612060045';
 const CACHE = 'notam-web-' + APP_VERSION;
 const CDN = ['cdn.jsdelivr.net', 'files.pythonhosted.org', 'pypi.org'];
 

@@ -1,0 +1,193 @@
+{
+ "icao": "VTBD",
+ "source": {
+  "기관": "CAAT (태국 민간항공청) AIS",
+  "문서": "eAIP VTBD AD 2 (AD 2.19 항행시설, AD 2.20, AD 2.24 차트 목록)",
+  "AIRAC": "2026-10-29",
+  "유효": "2026-10-29 AIRAC",
+  "URL": "https://aip.caat.or.th/2026-10-29-AIRAC/html/eAIP/VT-AD-2.VTBD-en-GB.html"
+ },
+ "ils_facilities": [
+  {
+   "cat": "CAT II",
+   "loc_rwy": "21R"
+  },
+  {
+   "cat": "CAT I",
+   "loc_rwy": "21L"
+  },
+  {
+   "cat": "CAT I",
+   "loc_rwy": "03L"
+  }
+ ],
+ "approaches": [
+  {
+   "name": "VOR RWY 21L",
+   "rwy": "21L",
+   "type": "VOR",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "src": "VTBD AD 2.24 차트 목록"
+  },
+  {
+   "name": "VOR RWY 21R",
+   "rwy": "21R",
+   "type": "VOR",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "src": "VTBD AD 2.24 차트 목록"
+  },
+  {
+   "name": "VOR RWY 03R",
+   "rwy": "03R",
+   "type": "VOR",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "src": "VTBD AD 2.24 차트 목록"
+  },
+  {
+   "name": "ILS or LOC y RWY 03L",
+   "rwy": "03L",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "src": "VTBD AD 2.24 차트 목록"
+  },
+  {
+   "name": "ILS or LOC y RWY 21L",
+   "rwy": "21L",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "src": "VTBD AD 2.24 차트 목록"
+  },
+  {
+   "name": "ILS or LOC y RWY 21R CAT II",
+   "rwy": "21R",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "CAT II",
+   "src": "VTBD AD 2.24 차트 목록"
+  },
+  {
+   "name": "ILS or LOC z RWY 21L",
+   "rwy": "21L",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "src": "VTBD AD 2.24 차트 목록"
+  },
+  {
+   "name": "ILS or LOC z RWY 21R CAT II",
+   "rwy": "21R",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "CAT II",
+   "src": "VTBD AD 2.24 차트 목록"
+  },
+  {
+   "name": "ILS or LOC z RWY 03L",
+   "rwy": "03L",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "src": "VTBD AD 2.24 차트 목록"
+  },
+  {
+   "name": "RNP RWY 21L",
+   "rwy": "21L",
+   "type": "RNP",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "src": "VTBD AD 2.24 차트 목록"
+  },
+  {
+   "name": "RNP RWY 21R",
+   "rwy": "21R",
+   "type": "RNP",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "src": "VTBD AD 2.24 차트 목록"
+  },
+  {
+   "name": "RNP RWY 03L",
+   "rwy": "03L",
+   "type": "RNP",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "src": "VTBD AD 2.24 차트 목록"
+  },
+  {
+   "name": "RNP RWY 03R",
+   "rwy": "03R",
+   "type": "RNP",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "src": "VTBD AD 2.24 차트 목록"
+  }
+ ],
+ "alternate_minimums": {
+  "listed": false,
+  "text": null,
+  "meaning": "eAIP에는 교체공항 최저치 표가 없음 → 회사 기준(FOM 4.1.3.9)으로 계산. Jeppesen \"FOR FILING AS ALTERNATE\" NA 여부는 FD Pro로 확인 필요"
+ },
+ "restrictions": [
+  {
+   "text": "4. Use of Runways 03R/21L – Don Mueang International Airport 4.1 The use of Runway 03R/21L at Don Mueang International Airport is normally restricted to military traffic. But they may be made available to civil traffic. The hours of operation is 24 hours daily, all traffic is controlled by Don Mueang Tower . 4.2 The traffic circuit pattern for these runways is as follows: 4.2.1 Outbound - after take-off, turn to east and leave circuit pattern at an angle of 45 º to the cross-wind leg. 4.2.2 Inbound - join circuit pattern at 45 º in the middle of the down - wind leg east of the runway, at the following heights: 1 500 ft for jet aircraft, 1 000 ft for conventional aircraft, 800 ft for light aircraft, 500 ft for helicopter. 4.2.3 No straight in approaches are permitted without prior approval from Don Mueang Tower . 5. Starting up Procedures 5.1 When Flight Formalities have been completed and aircraft is ready to start-up, all IFR aircraft are to call Don Mueang Delivery for ATC clearance on the frequency 127.7 MHz , giving parking stand number or location TSAT and proposed flight level. 5.2 Pilots are to call Don Mueang Ground on 121.9 MHz or 122.5 MHz for push back and start up",
+   "src": "VTBD AD 2.20 (eAIP)"
+  }
+ ],
+ "by_runway_end": {
+  "03L": {
+   "ground": [
+    "ILS or LOC y RWY 03L",
+    "ILS or LOC z RWY 03L"
+   ],
+   "gps": [
+    "RNP RWY 03L"
+   ]
+  },
+  "03R": {
+   "ground": [
+    "VOR RWY 03R"
+   ],
+   "gps": [
+    "RNP RWY 03R"
+   ]
+  },
+  "21L": {
+   "ground": [
+    "VOR RWY 21L",
+    "ILS or LOC y RWY 21L",
+    "ILS or LOC z RWY 21L"
+   ],
+   "gps": [
+    "RNP RWY 21L"
+   ]
+  },
+  "21R": {
+   "ground": [
+    "VOR RWY 21R",
+    "ILS or LOC y RWY 21R CAT II",
+    "ILS or LOC z RWY 21R CAT II"
+   ],
+   "gps": [
+    "RNP RWY 21R"
+   ]
+  }
+ }
+}

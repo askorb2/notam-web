@@ -1,0 +1,268 @@
+{
+ "icao": "RKSI",
+ "source": {
+  "기관": "국토교통부 항공정보관리 (한국 eAIP)",
+  "문서": "RKSI AD 2.24 (2-51) INSTR APCH CHART (AIRAC AIP AMDT 13/25, 1600UTC 21 JAN 2026 발효)",
+  "AIRAC": "2026-11-12 패키지",
+  "유효": "2026-11-12 ~",
+  "URL": "https://aim.koca.go.kr/eaipPub/Package/2026-11-12/html/eAIP/KR-AD-2.RKSI-en-GB.html"
+ },
+ "approaches": [
+  {
+   "name": "ILS Z or LOC Z RWY 15L",
+   "rwy": "15L",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "src": "한국 eAIP RKSI IAC p.1"
+  },
+  {
+   "name": "ILS Y or LOC Y RWY 15L",
+   "rwy": "15L",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "src": "한국 eAIP RKSI IAC p.3"
+  },
+  {
+   "name": "RNP RWY 15L",
+   "rwy": "15L",
+   "type": "RNP",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "src": "한국 eAIP RKSI IAC p.5"
+  },
+  {
+   "name": "VOR RWY 15L",
+   "rwy": "15L",
+   "type": "VOR",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "src": "한국 eAIP RKSI IAC p.7"
+  },
+  {
+   "name": "ILS Z or LOC Z RWY 15R",
+   "rwy": "15R",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "src": "한국 eAIP RKSI IAC p.9"
+  },
+  {
+   "name": "ILS Y or LOC Y RWY 15R",
+   "rwy": "15R",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "src": "한국 eAIP RKSI IAC p.11"
+  },
+  {
+   "name": "RNP RWY 15R",
+   "rwy": "15R",
+   "type": "RNP",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "src": "한국 eAIP RKSI IAC p.13"
+  },
+  {
+   "name": "ILS or LOC RWY 16L",
+   "rwy": "16L",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "src": "한국 eAIP RKSI IAC p.15"
+  },
+  {
+   "name": "RNP RWY 16L",
+   "rwy": "16L",
+   "type": "RNP",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "src": "한국 eAIP RKSI IAC p.17"
+  },
+  {
+   "name": "ILS or LOC RWY 16R",
+   "rwy": "16R",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "src": "한국 eAIP RKSI IAC p.19"
+  },
+  {
+   "name": "RNP RWY 16R",
+   "rwy": "16R",
+   "type": "RNP",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "src": "한국 eAIP RKSI IAC p.21"
+  },
+  {
+   "name": "ILS or LOC RWY 33L",
+   "rwy": "33L",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "src": "한국 eAIP RKSI IAC p.23"
+  },
+  {
+   "name": "RNP RWY 33L",
+   "rwy": "33L",
+   "type": "RNP",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "src": "한국 eAIP RKSI IAC p.25"
+  },
+  {
+   "name": "ILS or LOC RWY 33R",
+   "rwy": "33R",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "src": "한국 eAIP RKSI IAC p.27"
+  },
+  {
+   "name": "RNP RWY 33R",
+   "rwy": "33R",
+   "type": "RNP",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "src": "한국 eAIP RKSI IAC p.29"
+  },
+  {
+   "name": "VOR RWY 33R",
+   "rwy": "33R",
+   "type": "VOR",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "src": "한국 eAIP RKSI IAC p.31"
+  },
+  {
+   "name": "ILS or LOC RWY 34L",
+   "rwy": "34L",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "src": "한국 eAIP RKSI IAC p.33"
+  },
+  {
+   "name": "RNP RWY 34L",
+   "rwy": "34L",
+   "type": "RNP",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "src": "한국 eAIP RKSI IAC p.35"
+  },
+  {
+   "name": "ILS or LOC RWY 34R",
+   "rwy": "34R",
+   "type": "ILS",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "src": "한국 eAIP RKSI IAC p.37"
+  },
+  {
+   "name": "RNP RWY 34R",
+   "rwy": "34R",
+   "type": "RNP",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "src": "한국 eAIP RKSI IAC p.39"
+  }
+ ],
+ "alternate_minimums": {
+  "listed": false,
+  "text": null,
+  "meaning": "회사 기준(FOM 4.1.3.9)"
+ },
+ "restrictions": [],
+ "by_runway_end": {
+  "15L": {
+   "ground": [
+    "ILS Z or LOC Z RWY 15L",
+    "ILS Y or LOC Y RWY 15L",
+    "VOR RWY 15L"
+   ],
+   "gps": [
+    "RNP RWY 15L"
+   ]
+  },
+  "15R": {
+   "ground": [
+    "ILS Z or LOC Z RWY 15R",
+    "ILS Y or LOC Y RWY 15R"
+   ],
+   "gps": [
+    "RNP RWY 15R"
+   ]
+  },
+  "16L": {
+   "ground": [
+    "ILS or LOC RWY 16L"
+   ],
+   "gps": [
+    "RNP RWY 16L"
+   ]
+  },
+  "16R": {
+   "ground": [
+    "ILS or LOC RWY 16R"
+   ],
+   "gps": [
+    "RNP RWY 16R"
+   ]
+  },
+  "33L": {
+   "ground": [
+    "ILS or LOC RWY 33L"
+   ],
+   "gps": [
+    "RNP RWY 33L"
+   ]
+  },
+  "33R": {
+   "ground": [
+    "ILS or LOC RWY 33R",
+    "VOR RWY 33R"
+   ],
+   "gps": [
+    "RNP RWY 33R"
+   ]
+  },
+  "34L": {
+   "ground": [
+    "ILS or LOC RWY 34L"
+   ],
+   "gps": [
+    "RNP RWY 34L"
+   ]
+  },
+  "34R": {
+   "ground": [
+    "ILS or LOC RWY 34R"
+   ],
+   "gps": [
+    "RNP RWY 34R"
+   ]
+  }
+ }
+}

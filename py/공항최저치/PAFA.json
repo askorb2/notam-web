@@ -1,0 +1,121 @@
+{
+ "icao": "PAFA",
+ "source": {
+  "기관": "FAA (미국 연방항공청) Aeronautical Information Services",
+  "문서": "d-TPP (Terminal Procedures Publication) Metafile + Alternate Minimums",
+  "AIRAC": "2611",
+  "유효": "0901Z  10/29/26 ~ 0901Z  11/26/26",
+  "URL": "https://aeronav.faa.gov/d-tpp/2611/"
+ },
+ "method": "자동(FAA 차트 PDF 글자)",
+ "approaches": [
+  {
+   "name": "ILS OR LOC RWY 02L",
+   "rwy": "02L",
+   "ground": true,
+   "gps": false,
+   "h_ft": 200,
+   "vis_m": 549,
+   "h_high": 800,
+   "vis_high": 732,
+   "exact": false,
+   "src": "FAA d-TPP 2611 01234IL2L.PDF — 차트 최저치 줄 639/18 200, 800/24 800 (낮은 값 HAT 200·RVR 1800ft, 높은 값 HAT 800; LPV·선회 섞일 수 있음)"
+  },
+  {
+   "name": "ILS Z OR LOC Z RWY 20R",
+   "rwy": "20R",
+   "ground": true,
+   "gps": false,
+   "h_ft": 441,
+   "vis_m": 732,
+   "h_high": 880,
+   "vis_high": 3218,
+   "exact": false,
+   "src": "FAA d-TPP 2611 01234IZLZ20R.PDF — 차트 최저치 줄 1060-2 621, 880/24 441, 880/45 880, 900-1 461 (낮은 값 HAT 441·RVR 2400ft, 높은 값 HAT 880; LPV·선회 섞일 수 있음)"
+  },
+  {
+   "name": "RNAV (RNP) Z RWY 02L",
+   "rwy": "02L",
+   "ground": false,
+   "gps": true,
+   "h_ft": 316,
+   "vis_m": 732,
+   "h_high": 366,
+   "vis_high": 1067,
+   "exact": false,
+   "src": "FAA d-TPP 2611 01234RRZ2L.PDF — 차트 최저치 줄 755/24 316, 805/35 366 (낮은 값 HAT 316·RVR 2400ft, 높은 값 HAT 366; LPV·선회 섞일 수 있음)"
+  },
+  {
+   "name": "RNAV (RNP) Z RWY 20R",
+   "rwy": "20R",
+   "ground": false,
+   "gps": true,
+   "h_ft": 484,
+   "vis_m": 1524,
+   "h_high": 484,
+   "vis_high": 1524,
+   "exact": false,
+   "src": "FAA d-TPP 2611 01234RRZ20R.PDF — 차트 최저치 줄 923/50 484 (낮은 값 HAT 484·RVR 5000ft, 높은 값 HAT 484; LPV·선회 섞일 수 있음)"
+  },
+  {
+   "name": "RNAV (GPS) RWY 02R",
+   "rwy": "02R",
+   "ground": false,
+   "gps": true,
+   "h_ft": 298,
+   "vis_m": 1609,
+   "h_high": 581,
+   "vis_high": 3218,
+   "exact": false,
+   "src": "FAA d-TPP 2611 01234R2R.PDF — 차트 최저치 줄 1020-2 581, 731-1 298, 800-1 367, 880-1 441, 900-1 461 (낮은 값 HAT 298·1SM, 높은 값 HAT 581; LPV·선회 섞일 수 있음)"
+  },
+  {
+   "name": "RNAV (GPS) RWY 20L",
+   "rwy": "20L",
+   "ground": false,
+   "gps": true,
+   "h_ft": 481,
+   "vis_m": 1609,
+   "h_high": 561,
+   "vis_high": 3218,
+   "exact": false,
+   "src": "FAA d-TPP 2611 01234R20L.PDF — 차트 최저치 줄 1000-2 561, 920-1 481, 920-1 486 (낮은 값 HAT 481·1SM, 높은 값 HAT 561; LPV·선회 섞일 수 있음)"
+  },
+  {
+   "name": "RNAV (GPS) Y RWY 02L",
+   "rwy": "02L",
+   "ground": false,
+   "gps": true,
+   "h_ft": 200,
+   "vis_m": 549,
+   "h_high": 581,
+   "vis_high": 3218,
+   "exact": false,
+   "src": "FAA d-TPP 2611 01234RY2L.PDF — 차트 최저치 줄 1020-2 581, 639/18 200, 720/24 281, 800/24 361, 800/40 361, 900-1 461 (낮은 값 HAT 200·RVR 1800ft, 높은 값 HAT 581; LPV·선회 섞일 수 있음)"
+  },
+  {
+   "name": "RNAV (GPS) Y RWY 20R",
+   "rwy": "20R",
+   "ground": false,
+   "gps": true,
+   "h_ft": 200,
+   "vis_m": 732,
+   "h_high": 709,
+   "vis_high": 3218,
+   "exact": false,
+   "src": "FAA d-TPP 2611 01234RY20R.PDF — 차트 최저치 줄 1020-1 581, 1020/24 581, 1148-2 709, 639/24 200 (낮은 값 HAT 200·RVR 2400ft, 높은 값 HAT 709; LPV·선회 섞일 수 있음)"
+  },
+  {
+   "name": "TACAN RWY 20R",
+   "rwy": "20R",
+   "ground": true,
+   "gps": false,
+   "h_ft": 441,
+   "vis_m": 1609,
+   "h_high": 681,
+   "vis_high": 3218,
+   "exact": false,
+   "src": "FAA d-TPP 2611 01234T20R.PDF — 차트 최저치 줄 1000-1 561, 1020-2 581, 1120-2 681, 880-1 441, 900-1 461, 900-1 630 (낮은 값 HAT 441·1SM, 높은 값 HAT 681; LPV·선회 섞일 수 있음)"
+  }
+ ]
+}

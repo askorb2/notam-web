@@ -149,7 +149,10 @@ def eval_route(nid, text, ctx):
     return 'hit', desc, wins, toks, ', '.join(where)
 
 # ───────────────────────────────── ① 시간
+LAST_AT_REF = []      # [Rev2] 마지막 eval_time의 '관련 시각과 겹친 활성 구간'
+
 def eval_time(text, valid, wins, ctx):
+    LAST_AT_REF.clear()
     vs, ve = parse_valid(valid)
     win = ctx['win']
     day0 = (win[0] - timedelta(days=1)).replace(hour=0, minute=0)
@@ -162,6 +165,7 @@ def eval_time(text, valid, wins, ctx):
     def fmt(iv):
         return ', '.join(f'{s:%d}일 {_hm(s)}–{e:%d}일 {_hm(e)}' if e.year < 2099 else f'{s:%d}일 {_hm(s)}–UFN' for s, e in iv[:3])
     sch = f'D) {dtxt}' if dtxt else f'유효 {valid}'
+    LAST_AT_REF[:] = [(max(s, min(a for a, _ in ref)), min(e, max(b for _, b in ref))) for s, e in at_ref]
     if at_ref:
         return 'hit', f'{sch} → 관련 시각에 활성 ({fmt(at_ref)})'
     if in_flight:
@@ -191,4 +195,6 @@ def evaluate(nid, text, valid, ctx):
              f'② 경로 {mark[r_st]} {r_desc}',
              f'③ 기종 {mark[a_st]} {a_desc}',
              f'▶ 평가: {concl}']
-    return dict(level=level, conclusion=concl, lines=lines, toks=toks)
+    return dict(level=level, conclusion=concl, lines=lines, toks=toks,
+                t_st=t_st, r_st=r_st, a_st=a_st, r_desc=r_desc, r_when=r_when, t_desc=t_desc,
+                at_ref=list(LAST_AT_REF), wins=wins)

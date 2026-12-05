@@ -1,0 +1,81 @@
+{
+ "icao": "PMDY",
+ "source": {
+  "기관": "FAA (미국 연방항공청) Aeronautical Information Services",
+  "문서": "d-TPP (Terminal Procedures Publication) Metafile + Alternate Minimums",
+  "AIRAC": "2611",
+  "유효": "0901Z  10/29/26 ~ 0901Z  11/26/26",
+  "URL": "https://aeronav.faa.gov/d-tpp/2611/"
+ },
+ "approaches": [
+  {
+   "name": "RNAV (GPS) RWY 06",
+   "rwy": "06",
+   "type": "RNAV(GPS)",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "amdt": "0E",
+   "amdt_date": "08/12/2021",
+   "src": "FAA d-TPP 2611 02154R6.PDF"
+  },
+  {
+   "name": "RNAV (GPS) RWY 24",
+   "rwy": "24",
+   "type": "RNAV(GPS)",
+   "ground": false,
+   "gps": true,
+   "cat": "",
+   "amdt": "0E",
+   "amdt_date": "08/12/2021",
+   "src": "FAA d-TPP 2611 02154R24.PDF"
+  },
+  {
+   "name": "NDB RWY 06",
+   "rwy": "06",
+   "type": "NDB",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "amdt": "0D",
+   "amdt_date": "08/12/2021",
+   "src": "FAA d-TPP 2611 02154N6.PDF"
+  },
+  {
+   "name": "NDB RWY 24",
+   "rwy": "24",
+   "type": "NDB",
+   "ground": true,
+   "gps": false,
+   "cat": "",
+   "amdt": "0D",
+   "amdt_date": "08/12/2021",
+   "src": "FAA d-TPP 2611 02154N24.PDF"
+  }
+ ],
+ "alternate_minimums": {
+  "listed": true,
+  "text": "FLD (MDY) (PMDY)...…….................… ...NDB Rwy 6\nNDB Rwy 24\nRNAV (GPS) Rwy 6\nRNAV (GPS) Rwy 24\nNA except standard for operators with approved \nweather reporting service.",
+  "pdf": "PACALT.PDF",
+  "meaning": "목록에 나온 접근은 비표준 교체 최저치 또는 NA 조건이 있음 (원문 그대로 확인). 목록에 없는 접근은 표준"
+ },
+ "restrictions": [],
+ "by_runway_end": {
+  "06": {
+   "ground": [
+    "NDB RWY 06"
+   ],
+   "gps": [
+    "RNAV (GPS) RWY 06"
+   ]
+  },
+  "24": {
+   "ground": [
+    "NDB RWY 24"
+   ],
+   "gps": [
+    "RNAV (GPS) RWY 24"
+   ]
+  }
+ }
+}

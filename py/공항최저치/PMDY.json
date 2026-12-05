@@ -1,0 +1,61 @@
+{
+ "icao": "PMDY",
+ "source": {
+  "기관": "FAA (미국 연방항공청) Aeronautical Information Services",
+  "문서": "d-TPP (Terminal Procedures Publication) Metafile + Alternate Minimums",
+  "AIRAC": "2611",
+  "유효": "0901Z  10/29/26 ~ 0901Z  11/26/26",
+  "URL": "https://aeronav.faa.gov/d-tpp/2611/"
+ },
+ "method": "자동(FAA 차트 PDF 글자)",
+ "approaches": [
+  {
+   "name": "RNAV (GPS) RWY 06",
+   "rwy": "06",
+   "ground": false,
+   "gps": true,
+   "h_ft": 460,
+   "vis_m": 1609,
+   "h_high": 460,
+   "vis_high": 1609,
+   "exact": false,
+   "src": "FAA d-TPP 2611 02154R6.PDF — 차트 최저치 줄 460-1 460 (낮은 값 HAT 460·1SM, 높은 값 HAT 460; LPV·선회 섞일 수 있음)"
+  },
+  {
+   "name": "RNAV (GPS) RWY 24",
+   "rwy": "24",
+   "ground": false,
+   "gps": true,
+   "h_ft": 460,
+   "vis_m": 1609,
+   "h_high": 460,
+   "vis_high": 1609,
+   "exact": false,
+   "src": "FAA d-TPP 2611 02154R24.PDF — 차트 최저치 줄 460-1 460 (낮은 값 HAT 460·1SM, 높은 값 HAT 460; LPV·선회 섞일 수 있음)"
+  },
+  {
+   "name": "NDB RWY 06",
+   "rwy": "06",
+   "ground": true,
+   "gps": false,
+   "h_ft": 560,
+   "vis_m": 1609,
+   "h_high": 560,
+   "vis_high": 1609,
+   "exact": false,
+   "src": "FAA d-TPP 2611 02154N6.PDF — 차트 최저치 줄 560-1 560 (낮은 값 HAT 560·1SM, 높은 값 HAT 560; LPV·선회 섞일 수 있음)"
+  },
+  {
+   "name": "NDB RWY 24",
+   "rwy": "24",
+   "ground": true,
+   "gps": false,
+   "h_ft": 560,
+   "vis_m": 1609,
+   "h_high": 560,
+   "vis_high": 1609,
+   "exact": false,
+   "src": "FAA d-TPP 2611 02154N24.PDF — 차트 최저치 줄 560-1 560 (낮은 값 HAT 560·1SM, 높은 값 HAT 560; LPV·선회 섞일 수 있음)"
+  }
+ ]
+}
