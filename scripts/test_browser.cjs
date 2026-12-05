@@ -14,6 +14,10 @@ const path = require('path'), fs = require('fs');
   await page.screenshot({ path: path.join(path.dirname(pdf), 'ui_0.png') });
   await page.waitForFunction(() => document.getElementById('stage').textContent.startsWith('준비 완료'), null, { timeout: 300000 });
   console.log('준비', (Date.now() - t0) / 1000, 's');
+  if (process.env.PACK) {                                   // v3.1: 자료팩 넣고 시험 (PACK=경로)
+    await page.setInputFiles('#packfile', process.env.PACK);
+    console.log('자료팩:', await page.textContent('#packstate'));
+  }
   await page.setInputFiles('#file', pdf);
   await page.waitForFunction(() => !document.getElementById('result').hidden ||
     document.getElementById('status').classList.contains('bad'), null, { timeout: 300000 });

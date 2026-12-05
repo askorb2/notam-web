@@ -56,6 +56,13 @@
     <p class="tip">노트(메모) 팝업과 빨간 박스는 PDF 앱(GoodNotes, Acrobat, Aviator 문서함 등)에서 잘 보입니다.</p>
   </section>
 
+  <section class="pack">
+    <p id="packstate" class="packstate">자료팩 확인 중…</p>
+    <input id="packfile" type="file" accept=".json,application/json" hidden>
+    <button id="packbtn" class="btn">자료팩 넣기</button>
+    <button id="packdel" class="btn" hidden>자료팩 빼기</button>
+  </section>
+
   <details class="log"><summary>처리 기록</summary><pre id="log"></pre></details>
 
   <section class="about">
@@ -67,7 +74,7 @@
       <li>판정 규칙: <a href="https://claude.ai/artifact/RW37ACsjYdtTAUcJUPNPbd" target="_blank" rel="noopener">NOTAM 패키지 분석 규칙</a></li>
     </ul>
     <p class="warn-note">규칙 기반 자동 판정입니다. 표시가 없는 노탐도 원문 확인이 필요합니다. 연료 판단 근거 장은 근거만 보여 주며 연료량은 기장이 판단합니다.<br>
-      웹 버전에는 공개 자료(FAA·각국 AIP)로 만든 공항 최저치만 들어 있습니다. Jeppesen 차트 값과 FCOM 홀딩표는 빠져 있어서, 해당 칸에는 '자료 없음'이 나오고 연료는 여유 연료만 표시됩니다.</p>
+      사이트에는 공개 자료(FAA·각국 AIP)로 만든 공항 최저치만 있습니다. Jeppesen 최저치·FCOM 홀딩표는 <b>자료팩</b>(NOTAM_자료팩.json)을 넣으면 이 기기 브라우저에만 저장되어 쓰이며, 서버로 나가지 않습니다.</p>
   </section>
 </main>
 <dialog id="history" class="history" aria-labelledby="histtitle">

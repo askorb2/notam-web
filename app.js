@@ -1,6 +1,6 @@
 // 화면 쪽: 파일 받기 → 작업자(worker.js)에 넘기기 → 결과 PDF 내려주기
-const APP_VERSION = '202612060045';      // 빌드 번호 (scripts/sync_from_rea.py가 갱신)
-const APP_SEMVER = '3.0';       // 표시 버전 (변경이력.md 맨 위 항목)
+const APP_VERSION = '202612060055';      // 빌드 번호 (scripts/sync_from_rea.py가 갱신)
+const APP_SEMVER = '3.1';       // 표시 버전 (변경이력.md 맨 위 항목)
 const $ = (id) => document.getElementById(id);
 const worker = new Worker('worker.js');
 let readyFlag = false, busy = false, pending = null, lastUrl = null, mapUrl = null, logLines = [];
@@ -39,7 +39,7 @@ async function start(file) {
   logLines = []; log(`입력: ${file.name} (${(file.size / 1e6).toFixed(1)} MB)`);
   stage('분석 중…');
   const bytes = await file.arrayBuffer();
-  worker.postMessage({ type: 'run', name: file.name, bytes }, [bytes]);
+  worker.postMessage({ type: 'run', name: file.name, bytes, pack: localStorage.getItem(PACK_KEY) || '' }, [bytes]);
 }
 
 function showResult(m) {
@@ -85,6 +85,34 @@ const drop = $('drop');
 ['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
 drop.addEventListener('drop', (e) => { const f = e.dataTransfer.files[0]; if (f) start(f); });
 drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); } });
+
+// ───────────── 자료팩 (R2-20): FCOM 홀딩표·Jeppesen 최저치 등 공개하면 안 되는 자료를 이 기기 브라우저에만 저장
+const PACK_KEY = 'notam-pack-v1';
+function showPack() {
+  const s = localStorage.getItem(PACK_KEY);
+  let info = null;
+  try { info = s && JSON.parse(s); } catch { info = null; }
+  $('packstate').textContent = info
+    ? `자료팩 있음 (${info.made}) — 최저치 ${Object.keys(info['공항최저치'] || {}).join('·') || '-'}, 접근 ${Object.keys(info['공항접근'] || {}).join('·') || '-'}, 홀딩·복행 환산`
+    : '자료팩 없음 — 공개 자료만으로 분석 (Jeppesen 최저치 공항은 「자료 없음」, 연료는 여유 연료만)';
+  $('packstate').classList.toggle('on', !!info);
+  $('packdel').hidden = !info;
+}
+$('packbtn').addEventListener('click', () => $('packfile').click());
+$('packfile').addEventListener('change', async (e) => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  try {
+    const text = await f.text();
+    const d = JSON.parse(text);
+    if (d.kind !== 'notam-pack' || !d.f5) throw new Error('자료팩 파일이 아닙니다');
+    localStorage.setItem(PACK_KEY, text);
+    showPack();
+    stage('자료팩을 넣었습니다 — 다음 분석부터 적용', false);
+  } catch (err) { stage('자료팩 넣기 실패: ' + err.message, false); }
+});
+$('packdel').addEventListener('click', () => { localStorage.removeItem(PACK_KEY); showPack(); stage('자료팩을 뺐습니다', false); });
+showPack();
 
 // ───────────── 버전 표시 · 변경 이력 · 업데이트 알림
 $('ver').textContent = 'v' + APP_SEMVER;

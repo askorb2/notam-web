@@ -85,3 +85,8 @@ button, .btn {
 .histbody hr { border: 0; border-top: 1px solid var(--line); margin: 14px 0; }
 .tag { font-size: .72rem; font-weight: 700; color: #fff; background: var(--blue); border-radius: 999px;
        padding: 1px 8px; vertical-align: 2px; }
+
+/* 자료팩 */
+.pack { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+.packstate { flex: 1 1 100%; margin: 0; font-size: 0.85rem; color: #8a5a00; }
+.packstate.on { color: #1d6b2f; }

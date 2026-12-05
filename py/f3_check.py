@@ -150,8 +150,9 @@ def run(pdf):
     W = {(w['role'], w['airport']): w for w in f1}
     res = []
     for R in f2:
-        p = os.path.join(HERE, '공항최저치', R['airport'] + '.json')
-        M = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else None
+        from datapath import data_file
+        p = data_file('공항최저치', R['airport'])
+        M = json.load(open(p, encoding='utf-8')) if p else None
         res.append(check(R, W.get((R['role'], R['airport']), {}), M))
     return F0, res
 

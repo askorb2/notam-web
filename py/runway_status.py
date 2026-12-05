@@ -278,8 +278,9 @@ def read_f2(pdf):
         a, b = datetime.fromisoformat(w['from']), datetime.fromisoformat(w['to'])
         if a == b:
             a, b = a - timedelta(hours=1), b + timedelta(hours=1)
-        p = os.path.join(HERE, '공항접근', w['airport'] + '.json')
-        db = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else None
+        from datapath import data_file
+        p = data_file('공항접근', w['airport'])
+        db = json.load(open(p, encoding='utf-8')) if p else None
         R = evaluate(w['airport'], w['role'], a, b, notams, db)
         R['window_where'] = w['where']
         out.append(R)

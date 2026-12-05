@@ -3,7 +3,7 @@
 
 분석 로직 원본 = NOTAM_Rev2 (Rev1 주석기 + Rev2 연료 판단). 요약 라이브러리·변경 이력은 NOTAM(Rev1) 폴더 것을 씀.
 공개 저장소이므로 아래 자료는 절대 복사하지 않는다:
-  - NOTAM_Rev2/비공개/ (FCOM 홀딩표·회사 GA 연료)
+  - NOTAM_Rev2/비공개/ (FCOM 홀딩표·회사 GA 연료, 자료팩) — 기장님 기기에 '자료팩 넣기'로만 들어감 (R2-20)
   - Jeppesen(FD Pro 스크린샷)에서 옮긴 최저치·접근 목록 (수동_*.json, CYVR·RJCC·VTBD·VTBS 최저치, CYVR·RJCC 접근)
   - 공항접근/원본 (AIP 원문 파일)
 웹에 올리는 공항 자료는 FAA d-TPP·각국 eAIP 등 공식 공개 자료에서 만든 것만 (PUBLIC_* 목록).
@@ -20,9 +20,10 @@ PY = os.path.join(HERE, 'py')
 
 CODE = ['notam_annotate.py', 'era_analysis.py', 'notam_eval.py', 'notam_summary.py', 'pkg_mark.py', 'extract_notams.py',
         'clean_view.py', 'fuel_plan.py', 'weather.py', 'runway_status.py', 'f3_check.py', 'f4_check.py', 'f5_fuel.py',
-        'fa_mark.py', 'f6_sheet.py', 'rev2_web.py']
-PUBLIC_APPROACH = ['KSEA', 'PACD', 'PAFA', 'PANC', 'PMDY', 'RKSI', 'VTBD', 'VTBS']   # FAA d-TPP · 한국/태국 eAIP
-PUBLIC_MINIMA = ['KSEA', 'PACD', 'PAFA', 'PANC', 'PMDY', 'RKSI']                    # FAA d-TPP · 한국 eAIP OCA(H)
+        'fa_mark.py', 'f6_sheet.py', 'rev2_web.py', 'datapath.py']
+import sys; sys.path.insert(0, REV2)
+from datapath import PUBLIC                                                           # 공개 자료 목록은 Rev2 쪽에서 관리
+PUBLIC_APPROACH, PUBLIC_MINIMA = PUBLIC['공항접근'], PUBLIC['공항최저치']
 FORBIDDEN = ('6820', '13430', '15100')                                      # FCOM 표가 코드에 다시 들어오면 중단
 
 for f in CODE:

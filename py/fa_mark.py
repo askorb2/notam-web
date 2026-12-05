@@ -57,7 +57,8 @@ def path1(F0, f2, notams):
         if 'ends' not in R:
             continue
         a, b = datetime.fromisoformat(R['from']), datetime.fromisoformat(R['to'])
-        db = json.load(open(os.path.join(HERE, '공항접근', R['airport'] + '.json'), encoding='utf-8'))
+        from datapath import data_file
+        db = json.load(open(data_file('공항접근', R['airport']), encoding='utf-8'))
         t_full = tier(R)
         for n in R['notams']:
             if not n['active']:

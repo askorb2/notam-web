@@ -20,13 +20,17 @@ from fuel_plan import read_f0   # noqa: E402
 # 홀딩 유량표(FCOM)·회사 GA 표는 PC 전용 파일 비공개/f5_자료.json 에서 읽는다 (공개 저장소·웹앱에 넣지 않음).
 # 파일이 없으면(웹) 목적지 여유 연료만 계산하고 복행·홀딩 환산은 비운다.
 _P = os.path.join(HERE, '비공개', 'f5_자료.json')
-if os.path.exists(_P):
-    _D = json.load(open(_P, encoding='utf-8'))
-    HOLD_1500 = {k: ({int(w): f for w, f in v[0].items()}, v[1]) for k, v in _D['HOLD_1500'].items()}
-    GA = {k: tuple(v) for k, v in _D['GA'].items()}
-    COMPANY_HOLD = _D.get('COMPANY_HOLD', {})
-else:
-    HOLD_1500, GA, COMPANY_HOLD = {}, {}, {}
+HOLD_1500, GA, COMPANY_HOLD = {}, {}, {}
+
+
+def load_tables():
+    """실행할 때마다 읽음 (웹: 자료팩을 넣거나 빼면 바로 반영)."""
+    HOLD_1500.clear(); GA.clear(); COMPANY_HOLD.clear()
+    if os.path.exists(_P):
+        D = json.load(open(_P, encoding='utf-8'))
+        HOLD_1500.update({k: ({int(w): f for w, f in v[0].items()}, v[1]) for k, v in D['HOLD_1500'].items()})
+        GA.update({k: tuple(v) for k, v in D['GA'].items()})
+        COMPANY_HOLD.update(D.get('COMPANY_HOLD', {}))
 
 
 def interp(tab, w):
@@ -39,6 +43,7 @@ def interp(tab, w):
 
 
 def run(pdf):
+    load_tables()
     F0 = read_f0(pdf)
     t = F0['aircraft']['type']
     fu, w, ev = F0['fuel'], F0['weights'], F0['evidence']
@@ -52,7 +57,7 @@ def run(pdf):
         ga, gsrc = GA.get(t, GA['787-9'])
     else:
         ff = hold30 = ga = None
-        tsrc = gsrc = '홀딩·복행 환산 자료는 PC 전용 (웹 버전은 여유 연료만)'
+        tsrc = gsrc = '홀딩·복행 환산 자료 없음 — 자료팩을 넣으면 표시 (웹 버전은 여유 연료만)'
     for n in (range(0, 5) if ff else ()):
         rest = margin - n * ga
         if rest < 0:
